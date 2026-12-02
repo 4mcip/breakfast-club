@@ -318,6 +318,15 @@ details{margin-top:14px;font-size:14px}summary{cursor:pointer;color:var(--dim);m
 .ecom{margin-top:10px!important}
 .ecard.r-s .ekind{background:#ffe0ee!important;color:#c2367a!important}.ecard.r-n .ekind{background:#dff5e6!important;color:#2f8a50!important}.ecard.r-b .ekind{background:#e2ebfc!important;color:#3c63b4!important}.ecard.r-q .ekind{background:#f5e6dc!important;color:#9a5f3c!important}.ecard.r-h .ekind{background:#fbf0d6!important;color:#9a7420!important}
 .bp-cap:not(.on){pointer-events:none}
+#ytbox{position:fixed;left:-400px;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none}
+.glint{width:58px!important;height:58px!important;margin:-29px 0 0 -29px!important;background:radial-gradient(circle,#fff 0,#fff3c4 26%,rgba(255,206,92,.65) 46%,rgba(255,206,92,0) 72%)!important;color:#8a5a00!important;font-size:22px!important;font-weight:700;box-shadow:0 0 22px 8px rgba(255,214,110,.75);z-index:3;cursor:pointer}
+.glint::after{content:'';position:absolute;inset:-8px;border:3px solid #ffd76e;border-radius:50%;animation:gring 1.2s infinite;pointer-events:none}
+@keyframes gring{from{transform:scale(.6);opacity:1}to{transform:scale(1.7);opacity:0}}
+.clu{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.clu span{font-size:12.5px;padding:5px 10px;border-radius:99px;border:1px dashed rgba(255,255,255,.3);color:#b9b0c8}
+.clu span b{color:#f3d9a4;margin-right:4px}.clu span.ok{border-style:solid;border-color:#f3d9a4;background:rgba(243,217,164,.15);color:#fff}
+.chip#where{min-width:0;flex:0 1 auto}.hearts{position:absolute;left:max(3vw,12px);top:calc(54px + env(safe-area-inset-top))}
+body:has(#mini:not(.hide)) .hearts,body:has(#ov:not(.hide)) .hearts{opacity:0}
 </style>
 </head>
 <body>
@@ -387,9 +396,29 @@ const nextPlan=what=>{if(!AUTO.plan.length) throw new Error('plan empty at '+wha
 /* ---------- sound (WebAudio, 합성) ---------- */
 const snd=Object.assign({music:true,sfx:true,vol:.5},store.get('x7.sound',{}));
 let ac=null,mGain=null,mTimer=null,duck=1;
+const TRAILER='https://www.youtube.com/watch?v=N3dRcwfrIY8';
+const openTrailer=()=>{try{window.open(TRAILER,'_blank','noopener')}catch(e){location.href=TRAILER}};
+/* BGM: 구간별 곡. bgm/*.mp3가 있으면 그 파일, 없으면 유튜브 영상으로 재생 */
+const BGM={flight:{yt:'pVf3F_-k2tA',f:'bgm/flight.mp3'},club:{yt:'Vaq7rZxJW-k',f:'bgm/club.mp3'},river:{yt:'TW55L_ZJBXk',f:'bgm/river.mp3'}};
+const SECT={c1:'flight',c2:null,c3:null,c4:'club',c5:'club',s6:'club',s7:'club',s8:'club',s9:'club',s10:'club',j6:'club',j7:'club',j8:'club',j9:'club',j10:'club',s11:'river',j11:'river'};
+let bgmCur=null,bgmEl=null,ytP=null,ytReady=false,ytWant=null;
+const bgmVol=()=>snd.music?Math.min(1,snd.vol*duck):0;
+function ytVol(){if(!ytReady)return;const v=bgmVol();if(v<=0)ytP.mute();else{ytP.unMute();ytP.setVolume(Math.round(v*55));}}
+function mkYT(){if(ytP)return;const d=document.createElement('div');d.id='ytbox';document.body.appendChild(d);
+ ytP=new YT.Player('ytbox',{width:200,height:200,playerVars:{autoplay:1,controls:0,playsinline:1,disablekb:1,rel:0,fs:0},
+  events:{onReady:e=>{ytReady=true;ytVol();if(ytWant)e.target.loadVideoById({videoId:ytWant,startSeconds:0});},
+   onStateChange:e=>{if(e.data===0&&ytWant){e.target.seekTo(0,true);e.target.playVideo();}}}});}
+function ytPlay(id){ytWant=id;
+ if(!(window.YT&&YT.Player)){if(!$('ytapi')){const sc=document.createElement('script');sc.id='ytapi';sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);}window.onYouTubeIframeAPIReady=mkYT;return;}
+ if(!ytP){mkYT();return;} if(ytReady){ytP.loadVideoById({videoId:id,startSeconds:0});ytVol();}}
+function bgmStop(){if(bgmEl){bgmEl.pause();bgmEl.src='';bgmEl=null;}ytWant=null;if(ytReady)try{ytP.stopVideo()}catch(e){}}
+function bgm(k){if(AUTO||k===bgmCur)return;bgmCur=k;bgmStop();if(!k)return;
+ const t=BGM[k],a=new Audio();let fell=false;const fb=()=>{if(fell||bgmCur!==k)return;fell=true;if(bgmEl===a)bgmEl=null;ytPlay(t.yt);};
+ a.loop=true;a.preload='auto';a.onerror=fb;a.src=t.f;a.volume=bgmVol()*.6;bgmEl=a;
+ a.play().catch(e=>{if(e&&e.name==='NotAllowedError'){const go1=()=>{document.removeEventListener('pointerdown',go1);if(bgmEl===a)a.play().catch(fb);};document.addEventListener('pointerdown',go1);}else fb();});}
 function audio(){if(ac) return ac; try{ac=new (window.AudioContext||window.webkitAudioContext)();mGain=ac.createGain();mGain.gain.value=0;mGain.connect(ac.destination);}catch(e){} return ac;}
-function musicLevel(){if(!mGain) return; const v=snd.music?0.05*snd.vol*duck:0; mGain.gain.setTargetAtTime(v,ac.currentTime,.4);}
-function startMusic(){if(!audio()||mTimer) return; ac.resume&&ac.resume(); musicLevel();
+function musicLevel(){if(bgmEl)bgmEl.volume=bgmVol()*.6;ytVol();if(!mGain) return; const v=snd.music?0.05*snd.vol*duck:0; mGain.gain.setTargetAtTime(v,ac.currentTime,.4);}
+function startMusic(){if(!audio()) return; ac.resume&&ac.resume(); musicLevel(); return;
  const chords=[[220,277.2,329.6],[196,246.9,329.6],[174.6,220,261.6],[196,246.9,293.7]];let i=0;
  const play=()=>{const t=ac.currentTime;for(const f of chords[i%4]){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+1.5);g.gain.linearRampToValueAtTime(0,t+5.8);o.connect(g);g.connect(mGain);o.start(t);o.stop(t+6);}i++;};
  play();mTimer=setInterval(play,5000);}
@@ -416,7 +445,7 @@ async function go(id){
  let next=id;
  try{while(next&&my===run){cur=next;const sc=SC[next];
    if(AUTO) AUTO.log.push('#'+next);
-   setWhere(sc);next=await sc.fn();}}
+   setWhere(sc);if(next in SECT)bgm(SECT[next]);next=await sc.fn();}}
  catch(e){if(!(e instanceof Cancel)){console.error(e);if(AUTO) AUTO.err=String(e);}}
 }
 function clearUI(){document.querySelectorAll('.bp-wrap').forEach(x=>x.remove());$('narr').classList.add('hide');if(!AUTO)sprite(null);$('chs').innerHTML='';$('box').classList.add('hide');hidePhone();hideMini();$('ov').classList.add('hide');}
@@ -543,7 +572,7 @@ def('c3','공통 3','아침 일곱 시',async()=>{
  await think('진짜 가는 거야? ……그래도, 혼자 먹는 것보단 낫겠지.');
  await say(null,'세수를 하고, 대충 옷을 챙겨 입고 집을 나선다.');
  await timeCard('아침','7:00');
- bg('BG_lobby');sfx('bell');
+ bg('BG_lobby');sfx('bell');bgm('club');
  await say(null,'문을 밀자 딸랑, 방울이 울린다.');
  await say('웨이터','어서 오세요. 조찬모임 신청하신 분이세요?');
  await say('나','네… 어젯밤에 신청한 {name}입니다.');
@@ -684,12 +713,12 @@ function itemPick(){
  },()=>0);
 }
 
-/* ----- 수지 ----- */
+/* ----- 사강 ----- */
 const MIND={
  book:['나한텐 오늘 처음 본 책인데, 누군가는 이걸 오래 곁에 뒀겠지. 내가 가져도 될까?','이 책을 내놓고, 집에 가서 후회하진 않았을까?'],
  cam:['나한텐 오늘 처음 본 카메라인데, 누군가는 이걸 오래 손에 쥐고 다녔겠지. 내가 가져도 될까?','이렇게 오래 쓰던 걸 두고 가도, 정말 괜찮았을까?']};
 const MIND_OPTS=[{label:'누가 가져가 주길 바라서 두고 갔을지도 몰라. 내가 잘 간직하자.',sc:-1},{label:'마음이 바뀌면 다시 찾을 수도 있지 않을까? 먼저 물어보자.',sc:0},{label:'계속 마음에 걸릴 것 같아. 주인을 찾아서 직접 돌려주고 싶어.',sc:1}];
-def('s6','수지 6','책을 받아 든다',async()=>{
+def('s6','사강 6','책을 받아 든다',async()=>{
  enterScored(6);bg('SC18');
  await say(null,'집에 돌아와 가방에서 책을 꺼낸다. 프랑스어라 한 줄도 읽을 수가 없다.');
  await think(MIND.book[0]);
@@ -708,7 +737,7 @@ def('s6','수지 6','책을 받아 든다',async()=>{
  return 's7';
 });
 
-def('s7','수지 7','책에 단서가 있을까?',async()=>{
+def('s7','사강 7','책에 단서가 있을까?',async()=>{
  bg('SC18');
  await think('주인 이름이라도 적혀 있을까? 책을 이리저리 돌려 보자.');
  await mscore(7,M_BOOKX);
@@ -720,13 +749,13 @@ const BOOKF=[
  `<svg viewBox="0 0 300 200"><rect x="135" y="8" width="30" height="184" rx="2" fill="#e2d8c6"/><rect x="135" y="8" width="30" height="20" fill="#c8243a"/><text x="146" y="40" font-size="10" font-family="Georgia" fill="#2a2530" transform="rotate(90 146 40)">SAGAN · Bonjour tristesse</text><rect x="139" y="176" width="22" height="10" fill="#c8243a"/></svg>`,
  `<svg viewBox="0 0 300 200"><rect x="95" y="8" width="112" height="184" rx="3" fill="#e9e1d2"/><text x="104" y="34" font-size="9" font-family="Georgia" fill="#2a2530">« Sur ce sentiment</text><text x="104" y="46" font-size="9" font-family="Georgia" fill="#2a2530">inconnu dont l’ennui,</text><text x="104" y="58" font-size="9" font-family="Georgia" fill="#2a2530">la douceur m’obsèdent… »</text><g fill="#6b6178"><rect x="104" y="74" width="90" height="2"/><rect x="104" y="82" width="84" height="2"/><rect x="104" y="90" width="92" height="2"/><rect x="104" y="98" width="70" height="2"/></g><rect x="150" y="150" width="48" height="30" fill="#fff"/><g fill="#222">${[0,3,5,8,11,13,16,19,21,24,27,30,33,36,38,41].map(x=>`<rect x="${153+x}" y="153" width="${x%2?1:2}" height="20"/>`).join('')}</g><text x="104" y="178" font-size="7" font-family="sans-serif" fill="#2a2530">Pocket · Paris</text></svg>`,
  `<svg viewBox="0 0 300 200"><rect x="128" y="8" width="44" height="184" rx="2" fill="#f1ead8"/>${Array.from({length:20},(_,i)=>`<rect x="128" y="${12+i*9}" width="44" height="1" fill="#d6ccb6"/>`).join('')}</svg>`];
-const M_BOOKX={title:'책 돌려 단서 찾기',desc:'책을 좌우로 밀어 돌려 보고, 반짝이는 곳을 눌러 단서 3개를 찾아요.',time:24,
- okText:'『슬픔이여, 안녕』, 프랑수아즈 사강, 그리고 프랑스어판.',ngText:'',timeText:'단서를 다 찾진 못했지만, 작가 이름은 눈에 들어왔다.',
+const M_BOOKX={title:'책 돌려 단서 찾기',desc:'책을 좌우로 돌려 보고, 반짝이는 ✦를 눌러 제목·작가·판본 단서 3개를 찾아요.',time:28,
+ okText:'제목은 『슬픔이여, 안녕』, 작가는 프랑수아즈 사강, 판본은 프랑스어판.',ngText:'',timeText:'단서를 다 찾진 못했지만, 작가 이름은 눈에 들어왔다.',
  setup(st,api){
-  const faces=[{n:'앞표지',svg:BOOKF[0],spot:{x:52,y:78,k:'title',t:'『슬픔이여, 안녕』. 여기서 안녕은 헤어질 때 하는 말일까.'}},{n:'책등',svg:BOOKF[1],spot:{x:50,y:45,k:'auth',t:'프랑수아즈…… 사강. 손끝이 이름에서 멈춘다.'}},{n:'뒤표지',svg:BOOKF[2],spot:{x:48,y:88,k:'ed',t:'뒤표지까지 전부 프랑스어다. 프랑스에서 온 판본인가 보다.'}},{n:'옆면',svg:BOOKF[3]}];
+  const faces=[{n:'앞표지',svg:BOOKF[0],spot:{x:52,y:78,k:'title',lb:'제목',v:'『슬픔이여, 안녕』',t:'📖 제목은 『슬픔이여, 안녕(Bonjour tristesse)』이다. 여기서 안녕은 헤어질 때 하는 말일까.'}},{n:'책등',svg:BOOKF[1],spot:{x:50,y:45,k:'auth',lb:'작가',v:'프랑수아즈 사강',t:'✍️ 작가는 프랑수아즈 사강(Françoise Sagan)이다. ……사강. 손끝이 이름에서 멈춘다.'}},{n:'뒤표지',svg:BOOKF[2],spot:{x:48,y:88,k:'ed',lb:'판본',v:'프랑스어판',t:'🇫🇷 판본은 프랑스어판(Pocket · Paris)이다. 프랑스에서 건너온 책인가 보다.'}},{n:'옆면',svg:BOOKF[3]}];
   let f=0,found={};
   st.innerHTML=`<div class="cam2" id="cmV"></div><div class="camnav"><button class="arr" id="cmL">◀</button><span class="face" id="cmF"></span><button class="arr" id="cmR">▶</button></div>`;
-  const draw=()=>{const F=faces[f];$('cmV').innerHTML=F.svg+(F.spot&&!found[F.spot.k]?`<button class="glint" style="left:${F.spot.x}%;top:${F.spot.y}%" aria-label="반짝이는 곳">✦</button>`:'');$('cmF').textContent=F.n+' · 단서 '+Object.keys(found).length+'/3';
+  const draw=()=>{const F=faces[f];$('cmV').innerHTML=F.svg+(F.spot&&!found[F.spot.k]?`<button class="glint" style="left:${F.spot.x}%;top:${F.spot.y}%" aria-label="반짝이는 곳">✦</button>`:'');$('cmF').textContent=F.n+' · 단서 '+Object.keys(found).length+'/3';if(!$('clu')){const c=document.createElement('div');c.className='clu';c.id='clu';$('cmV').parentNode.appendChild(c);}$('clu').innerHTML=faces.filter(x=>x.spot).map(x=>`<span class="${found[x.spot.k]?'ok':''}"><b>${x.spot.lb}</b> ${found[x.spot.k]?esc(x.spot.v):'?'}</span>`).join('');
    const g=$('cmV').querySelector('.glint');if(g)g.onclick=e=>{e.stopPropagation();found[F.spot.k]=1;sfx('msg');api.status(F.spot.t);draw();if(Object.keys(found).length===3)setTimeout(api.win,1600);};};
   const rot=d=>{f=(f+d+4)%4;sfx('tick');$('cmV').classList.remove('spin');void $('cmV').offsetWidth;$('cmV').classList.add('spin');draw();};
   $('cmL').onclick=()=>rot(-1);$('cmR').onclick=()=>rot(1);
@@ -735,7 +764,7 @@ const M_BOOKX={title:'책 돌려 단서 찾기',desc:'책을 좌우로 밀어 �
   draw();return()=>document.removeEventListener('keydown',key);
  }};
 
-def('s8','수지 8','어디서 본 이름인데',async()=>{
+def('s8','사강 8','어디서 본 이름인데',async()=>{
  bg('SC18');
  await say(null,'프랑스어판 『슬픔이여, 안녕』. 표지에 적힌 작가 이름을 다시 읽는다.');
  await think('프랑수아즈 사강.');
@@ -748,7 +777,7 @@ def('s8','수지 8','어디서 본 이름인데',async()=>{
  return 's9';
 });
 
-def('s9','수지 9','첫 메시지',async()=>{
+def('s9','사강 9','첫 메시지',async()=>{
  enterScored(9);bg('SC18');
  await say(null,'모임 계정에 사정을 이야기했다. 며칠 뒤, 책을 내놓은 사람이 연락처를 전해도 좋다고 했다는 답장이 왔다.');
  showPhone('윤사강',[{t:'(조찬모임에서 연결된 대화입니다)',f:'sys'}]);
@@ -775,7 +804,7 @@ def('s9','수지 9','첫 메시지',async()=>{
  return 's10';
 });
 
-def('s10','수지 10','한강에서 만나기로 했다',async()=>{
+def('s10','사강 10','한강에서 만나기로 했다',async()=>{
  const c9=S.sc[9];
  if(c9===10){
   addBub({t:'직접요? ……사실 그 책, 누가 가져갔을까 계속 마음에 걸렸어요.'});await say('사강','직접요? ……사실 그 책, 누가 가져갔을까 계속 마음에 걸렸어요.');
@@ -803,11 +832,12 @@ def('s10','수지 10','한강에서 만나기로 했다',async()=>{
  await think('무슨 말부터 하지. 그날 물 고마웠다고? ……너무 늦은 인사인가.');
  bg('CM04');
  await say(null,'한강공원. 해가 막 넘어간 강변으로 바람이 분다.');
+bgm('river');
  await say(null,'벤치 근처에서 누군가 두리번거린다. 유니폼이 아닌데도, 한눈에 알아봤다.');
  return 's11';
 });
 
-def('s11','수지 11','한강에서 책을 건네다',async()=>{
+def('s11','사강 11','한강에서 책을 건네다',async()=>{
  enterScored(11);hidePhone();bg('CM04');
  await say('사강','{name} 씨? 와, 진짜 그 비행기 승객분이네요.',{spr:'sg_river'});
  await say(null,'자전거들이 쉴 새 없이 지나가는 산책로 건너편. 가방에서 책을 꺼낸다.');
@@ -828,8 +858,8 @@ def('s11','수지 11','한강에서 책을 건네다',async()=>{
  return result('sg',r,r==='b'?11:undefined);
 });
 
-/* ----- 이진욱 ----- */
-def('j6','이진욱 6','카메라를 받아 든다',async()=>{
+/* ----- 지훈 ----- */
+def('j6','지훈 6','카메라를 받아 든다',async()=>{
  enterScored(6);bg('SC15_cam');
  await say(null,'집에 돌아와 가방에서 카메라를 꺼낸다.');
  await think('손잡이 한쪽만 반질반질하다. 여기 손가락을 뒀나 보다.');
@@ -849,7 +879,7 @@ def('j6','이진욱 6','카메라를 받아 든다',async()=>{
  return 'j7';
 });
 
-def('j7','이진욱 7','카메라에 단서가 있을까?',async()=>{
+def('j7','지훈 7','카메라에 단서가 있을까?',async()=>{
  bg('SC15_cam');
  await mscore(7,M_CAM);
  await think('롤라이. 물어볼 말이 하나 생겼다.');
@@ -858,7 +888,7 @@ def('j7','이진욱 7','카메라에 단서가 있을까?',async()=>{
  return 'j8';
 });
 
-def('j8','이진욱 8','필름에 남은 사진',async()=>{
+def('j8','지훈 8','필름에 남은 사진',async()=>{
  bg('SC20');
  await say(null,'남은 필름을 맡겨 현상했다. 인화지 위로 무언가가 떠오르기 시작한다.');
  await mscore(8,M_RUB);
@@ -867,7 +897,7 @@ def('j8','이진욱 8','필름에 남은 사진',async()=>{
  return 'j9';
 });
 
-def('j9','이진욱 9','주인을 어떻게 찾지?',async()=>{
+def('j9','지훈 9','주인을 어떻게 찾지?',async()=>{
  enterScored(9);bg('SC21');
  const c=await choose([{label:'모임 계정에 물어보면 알려주지 않을까?',sc:0},{label:'그날 온 사람들한테 한 명씩 직접 물어보자.',sc:1},{label:'여기까지 한 걸로 됐어. 그만 찾자.',sc:-1}],'주인을 어떻게 찾지?');
  score(9,pt([0,1,-1][c]));
@@ -885,7 +915,7 @@ def('j9','이진욱 9','주인을 어떻게 찾지?',async()=>{
  return 'j10';
 });
 
-def('j10','이진욱 10','카메라 주인에게 답이 왔다',async()=>{
+def('j10','지훈 10','카메라 주인에게 답이 왔다',async()=>{
  bg('BG_office');
  await say(null,'며칠 뒤, 조찬모임 참석자들에게 보낸 쪽지에 답장이 왔다.');
  showPhone('이지훈',[{t:'그 롤라이, 제가 내놓은 겁니다.'}]);
@@ -911,11 +941,12 @@ def('j10','이진욱 10','카메라 주인에게 답이 왔다',async()=>{
  await think('이 사진을 받으면, 그 사람은 어떤 표정을 지을까.');
  bg('CM04');
  await say(null,'한강. 해 질 녘 빛이 강물 위로 길게 깔린다.');
+bgm('river');
  await say(null,'난간에 기대 강을 바라보는 남자가 보인다. 빈손인데도, 손가락이 꼭 셔터를 누르는 모양이다.');
  return 'j11';
 });
 
-def('j11','이진욱 11','한강에서 사진을 건네다',async()=>{
+def('j11','지훈 11','한강에서 사진을 건네다',async()=>{
  enterScored(11);bg('CM04');
  await say('지훈','{name} 씨 맞으시죠? 이지훈입니다.',{spr:'jh_river'});
  await say(null,'자전거들이 쉴 새 없이 지나가는 산책로 건너편. 봉투를 꺼낸다.');
@@ -996,13 +1027,13 @@ const M_TAG={title:'명찰 몰래 읽기',desc:'물을 따르는 동안 버튼�
  }};
 
 /* 2. 롤라이 돌려 단서 찾기 — 드래그로 돌리고 반짝이는 곳 누르기 */
-const M_CAM={title:'롤라이 돌려 단서 찾기',desc:'카메라를 좌우로 밀어 돌려 보고, 반짝이는 곳을 눌러 단서 2개를 찾아요.',time:18,
- okText:'롤라이 35. 그리고 카운터에 남은 필름 12컷.',ngText:'',timeText:'단서를 다 찾진 못했지만, 롤라이라는 이름은 보였다.',
+const M_CAM={title:'카메라 돌려 단서 찾기',desc:'카메라를 좌우로 돌려 보고, 반짝이는 ✦를 눌러 기종·필름 단서 2개를 찾아요.',time:22,
+ okText:'기종은 롤라이 35, 필름은 12컷이 남아 있다.',ngText:'',timeText:'단서를 다 찾진 못했지만, 롤라이라는 이름은 보였다.',
  setup(st,api){
-  const faces=[{n:'앞면',svg:CAM[0],spot:{x:24,y:30,k:'brand',t:'Rollei 35 — 롤라이. 물어볼 말이 하나 생겼다.'}},{n:'윗면',svg:`<svg viewBox="0 0 300 180"><rect x="20" y="60" width="260" height="60" rx="10" fill="#cfd2d4"/><circle cx="80" cy="90" r="14" fill="#888"/><circle cx="130" cy="90" r="9" fill="#666"/><rect x="190" y="78" width="60" height="24" rx="4" fill="#59606a"/></svg>`},{n:'뒷면',svg:CAM[1],spot:{x:76,y:38,k:'film',t:'카운터 12 — 아직 필름이 남아 있다.'}},{n:'옆면',svg:CAM[2]}];
+  const faces=[{n:'앞면',svg:CAM[0],spot:{x:24,y:30,k:'brand',lb:'기종',v:'롤라이 35',t:'📷 기종은 롤라이 35(Rollei 35)다. 물어볼 말이 하나 생겼다.'}},{n:'윗면',svg:`<svg viewBox="0 0 300 180"><rect x="20" y="60" width="260" height="60" rx="10" fill="#cfd2d4"/><circle cx="80" cy="90" r="14" fill="#888"/><circle cx="130" cy="90" r="9" fill="#666"/><rect x="190" y="78" width="60" height="24" rx="4" fill="#59606a"/></svg>`},{n:'뒷면',svg:CAM[1],spot:{x:76,y:38,k:'film',lb:'필름',v:'12컷 남음',t:'🎞️ 필름은 아직 남아 있다. 카운터가 12에서 멈춰 있다.'}},{n:'옆면',svg:CAM[2]}];
   let f=0,found={};
   st.innerHTML=`<div class="cam2" id="cmV"></div><div class="camnav"><button class="arr" id="cmL">◀</button><span class="face" id="cmF"></span><button class="arr" id="cmR">▶</button></div>`;
-  const draw=()=>{const F=faces[f];$('cmV').innerHTML=F.svg+(F.spot&&!found[F.spot.k]?`<button class="glint" style="left:${F.spot.x}%;top:${F.spot.y}%" aria-label="반짝이는 곳">✦</button>`:'');$('cmF').textContent=F.n+' · 단서 '+Object.keys(found).length+'/2';
+  const draw=()=>{const F=faces[f];$('cmV').innerHTML=F.svg+(F.spot&&!found[F.spot.k]?`<button class="glint" style="left:${F.spot.x}%;top:${F.spot.y}%" aria-label="반짝이는 곳">✦</button>`:'');$('cmF').textContent=F.n+' · 단서 '+Object.keys(found).length+'/2';if(!$('clu')){const c=document.createElement('div');c.className='clu';c.id='clu';$('cmV').parentNode.appendChild(c);}$('clu').innerHTML=faces.filter(x=>x.spot).map(x=>`<span class="${found[x.spot.k]?'ok':''}"><b>${x.spot.lb}</b> ${found[x.spot.k]?esc(x.spot.v):'?'}</span>`).join('');
    const g=$('cmV').querySelector('.glint');if(g)g.onclick=e=>{e.stopPropagation();found[F.spot.k]=1;sfx('msg');api.status(F.spot.t);draw();if(Object.keys(found).length===2)setTimeout(api.win,700);};};
   const rot=d=>{f=(f+d+4)%4;sfx('tick');$('cmV').classList.remove('spin');void $('cmV').offsetWidth;$('cmV').classList.add('spin');draw();};
   $('cmL').onclick=()=>rot(-1);$('cmR').onclick=()=>rot(1);
@@ -1164,8 +1195,8 @@ const M_GIVE_SG=give('사강','sg_river','book','책','책이 사강의 손에 �
 const M_GIVE_JH=give('지훈','jh_river','env','사진 봉투','봉투가 지훈의 손에 닿았다. 지훈이 조심스럽게 봉투를 연다.');
 
 /* ---------- results ---------- */
-const VID={sg:{img:'SC33',who:'수지',l:['여기까지 와주셨네요.','이번엔 저랑 영화 보러 갈래요?','12월 30일, 극장에서 만나요.']},
- jh:{img:'SC33_jh',who:'이진욱',l:['우리, 다음 약속도 잡아야죠.','저랑 영화 보러 가요.','12월 30일, 극장에서 기다릴게요.']}};
+const VID={sg:{img:'SC33',who:'사강',l:['여기까지 와주셨네요.','이번엔 저랑 영화 보러 갈래요?','12월 30일, 극장에서 만나요.']},
+ jh:{img:'SC33_jh',who:'지훈',l:['우리, 다음 약속도 잡아야죠.','저랑 영화 보러 가요.','12월 30일, 극장에서 기다릴게요.']}};
 function collect(id){const first=!got[id];got[id]=got[id]||Date.now();store.set('x7.endings',got);return first;}
 /* 엔딩 그림 (SVG) */
 const SKY=(a,b)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="220" fill="url(#sk)"/>`;
@@ -1211,10 +1242,10 @@ async function result(rt,r,failAt){
  let hid=false;if((id==='sg_s'||id==='jh_s')&&got.sg_s&&got.jh_s&&!got.hidden){collect('hidden');hid=true;}
  if(AUTO){AUTO.end={id,total:total(),sc:{...S.sc},failAt:failAt||null,hidden:hid};AUTO.log.push('■ '+id+(failAt?'@'+failAt:'')+' '+total()+(hid?' +hidden':''));return null;}
  const key=r==='b'?id+failAt:id;const [h,p]=ECARD[key];
- const route=(rt==='sg'?'수지 편':'이진욱 편')+' · 호감도 '+Math.max(0,total())+'점'+(first?' · 새 엔딩':'');
+ const route=(rt==='sg'?'사강 편':'지훈 편')+' · 호감도 '+Math.max(0,total())+'점'+(first?' · 새 엔딩':'');
  const show=()=>{endCard({kind:KIND[r],route,art:r==='s'?ART.s:ART[key],img:null,h,p,cls:'r-'+r+' '+rt,
-   btns:(r==='s'?'<button class="pri" id="rv">🎬 초대 영상 보기</button>':'')+'<button class="'+(r==='s'?'':'pri')+'" id="rk">🎁 실연기념품 선택으로 돌아가기</button><button id="rh">처음부터 다시</button><button id="rb2">엔딩 수첩</button>'});
-  $('rk').onclick=toItems;
+   btns:(r==='s'?'<button class="pri" id="rv">🎬 초대 영상 보기</button>':'')+'<button class="'+(r==='s'?'':'pri')+'" id="rk">🎁 실연기념품 선택으로 돌아가기</button><button id="rt">🎞️ 예고편 보기</button><button id="rh">처음부터 다시</button><button id="rb2">엔딩 수첩</button>'});
+  $('rk').onclick=toItems;$('rt').onclick=openTrailer;
   if($('rv'))$('rv').onclick=()=>playVid(rt,hid,show);
   $('rh').onclick=home;$('rb2').onclick=()=>book();};
  show();endFx(r);
@@ -1228,22 +1259,22 @@ function playVid(rt,hid,back){
  const step=()=>{if(i>=v.l.length)return end();d.querySelector('.cap').innerHTML=`<span style="color:var(--${rt})">${v.who}</span> ${esc(v.l[i++])}`;};
  step();const t=setInterval(step,2600);d.querySelector('.skip').onclick=end;
 }
-function hidden(){endCard({kind:'🗝️ HIDDEN END',route:'두 루트 모두 성공',art:ART.hidden,h:'두 사람의 초대를 모두 모았다.',p:'책 한 권, 사진 한 장. 두 번의 아침이 약속으로 남았다.',cls:'r-h',btns:'<button class="pri" id="hk">🎁 실연기념품 선택으로 돌아가기</button><button id="hh">처음부터 다시</button><button id="hb">엔딩 수첩</button>'});endFx('s');$('hk').onclick=toItems;$('hh').onclick=home;$('hb').onclick=()=>book();}
+function hidden(){endCard({kind:'🗝️ HIDDEN END',route:'두 루트 모두 성공',art:ART.hidden,h:'두 사람의 초대를 모두 모았다.',p:'책 한 권, 사진 한 장. 두 번의 아침이 약속으로 남았다.',cls:'r-h',btns:'<button class="pri" id="hk">🎁 실연기념품 선택으로 돌아가기</button><button id="ht">🎞️ 예고편 보기</button><button id="hh">처음부터 다시</button><button id="hb">엔딩 수첩</button>'});endFx('s');$('hk').onclick=toItems;$('ht').onclick=openTrailer;$('hh').onclick=home;$('hb').onclick=()=>book();}
 function quit(){
  if(pend) pend.rej();run++;clearUI();collect('quit');
- endCard({kind:'🚪 BAD END',route:'',art:ART.quit,h:'오늘의 이야기는 여기까지.',p:'오늘 내 몫은 여기까지. 문을 닫고 집으로 돌아간다.',cls:'r-q',btns:'<button class="pri" id="qh">처음부터 다시</button><button id="qb2">엔딩 수첩</button>'});
+ endCard({kind:'🚪 BAD END',route:'',art:ART.quit,h:'오늘의 이야기는 여기까지.',p:'오늘 내 몫은 여기까지. 문을 닫고 집으로 돌아간다.',cls:'r-q',btns:'<button class="pri" id="qh">처음부터 다시</button><button id="qt">🎞️ 예고편 보기</button><button id="qb2">엔딩 수첩</button>'});$('qt').onclick=openTrailer;
  endFx('n');$('qh').onclick=home;$('qb2').onclick=()=>book();
 }
 
 /* ---------- menus ---------- */
 function toItems(){if(pend) pend.rej();run++;clearUI();S.route=null;S.sc={};$('title').style.display='none';$('top').hidden=false;go('c5');}
-function home(){if(pend) pend.rej();run++;clearUI();$('top').hidden=true;$('title').style.display='';}
+function home(){bgm(null);if(pend) pend.rej();run++;clearUI();$('top').hidden=true;$('title').style.display='';}
 function start(){startMusic();fresh();$('title').style.display='none';$('top').hidden=false;go('c1');}
 function book(fromTitle){
  const ov=$('ov');ov.classList.remove('hide');const n=ENDS.filter(e=>got[e.id]).length;
  const cell=e=>`<div class="en ${got[e.id]?'got':'lock'}" style="--c:${e.c}"><div class="k">${got[e.id]?e.k:'???'} <small>(${esc(e.h)})</small></div>${got[e.id]?`<div class="q">${esc(e.q)}</div>`:''}</div>`;
  const col=(r,t,c)=>`<div class="ecol"><h3 style="color:${c}">♥ ${t}</h3>${ENDS.filter(e=>e.r===r).map(cell).join('')}</div>`;
- ov.innerHTML=`<div class="sheet"><h2>엔딩 수첩</h2><p class="muted">${n} / 8 수집</p><div class="ecols">${col('sg','수지 루트','var(--sg)')}${col('jh','이진욱 루트','var(--jh)')}</div><div class="ecomh">✦ 공통 엔딩</div><div class="ecom">${ENDS.filter(e=>e.r==='c').map(cell).join('')}</div>
+ ov.innerHTML=`<div class="sheet"><h2>엔딩 수첩</h2><p class="muted">${n} / 8 수집</p><div class="ecols">${col('sg','사강 루트','var(--sg)')}${col('jh','지훈 루트','var(--jh)')}</div><div class="ecomh">✦ 공통 엔딩</div><div class="ecom">${ENDS.filter(e=>e.r==='c').map(cell).join('')}</div>
  <details><summary>장면 바로가기 (검수용)</summary><div class="jump">${Object.entries(SC).map(([k,s])=>`<button data-k="${k}">${s.part} · ${s.title}</button>`).join('')}</div></details>
  <button class="close" id="bc">닫기</button></div>`;
  $('bc').onclick=()=>{ov.classList.add('hide');if(!fromTitle)home();};
