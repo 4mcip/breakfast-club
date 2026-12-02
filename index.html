@@ -339,6 +339,21 @@ body:has(#mini:not(.hide)) .hearts,body:has(#ov:not(.hide)) .hearts{opacity:0}
 .eshare button{border:0;min-height:50px;white-space:nowrap;font:700 14px "Gowun Dodum";cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
 .eshare .kk{flex:1.25;background:#fee500;color:#3a1d1d}.eshare .lk2{flex:1;background:#9b6cf0;color:#fff;border-left:2px solid #2a2238}.eshare .ig{width:56px;flex:none;background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af);border-left:2px solid #2a2238}
 .esub{display:flex;justify-content:center;align-items:center;gap:2px;white-space:nowrap;margin-top:12px;flex-wrap:wrap}.esub button{background:none;border:0;color:#6b6178;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:4px}.esub i{color:#b9b0c8;font-style:normal}
+.chest{position:relative;height:170px;border-radius:12px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.chest svg{position:absolute;inset:0;width:100%;height:100%}
+.nbadge{position:absolute;left:62%;top:40%;transform:translate(-50%,-50%);width:118px;padding:6px 6px 7px;border-radius:5px;text-align:center;background:linear-gradient(135deg,#fff3c4,#d9b45a 45%,#f6e3a1 60%,#b8913a);box-shadow:0 3px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.7);color:#2a2010;transition:transform .35s ease}
+.nbadge::before{content:'';position:absolute;inset:3px;border:1px solid rgba(90,60,10,.35);border-radius:3px;pointer-events:none}
+.nbadge .wing{display:block;font:700 8px system-ui;letter-spacing:1px;color:#5a4410}.nbadge .role{display:block;font:600 8px system-ui;letter-spacing:1.5px;color:#6a5420;margin-top:1px}
+.nbadge .nm{display:block;font:700 19px/1.2 "Gowun Batang",serif;margin-top:2px;transition:filter .1s}.nbadge .enm{display:block;font:600 8px system-ui;letter-spacing:1px;color:#5a4410}
+.chest.zoom .nbadge{transform:translate(-55%,-45%) scale(1.45)}
+.lbl{position:absolute;left:8px;top:calc(40% - 12px);background:#fff3c4;color:#5a4410;font:700 13px "Gowun Dodum";padding:3px 9px;border-radius:99px;animation:bob 1.2s infinite;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.chest.zoom .lbl{opacity:0;transition:opacity .2s}
+@media(max-width:600px){.chest{height:150px}}
+.epromo small{display:block;font-size:11px;color:#f3d9a4;letter-spacing:.3px;margin-bottom:2px}
+.ebk{width:100%;margin:10px 0 0;padding:10px 12px;border-radius:14px;border:0;background:linear-gradient(135deg,#e5484d,#c2367a);color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(229,72,77,.4);display:flex;flex-direction:column;align-items:center;gap:2px;animation:ebk 2.2s ease-in-out infinite}
+.ebk b{font:700 16px/1.35 "Gowun Batang",serif;word-break:keep-all}.ebk span{font:700 12.5px "Gowun Dodum";opacity:.9}
+@keyframes ebk{50%{transform:scale(1.025)}}
+.etr{min-height:42px!important;background:#fff!important;color:#1d1726!important;border:1.5px solid #1d1726!important;box-shadow:none!important;font-size:14.5px!important}
 </style>
 </head>
 <body>
@@ -408,6 +423,8 @@ const nextPlan=what=>{if(!AUTO.plan.length) throw new Error('plan empty at '+wha
 /* ---------- sound (WebAudio, 합성) ---------- */
 const snd=Object.assign({music:true,sfx:true,vol:.5},store.get('x7.sound',{}));
 let ac=null,mGain=null,mTimer=null,duck=1;
+const BOOKING='https://search.naver.com/search.naver?where=nexearch&ssc=tab.nx.all&sm=tab_clk.se&qvt=0&query=%EC%8B%A4%EC%97%B0%EB%8B%B9%ED%95%9C+%EC%82%AC%EB%9E%8C%EB%93%A4%EC%9D%84+%EC%9C%84%ED%95%9C+%EC%9D%BC%EA%B3%B1+%EC%8B%9C+%EC%A1%B0%EC%B0%AC%EB%AA%A8%EC%9E%84&os=36370636&pkid=68&mra=QkRS%5ETk9DX1gwQQ%3D%3D%5EVmJEX0NQYw%3D%3D%2CVmJEX0NQYg%3D%3D%5ETEdOX0tJVA%3D%3D';
+const openBooking=()=>{try{window.open(BOOKING,'_blank','noopener')}catch(e){location.href=BOOKING}};
 const TRAILER='https://www.youtube.com/watch?v=N3dRcwfrIY8';
 const openTrailer=()=>{try{window.open(TRAILER,'_blank','noopener')}catch(e){location.href=TRAILER}};
 /* BGM: 구간별 곡. bgm/*.mp3가 있으면 그 파일, 없으면 유튜브 영상으로 재생 */
@@ -423,9 +440,10 @@ function mkYT(){if(ytP)return;const d=document.createElement('div');d.id='ytbox'
 function ytPlay(id){ytWant=id;
  if(!(window.YT&&YT.Player)){if(!$('ytapi')){const sc=document.createElement('script');sc.id='ytapi';sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);}window.onYouTubeIframeAPIReady=mkYT;return;}
  if(!ytP){mkYT();return;} if(ytReady){ytP.loadVideoById({videoId:id,startSeconds:0});ytVol();}}
+window.__bgm=()=>bgmEl?{k:bgmCur,src:bgmEl.src.split('/').pop(),t:+bgmEl.currentTime.toFixed(1),paused:bgmEl.paused,loop:bgmEl.loop}:{k:bgmCur};
 function bgmStop(){if(bgmEl){bgmEl.pause();bgmEl.src='';bgmEl=null;}ytWant=null;if(ytReady)try{ytP.stopVideo()}catch(e){}}
 function bgm(k){if(AUTO||k===bgmCur)return;bgmCur=k;bgmStop();if(!k)return;
- const t=BGM[k],a=new Audio();let fell=false;const fb=()=>{if(fell||bgmCur!==k)return;fell=true;if(bgmEl===a)bgmEl=null;ytPlay(t.yt);};
+ const t=BGM[k],a=new Audio();let fell=false;const fb=()=>{if(fell||bgmCur!==k)return;fell=true;if(bgmEl===a)bgmEl=null;};
  a.loop=true;a.preload='auto';a.onerror=fb;a.src=t.f;a.volume=bgmVol()*.6;bgmEl=a;
  a.play().catch(e=>{if(e&&e.name==='NotAllowedError'){const go1=()=>{document.removeEventListener('pointerdown',go1);if(bgmEl===a)a.play().catch(fb);};document.addEventListener('pointerdown',go1);}else fb();});}
 function audio(){if(ac) return ac; try{ac=new (window.AudioContext||window.webkitAudioContext)();mGain=ac.createGain();mGain.gain.value=0;mGain.connect(ac.destination);}catch(e){} return ac;}
@@ -493,7 +511,7 @@ let advance=null;
 const think=(t,o={})=>say('나',t,Object.assign({think:1},o));
 function pickSprite(who){
  if(!$('phone').classList.contains('hide')) return null;
- if(who==='사강') return cur==='c1'?'sg_cabin':'sg_river';
+ if(who==='사강') return cur==='c1'?'sg_crew':'sg_river';
  if(who==='지훈') return 'jh_river';
  if(who==='웨이터') return 'waiter';
  return null;
@@ -782,8 +800,8 @@ def('s8','사강 8','어디서 본 이름인데',async()=>{
  await think('프랑수아즈 사강.');
  await think('나, 이 이름 알아.');
  bg('BG_cabin');
- await say(null,'비행기에서 물을 건네던 승무원의 명찰이 떠오른다.',{spr:'sg_cabin',mem:1});
- await think('윤사강. ……설마?',{spr:'sg_cabin',mem:1});
+ await say(null,'비행기에서 물을 건네던 승무원의 명찰이 떠오른다.',{spr:'sg_crew',mem:1});
+ await think('윤사강. ……설마?',{spr:'sg_crew',mem:1});
  bg('SC18');
  await think('같은 이름이라고 그분 책일까. 그래도, 한번 물어보자.');
  return 's9';
@@ -1014,24 +1032,26 @@ const hold=(btn,on,off)=>{const d=e=>{e.preventDefault();on();},u=()=>off();btn.
  return()=>{document.removeEventListener('keydown',kd);document.removeEventListener('keyup',ku);};};
 
 /* 1. 명찰 몰래 읽기 — 꾹 누르는 동안 읽기, 눈이 마주치면 들킴 */
-const M_TAG={title:'명찰 몰래 읽기',desc:'물을 따르는 동안 버튼을 꾹 눌러 명찰을 읽어요. 승무원이 고개를 들면 손을 떼세요! (스페이스바 가능)',time:16,lives:2,
+const M_TAG={title:'명찰 몰래 읽기',desc:'승무원 유니폼 가슴의 금색 명찰, 이름이 뭘까? 물을 따르는 동안 버튼을 꾹 눌러 명찰을 확대해 읽어요. 승무원이 고개를 들면 손을 떼세요! (스페이스바 가능)',time:16,lives:2,
  okText:'윤사강. 눈 둘 데가 없어서 이름만 두 번 읽었다.',ngText:'눈이 마주쳤다. 얼른 창밖으로 고개를 돌렸다.',timeText:'잔이 다 찼다. 이름을 끝까지 읽지 못했다.',
  setup(st,api){
   st.innerHTML=`<div class="tagscene"><div class="who2"><img src="img/ch/sagang_cabin.webp" alt="" id="tgS"><span class="bub2" id="tgB">물 따르는 중…</span></div>
-   <div class="ntag"><span class="air">✈ CABIN CREW</span><span class="nm" id="tgN">윤 사 강</span></div>
+   <div class="chest" id="tgC"><svg viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice"><rect width="200" height="170" fill="#1c2340"/><path d="M70 0 L100 70 L130 0Z" fill="#f4f2f6"/><g><path d="M78 0 L100 52 L122 0Z" fill="#fff"/>${[0,1,2,3,4,5].map(i=>`<path d="M${80+i*7} 0 L${100} ${52-i*2}" stroke="${i%2?'#2a3a70':'#c9d2ea'}" stroke-width="4"/>`).join('')}</g><path d="M70 0 L100 70 L84 170 L0 170 L0 0Z" fill="#232c52"/><path d="M130 0 L100 70 L116 170 L200 170 L200 0Z" fill="#232c52"/><path d="M70 0 L100 70 M130 0 L100 70" stroke="#0f1530" stroke-width="3"/><path d="M100 70 L100 170" stroke="#0f1530" stroke-width="2"/><circle cx="108" cy="100" r="4" fill="#d6b45a"/><circle cx="108" cy="135" r="4" fill="#d6b45a"/><path d="M30 60 q20 -6 40 0" stroke="#0f1530" stroke-width="2" fill="none"/></svg>
+    <div class="nbadge" id="tgBd"><span class="wing">✈ SKY AIRLINES</span><span class="role">CABIN CREW</span><span class="nm" id="tgN">윤 사 강</span><span class="enm" id="tgE">YOON SA-GANG</span></div>
+    <span class="lbl" id="tgL">명찰 👉</span></div>
    <div class="rd"><i id="tgP"></i></div><button class="holdb" id="tgH">👀 명찰 보기 (꾹)</button></div>`;
   let p=0,holding=false,state='safe',cool=0,timer,raf;
   const S={safe:['물 따르는 중…',''],warn:['흠…?','warn'],look:['👀 !!','look']};
   const set=s=>{state=s;$('tgB').textContent=S[s][0];$('tgB').className='bub2 '+S[s][1];$('tgS').className=S[s][1];$('tgS').src='img/ch/'+(s==='look'?'sg_cabin':'sagang_cabin')+'.webp';
    timer=setTimeout(()=>set(s==='safe'?'warn':s==='warn'?'look':'safe'),s==='safe'?1300+Math.random()*1300:s==='warn'?480:900+Math.random()*600);};
   set('safe');
-  const off=hold($('tgH'),()=>{holding=true;$('tgH').classList.add('on');},()=>{holding=false;$('tgH').classList.remove('on');});
+  const off=hold($('tgH'),()=>{holding=true;$('tgH').classList.add('on');$('tgC').classList.add('zoom');},()=>{holding=false;$('tgH').classList.remove('on');$('tgC').classList.remove('zoom');});
   const loop=now=>{
    if(holding){
     if(state==='look'&&now>cool){cool=now+800;p=Math.max(0,p-28);api.lose('들킬 뻔했다! 눈이 마주쳤다.');}
     else if(state!=='look'){p=Math.min(100,p+.55);if(p>=100){api.win();return;}}
    }
-   $('tgP').style.width=p+'%';$('tgN').style.filter=`blur(${(1-p/100)*7}px)`;$('tgN').style.opacity=.35+p/100*.65;
+   $('tgP').style.width=p+'%';const bl=`blur(${(1-p/100)*6}px)`;$('tgN').style.filter=bl;$('tgE').style.filter=bl;$('tgN').style.opacity=.35+p/100*.65;
    if(!holding&&state!=='look')api.status(p>0?`읽는 중 ${Math.round(p)}%`:'');
    raf=requestAnimationFrame(loop);};
   raf=requestAnimationFrame(loop);
@@ -1253,7 +1273,13 @@ const PROMO={
  h:{type:'두 번의 아침을 지나온 사람',d:'책 한 권과 사진 한 장, 두 사람의 이별을 끝까지 따라간 당신. 이제 진짜 두 사람을 만날 차례예요.',hl:'사강과 지훈, 극장에서 만나요'}};
 const SITE=()=>/^https?:/.test(location.protocol)&&!/claude|anthropic/.test(location.host)?location.origin+location.pathname:'https://4mcip.github.io/breakfast-club/';
 let LAST=null;
-const shareText=()=>`[실연당한 사람들을 위한 일곱 시 조찬모임]\n나의 엔딩: ${LAST.kind}${LAST.score!=null?' (호감도 '+LAST.score+'점)':''}\n나의 이별 유형: ${PROMO[LAST.t].type}\n\n너의 엔딩은? 👉 ${SITE()}`;
+const CONT={
+ s:(n,p)=>`${n} 님과 ${p}의 다음 약속은 12월 30일, 극장에서 이어져요.`,
+ n:(n,p)=>`한강에서 인사를 나눈 ${n} 님과 ${p}. 그 뒤의 이야기는 12월 30일에 이어져요.`,
+ b:(n,p)=>`${n} 님이 ${p}에게 끝내 하지 못한 말, 12월 30일 극장에서 마저 이어 가요.`,
+ q:(n)=>`${n} 님의 일곱 시 조찬모임은 아직 끝나지 않았어요. 12월 30일, 극장에서 다시 열려요.`,
+ h:(n)=>`사강과 지훈, 두 사람의 서사를 끝까지 따라온 ${n} 님. 마지막 장은 12월 30일 극장에서.`};
+const shareText=()=>`[실연당한 사람들을 위한 일곱 시 조찬모임 · 12월 30일 개봉]\n나의 엔딩: ${LAST.kind}${LAST.score!=null?' (호감도 '+LAST.score+'점)':''}\n나의 이별 유형: ${PROMO[LAST.t].type}\n\n너의 엔딩은? 👉 ${SITE()}`;
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok;}}
 async function shareKakao(){const text=shareText();
  if(navigator.share){try{await navigator.share({title:'일곱 시 조찬모임 · 나의 엔딩',text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
@@ -1280,12 +1306,13 @@ function endCard({kind,route,art,h,p,cls,t,score,vid,retry}){
  ov.innerHTML=`<div class="ecard ${cls||''}"><div class="eart">${art||''}</div><div class="ebody">${route?`<div class="eroute">${esc(route)}</div>`:''}<div class="ekind">${esc(kind)}</div><h2>${esc(h)}</h2>${p?`<p>${esc(p)}</p>`:''}
   <div class="etype"><small>나의 이별 유형</small><b>${esc(P.type)}</b><span>${esc(P.d)}</span></div>
   ${vid?'<button class="evid" id="ev">🎬 초대 영상 보기</button>':''}
-  <div class="epromo"><img src="img/${/\bjh\b/.test(cls||'')?'SC33_jh':'SC33'}.jpg" alt=""><div><b>${esc(P.hl)}</b><span>〈실연당한 사람들을 위한 일곱 시 조찬모임〉<br>12월 30일 개봉</span></div></div>
-  <button class="etr" id="etr">▶ 예고편 보러 가기</button>
+  <div class="epromo"><img src="img/${/\bjh\b/.test(cls||'')?'SC33_jh':'SC33'}.jpg" alt=""><div><small>이 이야기는 아직 끝나지 않았어요</small><b>${esc(CONT[t](S.name||'당신',/\bjh\b/.test(cls||'')?'지훈':'사강'))}</b><span>〈실연당한 사람들을 위한 일곱 시 조찬모임〉 12월 30일 개봉</span></div></div>
+  <button class="ebk" id="ebk"><b>🎟️ 12월 30일, 우리 둘의 서사 이어가기</b><span>예매하러 가기 ›</span></button>
+  <button class="etr" id="etr">▶ 예고편 먼저 보기</button>
   <div class="eshare"><button class="kk" id="esk">💬 카톡으로 보내기</button><button class="lk2" id="esl">🔗 링크 복사</button><button class="ig" id="esi" aria-label="인스타 스토리용 이미지">${IG_SVG}</button></div>
   <div class="esub">${retry?'<button id="erk">↺ 기념품 선택부터 다시</button><i>·</i>':''}<button id="erh">처음부터</button><i>·</i><button id="erb">엔딩 수첩 ${n}/8</button></div>
  </div></div>`;
- $('etr').onclick=openTrailer;$('esk').onclick=shareKakao;$('esl').onclick=shareLink;$('esi').onclick=shareInsta;
+ $('etr').onclick=openTrailer;$('ebk').onclick=openBooking;$('esk').onclick=shareKakao;$('esl').onclick=shareLink;$('esi').onclick=shareInsta;
  if($('erk'))$('erk').onclick=toItems;$('erh').onclick=home;$('erb').onclick=()=>book();
  if(vid&&$('ev'))$('ev').onclick=vid;
 }
