@@ -354,6 +354,30 @@ body:has(#mini:not(.hide)) .hearts,body:has(#ov:not(.hide)) .hearts{opacity:0}
 .ebk b{font:700 16px/1.35 "Gowun Batang",serif;word-break:keep-all}.ebk span{font:700 12.5px "Gowun Dodum";opacity:.9}
 @keyframes ebk{50%{transform:scale(1.025)}}
 .etr{min-height:42px!important;background:#fff!important;color:#1d1726!important;border:1.5px solid #1d1726!important;box-shadow:none!important;font-size:14.5px!important}
+
+/* ---- end card v3 ---- */
+.eshare i{border:0!important;flex:none!important}
+.ecard .ebody{padding:16px 18px 18px}
+.ecard h2{font-size:20px;margin:6px 0 4px}.ecard p{font-size:14.5px;margin:0 0 4px}
+.etype{margin:12px 0 10px;padding:10px 12px;background:#fff;border:1px solid #e9e2f2}
+.etype b{font-size:17px}.etype span{font-size:13px}
+.evid{min-height:44px;margin-bottom:8px;font-size:14.5px}
+.epromo{width:100%;border:0;cursor:pointer;font:inherit;padding:10px;gap:12px;margin:0;transition:transform .15s}
+.epromo:active{transform:scale(.98)}
+.eth{position:relative;flex:none;width:70px;height:70px;border-radius:10px;overflow:hidden}.eth img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
+.eth i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:20px;color:#fff;background:rgba(0,0,0,.35)}
+.etx{display:flex;flex-direction:column;gap:2px;min-width:0}.etx small{font-size:11px;color:#f3d9a4}.etx b{font:700 14.5px/1.45 "Gowun Batang",serif;color:#fff;word-break:keep-all}
+.etx em{align-self:flex-start;margin-top:4px;font:700 12px "Gowun Dodum";font-style:normal;color:#2a2040;background:#fff;border-radius:99px;padding:3px 10px}
+.ebk{margin:10px 0 0;padding:11px 12px}
+.eshl{margin:16px 0 8px;font-size:12.5px;color:#6b6178}
+.eshare{display:flex;justify-content:center;gap:18px;border:0;border-radius:0;overflow:visible}
+.eshare button{flex:none!important;width:auto!important;min-height:0!important;background:none!important;border:0!important;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;cursor:pointer;font:600 12px "Gowun Dodum";color:#3a3346}
+.eshare i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;box-shadow:0 4px 10px rgba(0,0,0,.15);transition:transform .15s}
+.eshare button:hover i,.eshare button:active i{transform:translateY(-2px) scale(1.05)}
+.eshare i.kk{background:#fee500}.eshare i.lk2{background:#ece6f7}.eshare i.ig{background:linear-gradient(135deg,#f58529,#dd2a7b 55%,#8134af)}
+.esub{margin-top:16px;padding-top:12px;border-top:1px solid #ebe5f2}
+.epromo{display:flex!important;align-items:center;text-align:left;height:auto!important;min-height:0!important;line-height:normal}
+.etx b{display:block;line-height:1.5!important;white-space:normal}.etx em{display:inline-block;margin-top:6px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -943,7 +967,8 @@ def('j8','지훈 8','필름에 남은 사진',async()=>{
  await say(null,'남은 필름을 맡겨 현상했다. 인화지 위로 무언가가 떠오르기 시작한다.');
  await mscore(8,M_RUB);
  await think('조금만 더 있으면 얼굴이…… 아. 다 나온 거구나.');
- await think('얼굴이 흐려서 누군지 모르겠다. 그날 모임에 온 사람한테 물어봐야겠다.');
+ await think('빛이 번져서 얼굴이 안 보인다. 벚꽃 앞에서 브이를 하고 있는 여자.');
+ await think('누군지는 모르겠지만, 카메라 주인한테는 소중한 사진이겠지. 그날 모임에 온 사람한테 물어봐야겠다.');
  return 'j9';
 });
 
@@ -987,7 +1012,7 @@ def('j10','지훈 10','카메라 주인에게 답이 왔다',async()=>{
  await talk('jh');
  await timeCard('약속 날 저녁','');
  bg('BG_way');
- await say(null,'가는 내내 봉투를 몇 번이나 열어 봤다. 흐릿한 얼굴의 여자가 웃고 있다.');
+ await say(null,'가는 내내 봉투를 몇 번이나 열어 봤다. 빛이 번져 얼굴은 보이지 않지만, 벚꽃 앞에서 브이를 하고 있다.');
  await think('이 사진을 받으면, 그 사람은 어떤 표정을 지을까.');
  bg('CM04');
  await say(null,'한강. 해 질 녘 빛이 강물 위로 길게 깔린다.');
@@ -1100,7 +1125,7 @@ const M_RUB={title:'인화지 문지르기',desc:'인화지를 손가락(마우�
  setup(st,api){
   st.innerHTML='<div class="rub"><canvas id="rp"></canvas><canvas id="rc"></canvas></div><div class="rd"><i id="rpb"></i></div>';
   const W=640,H=400,p=$('rp'),c=$('rc');p.width=c.width=W;p.height=c.height=H;
-  const img=new Image();img.onload=()=>{const x=p.getContext('2d');x.filter='sepia(.3) brightness(1.9) contrast(1.1)';x.drawImage(img,470,330,520,325,0,0,W,H);};img.src='img/SC20.jpg';
+  const img=new Image();img.onload=()=>{const x=p.getContext('2d');const r=W/H,ir=img.width/img.height;let sw=img.width,sh=img.height,sx=0,sy=0;if(ir>r){sw=sh*r;sx=(img.width-sw)/2;}else{sh=sw/r;sy=(img.height-sh)/2;}x.drawImage(img,sx,sy,sw,sh,0,0,W,H);};img.src='img/film_photo.jpg';
   const g=c.getContext('2d');g.fillStyle='#e9e3d6';g.fillRect(0,0,W,H);g.globalCompositeOperation='destination-out';
   const pct=()=>{const d=g.getImageData(0,0,W,H).data;let n=0,t=0;for(let i=3;i<d.length;i+=4*97){t++;if(d[i]<40)n++;}return n/t;};
   const dab=(x,y)=>{const r=g.createRadialGradient(x,y,0,x,y,44);r.addColorStop(0,'rgba(0,0,0,.55)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.beginPath();g.arc(x,y,44,0,7);g.fill();};
@@ -1178,7 +1203,7 @@ const BANK={
    curt:['네. 내일 봬요.'],
    fb:['그럼 해 질 때 봬요.']}],
   rude:['……제가 뭘 잘못했나요.'],flirt:['……하하. 갑자기 그러시면 좀 당황스럽네요.','싫다는 건 아니고요.'],thanks:['제가 고맙죠. 필름까지 챙겨 주시고.'],sorry:['사과하실 일 아니에요.'],laugh:['ㅎㅎ 덕분에 웃네요.'],long:['길게 써 주셔서 고마워요.','글로 보니까 목소리가 들리는 것 같네요.'],q:['그건…… 내일 만나서 말씀드릴게요.'],
-  bye:['내일 봬요, {name} 씨. 사진 기대할게요.']}};
+  bye:['내일 봬요, {name} 씨.']}};
 function aiReply(b,turn,raw){
  const t=NRM(raw),bare=t.replace(/[.!~?…]+$/,'');
  if(!t) return {a:['……?'],p:0};
@@ -1286,19 +1311,19 @@ function endFx(r){
  else{note(392,t,.35,'triangle');note(311.1,t+.28,.9,'triangle');note(155.6,t+.28,1.1,'sine',v*.6);}
 }
 const PROMO={
- s:{type:'먼저 손 내미는 사람',d:'끝난 마음 앞에서도 다음 문을 두드릴 줄 아는 당신. 이 설렘의 다음 장면은 극장에서 이어져요.',hl:'이 설렘, 극장에서 이어 가세요'},
+ s:{type:'먼저 손 내미는 사람',d:'끝난 마음 앞에서도 다음 문을 두드릴 줄 아는 당신. 설렘을 놓치지 않는 사람이에요.',hl:'이 설렘, 극장에서 이어 가세요'},
  n:{type:'조심스러운 배려형',d:'상대가 다칠까 봐 한 발 물러서는 당신. 한 걸음만 더 다가갔다면 어땠을까요?',hl:'한 걸음 더 다가간 이야기, 극장에서'},
- b:{type:'끝내 말 못 하는 사람',d:'하고 싶은 말을 삼킨 채 돌아선 당신. 끝났지만 아직 끝내지 못한 마음, 영화에서 마저 들어 보세요.',hl:'못다 한 이야기의 결말은 극장에서'},
+ b:{type:'끝내 말 못 하는 사람',d:'하고 싶은 말을 삼킨 채 돌아선 당신. 끝났지만 아직 끝내지 못한 마음을 품고 있어요.',hl:'못다 한 이야기의 결말은 극장에서'},
  q:{type:'아직은 혼자가 편한 사람',d:'오늘은 여기까지. 마음이 준비되면, 일곱 시 조찬모임이 언제든 기다려요.',hl:'다음 아침은 극장에서'},
- h:{type:'두 번의 아침을 지나온 사람',d:'책 한 권과 사진 한 장, 두 사람의 이별을 끝까지 따라간 당신. 이제 진짜 두 사람을 만날 차례예요.',hl:'사강과 지훈, 극장에서 만나요'}};
+ h:{type:'두 번의 아침을 지나온 사람',d:'책 한 권과 사진 한 장, 두 사람의 이별을 끝까지 따라간 당신. 누구보다 다정한 관찰자예요.',hl:'사강과 지훈, 극장에서 만나요'}};
 const SITE=()=>/^https?:/.test(location.protocol)&&!/claude|anthropic/.test(location.host)?location.origin+location.pathname:'https://4mcip.github.io/breakfast-club/';
 let LAST=null;
 const CONT={
- s:(n,p)=>`${n} 님과 ${p}의 다음 약속은 12월 30일, 극장에서 이어져요.`,
- n:(n,p)=>`한강에서 인사를 나눈 ${n} 님과 ${p}. 그 뒤의 이야기는 12월 30일에 이어져요.`,
- b:(n,p)=>`${n} 님이 ${p}에게 끝내 하지 못한 말, 12월 30일 극장에서 마저 이어 가요.`,
- q:(n)=>`${n} 님의 일곱 시 조찬모임은 아직 끝나지 않았어요. 12월 30일, 극장에서 다시 열려요.`,
- h:(n)=>`사강과 지훈, 두 사람의 서사를 끝까지 따라온 ${n} 님. 마지막 장은 12월 30일 극장에서.`};
+ s:(n,p)=>`${n} 님과 ${p}의 다음 약속은 극장에서 이어져요.`,
+ n:(n,p)=>`한강에서 인사를 나눈 ${n} 님과 ${p}, 그 뒤의 이야기가 궁금하다면.`,
+ b:(n,p)=>`${n} 님이 ${p}에게 끝내 하지 못한 말, 극장에서 마저 이어 가요.`,
+ q:(n)=>`${n} 님의 일곱 시 조찬모임, 극장에서 다시 열려요.`,
+ h:(n)=>`두 사람의 서사를 끝까지 따라온 ${n} 님, 마지막 장은 극장에서.`};
 const shareText=()=>`[실연당한 사람들을 위한 일곱 시 조찬모임 · 12월 30일 개봉]\n나의 엔딩: ${LAST.kind}${LAST.score!=null?' (호감도 '+LAST.score+'점)':''}\n나의 이별 유형: ${PROMO[LAST.t].type}\n\n너의 엔딩은? 👉 ${SITE()}`;
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok;}}
 async function shareKakao(){const text=shareText();
@@ -1326,10 +1351,10 @@ function endCard({kind,route,art,h,p,cls,t,score,vid,retry}){
  ov.innerHTML=`<div class="ecard ${cls||''}"><div class="eart">${art||''}</div><div class="ebody">${route?`<div class="eroute">${esc(route)}</div>`:''}<div class="ekind">${esc(kind)}</div><h2>${esc(h)}</h2>${p?`<p>${esc(p)}</p>`:''}
   <div class="etype"><small>나의 이별 유형</small><b>${esc(P.type)}</b><span>${esc(P.d)}</span></div>
   ${vid?'<button class="evid" id="ev">🎬 초대 영상 보기</button>':''}
-  <div class="epromo"><img src="img/${/\bjh\b/.test(cls||'')?'SC33_jh':'SC33'}.jpg" alt=""><div><small>이 이야기는 아직 끝나지 않았어요</small><b>${esc(CONT[t](S.name||'당신',/\bjh\b/.test(cls||'')?'지훈':'사강'))}</b><span>〈실연당한 사람들을 위한 일곱 시 조찬모임〉 12월 30일 개봉</span></div></div>
+  <button class="epromo" id="etr"><span class="eth"><img src="img/${/\bjh\b/.test(cls||'')?'SC33_jh':'SC33'}.jpg" alt=""><i>▶</i></span><span class="etx"><small>이 이야기는 아직 끝나지 않았어요</small><b>${esc(CONT[t](S.name||'당신',/\bjh\b/.test(cls||'')?'지훈':'사강'))}</b><em>▶ 예고편 보기</em></span></button>
   <button class="ebk" id="ebk"><b>🎟️ 12월 30일, 우리 둘의 서사 이어가기</b><span>예매하러 가기 ›</span></button>
-  <button class="etr" id="etr">▶ 예고편 먼저 보기</button>
-  <div class="eshare"><button class="kk" id="esk">💬 카톡으로 보내기</button><button class="lk2" id="esl">🔗 링크 복사</button><button class="ig" id="esi" aria-label="인스타 스토리용 이미지">${IG_SVG}</button></div>
+  <div class="eshl">내 엔딩, 친구에게도 보여 주기 👇</div>
+  <div class="eshare"><button id="esk"><i class="kk">💬</i><span>카톡</span></button><button id="esl"><i class="lk2">🔗</i><span>링크 복사</span></button><button id="esi"><i class="ig">📸</i><span>인스타 스토리</span></button></div>
   <div class="esub">${retry?'<button id="erk">↺ 기념품 선택부터 다시</button><i>·</i>':''}<button id="erh">처음부터</button><i>·</i><button id="erb">엔딩 수첩 ${n}/8</button></div>
  </div></div>`;
  $('etr').onclick=openTrailer;$('ebk').onclick=openBooking;$('esk').onclick=shareKakao;$('esl').onclick=shareLink;$('esi').onclick=shareInsta;
