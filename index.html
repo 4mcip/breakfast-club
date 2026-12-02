@@ -407,6 +407,20 @@ body:has(#mini:not(.hide)) .hearts,body:has(#ov:not(.hide)) .hearts{opacity:0}
 .esub{margin-top:18px!important;padding-top:12px!important}
 .esub button{font-size:12.5px!important;color:#7a7088!important;text-decoration:none!important}
 .esub button:hover{color:#3a2d5c!important;text-decoration:underline!important}
+
+/* ---- end card v5 ---- */
+.ecard .ebody,.ecard .ebody *{text-align:center}
+.etype{text-align:center}
+.epromo2{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;margin-top:16px;padding:18px 16px;border:0;border-radius:14px;background-size:cover;background-position:center 30%;color:#fff;cursor:pointer;font:inherit}
+.epromo2 b{font:700 15px/1.5 "Gowun Dodum",sans-serif;word-break:keep-all}
+.epromo2 span{font:700 12.5px "Gowun Dodum";background:#fff;color:#231b35;border-radius:99px;padding:5px 14px}
+.ebk2{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:10px;padding:12px;border:0;border-radius:14px;background:#e5484d;color:#fff;cursor:pointer;box-shadow:0 6px 14px rgba(229,72,77,.28)}
+.ebk2 small{font:400 12.5px "Gowun Dodum";color:#ffe3e4}.ebk2 b{font:700 18px "Gowun Dodum";color:#fff}
+.esh2{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px}
+.esh2>b{font:700 15px "Gowun Dodum";color:#1d1726}
+.esh2>div{display:flex;gap:10px}
+.esh2 button{width:44px;height:44px;border-radius:50%;border:0;background:#111;display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.esh2 button:hover,.esh2 button:active{transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -1378,10 +1392,9 @@ function endCard({kind,route,art,h,p,cls,t,score,vid,retry}){
  ov.innerHTML=`<div class="ecard ${cls||''}"><div class="eart">${art||''}</div><div class="ebody">${route?`<div class="eroute">${esc(route)}</div>`:''}<div class="ekind">${esc(kind)}</div><h2>${esc(h)}</h2>${p?`<p>${esc(p)}</p>`:''}
   <div class="etype"><small>나의 이별 유형</small><b>${esc(P.type)}</b><span>${esc(P.d)}</span></div>
   ${vid?'<button class="evid" id="ev">🎬 초대 영상 보기</button>':''}
-  <button class="epromo" id="etr"><span class="eth"><img src="img/${/\bjh\b/.test(cls||'')?'SC33_jh':'SC33'}.jpg" alt=""><i>▶</i></span><span class="etx"><small>이 이야기는 아직 끝나지 않았어요</small><b>${esc(CONT[t](S.name||'당신',/\bjh\b/.test(cls||'')?'지훈':'사강'))}</b><em>▶ 예고편 보기</em></span></button>
-  <button class="ebk" id="ebk"><b>🎟️ 12월 30일, 우리 둘의 서사 이어가기</b><span>예매하러 가기 ›</span></button>
-  <div class="eshl">내 엔딩, 친구에게도 보여 주기 👇</div>
-  <div class="eshare"><button id="esk"><i class="kk">💬</i><span>카톡</span></button><button id="esl"><i class="lk2">🔗</i><span>링크 복사</span></button><button id="esi"><i class="ig">📸</i><span>인스타 스토리</span></button></div>
+  <button class="epromo2" id="etr" style="background-image:linear-gradient(rgba(20,14,34,.72),rgba(20,14,34,.82)),url(img/${/\bjh\b/.test(cls||'')?'SC33_jh':'SC33'}.jpg)"><b>${esc(CONT[t](S.name||'당신',/\bjh\b/.test(cls||'')?'지훈':'사강'))}</b><span>▶ 예고편 보기</span></button>
+  <button class="ebk2" id="ebk"><small>12월 30일, 우리 둘의 서사 이어가기</small><b>🎟️ 예매하러 가기</b></button>
+  <div class="esh2"><b>내 엔딩 공유하기</b><div><button id="esk" aria-label="카카오톡 공유"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7S17 4 12 4z"/></svg></button><button id="esl" aria-label="링크 복사"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button><button id="esi" aria-label="인스타 스토리 이미지"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg></button></div></div>
   <div class="esub">${retry?'<button id="erk">↺ 기념품 선택부터 다시</button><i>·</i>':''}<button id="erh">처음부터</button><i>·</i><button id="erb">엔딩 수첩 ${n}/8</button></div>
  </div></div>`;
  $('etr').onclick=openTrailer;$('ebk').onclick=openBooking;$('esk').onclick=shareKakao;$('esl').onclick=shareLink;$('esi').onclick=shareInsta;
@@ -1393,7 +1406,7 @@ async function result(rt,r,failAt){
  let hid=false;if((id==='sg_s'||id==='jh_s')&&got.sg_s&&got.jh_s&&!got.hidden){collect('hidden');hid=true;}
  if(AUTO){AUTO.end={id,total:total(),sc:{...S.sc},failAt:failAt||null,hidden:hid};AUTO.log.push('■ '+id+(failAt?'@'+failAt:'')+' '+total()+(hid?' +hidden':''));return null;}
  const key=r==='b'?id+failAt:id;const [h,p]=ECARD[key];
- const route=(rt==='sg'?'사강 편':'지훈 편')+' · 호감도 '+Math.max(0,total())+'점'+(first?' · 새 엔딩':'');
+ const route=(rt==='sg'?'사강 편':'지훈 편')+' · 호감도 '+Math.max(0,total())+'점'+(first?' · ✨ 처음 본 엔딩':'');
  const show=()=>endCard({kind:KIND[r],route,art:r==='s'?ART.s:ART[key],h,p,cls:'r-'+r+' '+rt,t:r,score:Math.max(0,total()),retry:true,vid:r==='s'?()=>playVid(rt,hid,show):null});
  show();endFx(r);
  return null;
