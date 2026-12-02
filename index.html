@@ -257,7 +257,7 @@ details{margin-top:14px;font-size:14px}summary{cursor:pointer;color:var(--dim);m
 .ov.fx-s{animation:fxs 1.6s ease}.ov.fx-b{animation:fxb 2.4s ease forwards}
 @keyframes fxs{0%{background:rgba(255,240,250,.9)}100%{background:rgba(12,10,16,.72)}}
 @keyframes fxb{0%{background:rgba(12,10,16,.4)}100%{background:rgba(4,3,6,.92)}}
-.ov.fx-b .ecard{filter:saturate(.75)}
+.ov.fx-b .ecard{filter:none}
 
 .bp-wrap{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(56px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));background:rgba(10,8,16,.45);transition:opacity .45s;animation:fadein .4s}
 .bp-wrap.out{opacity:0}
@@ -379,6 +379,34 @@ body:has(#mini:not(.hide)) .hearts,body:has(#ov:not(.hide)) .hearts{opacity:0}
 .epromo{display:flex!important;align-items:center;text-align:left;height:auto!important;min-height:0!important;line-height:normal}
 .etx b{display:block;line-height:1.5!important;white-space:normal}.etx em{display:inline-block;margin-top:6px;line-height:1.4}
 .breset{display:block;margin:10px auto 0;background:none;border:0;color:#8d849c;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:6px}.breset.arm{color:#f0a6bd;font-weight:700;text-decoration:none}
+
+/* ---- end card v4 (readability) ---- */
+.ecard{background:#fff;color:#1d1726;font-family:"Gowun Dodum",system-ui,sans-serif}
+.ecard .ebody{padding:18px 20px 16px;text-align:center}
+.eroute{font-size:12.5px;color:#7a7088;letter-spacing:.2px}
+.ekind{font-size:16px!important;padding:5px 14px!important;margin:8px 0 6px!important}
+.ecard h2{font:700 21px/1.4 "Gowun Batang",serif;color:#1d1726;margin:4px 0 6px}
+.ecard p{font:14px/1.65 "Gowun Dodum",sans-serif;color:#5a5266;margin:0}
+.etype{margin:16px 0 0!important;padding:14px 0 0!important;background:none!important;border:0!important;border-top:1px solid #eee8f4!important;border-radius:0!important}
+.etype small{font-size:12px;color:#9a90a8}
+.etype b{font-style:normal!important;font:700 18px/1.4 "Gowun Batang",serif!important;color:#3a2d5c;margin:2px 0 4px}
+.etype span{font-size:13.5px;line-height:1.6;color:#5a5266}
+.evid{margin:14px 0 0!important}
+.epromo{margin-top:16px!important;padding:12px!important;border-radius:14px;background:#231b35!important;box-shadow:none}
+.eth{width:64px!important;height:64px!important}
+.etx small{font-size:11.5px;color:#d8c8f4!important;font-weight:400}
+.etx b{font:700 15px/1.5 "Gowun Dodum",sans-serif!important;color:#fff}
+.etx em{background:#fff;color:#231b35;font-size:12px}
+.ebk{margin-top:10px!important;padding:13px 12px!important;border-radius:14px!important;background:#e5484d!important;animation:none!important;box-shadow:0 6px 14px rgba(229,72,77,.28)!important}
+.ebk b{font:700 16px/1.35 "Gowun Dodum",sans-serif!important;color:#fff}
+.ebk span{font-size:12.5px;color:#ffe3e4;opacity:1!important}
+.eshl{margin:20px 0 10px!important;font-size:13px!important;color:#5a5266!important}
+.eshare{gap:22px!important}
+.eshare i{width:46px!important;height:46px!important;font-size:20px!important;box-shadow:none!important;border:1px solid rgba(0,0,0,.06)!important}
+.eshare span{font-size:12px;color:#3a3346}
+.esub{margin-top:18px!important;padding-top:12px!important}
+.esub button{font-size:12.5px!important;color:#7a7088!important;text-decoration:none!important}
+.esub button:hover{color:#3a2d5c!important;text-decoration:underline!important}
 </style>
 </head>
 <body>
