@@ -311,6 +311,12 @@ details{margin-top:14px;font-size:14px}summary{cursor:pointer;color:var(--dim);m
 .gvi img{width:100%;height:100%;object-fit:cover;border-radius:6px;pointer-events:none}
 .gvi.env{width:72px;height:50px;margin:-25px 0 0 -36px;background:#e8dcc0}
 .gvi.on{transform:scale(1.12);cursor:grabbing}.gvi.bump{animation:gshake .35s}@keyframes gshake{25%{translate:-6px 0}75%{translate:6px 0}}.gvi.given{transition:opacity .6s;opacity:.0}
+.en{border-color:color-mix(in srgb,var(--c) 30%,transparent)}
+.en.got{background:color-mix(in srgb,var(--c) 17%,rgba(255,255,255,.03));border:1.5px solid var(--c);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent) inset}
+.en.got .k{color:var(--c)}.en.lock .k small{color:color-mix(in srgb,var(--c) 55%,#8d849c)}
+.ecomh{margin:22px 0 0;padding-top:16px;border-top:1px dashed rgba(255,255,255,.18);font:700 15px "Gowun Batang",serif;color:#d8cfe6}
+.ecom{margin-top:10px!important}
+.ecard.r-s .ekind{background:#ffe0ee!important;color:#c2367a!important}.ecard.r-n .ekind{background:#dff5e6!important;color:#2f8a50!important}.ecard.r-b .ekind{background:#e2ebfc!important;color:#3c63b4!important}.ecard.r-q .ekind{background:#f5e6dc!important;color:#9a5f3c!important}.ecard.r-h .ekind{background:#fbf0d6!important;color:#9a7420!important}
 </style>
 </head>
 <body>
@@ -356,13 +362,13 @@ const S={};
 const fresh=()=>Object.assign(S,{name:'',sawTag:false,route:null,sc:{},clue:{},msg9:'',jmsg:'',printed:false,photo:false,started:false});
 fresh();
 const ENDS=[
- {id:'sg_s',r:'sg',k:'💗 HAPPY END',c:'var(--sg)',q:'다음 약속이 생겼다.',h:'호감도 80~100점'},
- {id:'sg_n',r:'sg',k:'🌿 NORMAL END',c:'var(--sg)',q:'무사히 전했다. 책은 주인에게 돌아갔다.',h:'호감도 40~79점'},
- {id:'sg_b',r:'sg',k:'💧 SAD END',c:'var(--sg)',q:'우리 이야기는 여기서 멈췄다.',h:'호감도 39점 이하 · 마음이 멀어지는 선택'},
- {id:'jh_s',r:'jh',k:'💗 HAPPY END',c:'var(--jh)',q:'다음 약속이 생겼다.',h:'호감도 80~100점'},
- {id:'jh_n',r:'jh',k:'🌿 NORMAL END',c:'var(--jh)',q:'무사히 전했다. 한강에서 인사를 나누고 헤어졌다.',h:'호감도 40~79점'},
- {id:'jh_b',r:'jh',k:'💧 SAD END',c:'var(--jh)',q:'우리 이야기는 여기서 멈췄다.',h:'호감도 39점 이하 · 마음이 멀어지는 선택'},
- {id:'quit',r:'c',k:'🚪 BAD END',c:'var(--com)',q:'오늘의 이야기는 여기까지.',h:'중간에 오늘은 여기까지 하고 돌아가면'},
+ {id:'sg_s',r:'sg',k:'💗 HAPPY END',c:'#ff8fbd',q:'다음 약속이 생겼다.',h:'호감도 80~100점'},
+ {id:'sg_n',r:'sg',k:'🌿 NORMAL END',c:'#7fd39a',q:'무사히 전했다. 책은 주인에게 돌아갔다.',h:'호감도 40~79점'},
+ {id:'sg_b',r:'sg',k:'💧 SAD END',c:'#7fa7ef',q:'우리 이야기는 여기서 멈췄다.',h:'호감도 39점 이하 · 마음이 멀어지는 선택'},
+ {id:'jh_s',r:'jh',k:'💗 HAPPY END',c:'#ff8fbd',q:'다음 약속이 생겼다.',h:'호감도 80~100점'},
+ {id:'jh_n',r:'jh',k:'🌿 NORMAL END',c:'#7fd39a',q:'무사히 전했다. 한강에서 인사를 나누고 헤어졌다.',h:'호감도 40~79점'},
+ {id:'jh_b',r:'jh',k:'💧 SAD END',c:'#7fa7ef',q:'우리 이야기는 여기서 멈췄다.',h:'호감도 39점 이하 · 마음이 멀어지는 선택'},
+ {id:'quit',r:'c',k:'🚪 BAD END',c:'#c79a7a',q:'오늘의 이야기는 여기까지.',h:'중간에 오늘은 여기까지 하고 돌아가면'},
  {id:'hidden',r:'c',k:'🗝️ HIDDEN END',c:'#f3d9a4',q:'두 사람의 초대를 모두 모았다.',h:'두 루트 모두 HAPPY END를 보면'}];
 let got=store.get('x7.endings',{});
 const MAXP=100,PT={'-1':-20,'0':10,'1':20};const pt=v=>PT[v];
@@ -1212,7 +1218,8 @@ async function result(rt,r,failAt){
  const key=r==='b'?id+failAt:id;const [h,p]=ECARD[key];
  const route=(rt==='sg'?'수지 편':'이진욱 편')+' · 호감도 '+Math.max(0,total())+'점'+(first?' · 새 엔딩':'');
  const show=()=>{endCard({kind:KIND[r],route,art:r==='s'?ART.s:ART[key],img:null,h,p,cls:'r-'+r+' '+rt,
-   btns:(r==='s'?'<button class="pri" id="rv">🎬 초대 영상 보기</button>':'')+'<button class="'+(r==='s'?'':'pri')+'" id="rh">처음부터 다시</button><button id="rb2">엔딩 수첩</button>'});
+   btns:(r==='s'?'<button class="pri" id="rv">🎬 초대 영상 보기</button>':'')+'<button class="'+(r==='s'?'':'pri')+'" id="rk">🎁 실연기념품 선택으로 돌아가기</button><button id="rh">처음부터 다시</button><button id="rb2">엔딩 수첩</button>'});
+  $('rk').onclick=toItems;
   if($('rv'))$('rv').onclick=()=>playVid(rt,hid,show);
   $('rh').onclick=home;$('rb2').onclick=()=>book();};
  show();endFx(r);
@@ -1226,7 +1233,7 @@ function playVid(rt,hid,back){
  const step=()=>{if(i>=v.l.length)return end();d.querySelector('.cap').innerHTML=`<span style="color:var(--${rt})">${v.who}</span> ${esc(v.l[i++])}`;};
  step();const t=setInterval(step,2600);d.querySelector('.skip').onclick=end;
 }
-function hidden(){endCard({kind:'🗝️ HIDDEN END',route:'두 루트 모두 성공',art:ART.hidden,h:'두 사람의 초대를 모두 모았다.',p:'책 한 권, 사진 한 장. 두 번의 아침이 약속으로 남았다.',cls:'r-h',btns:'<button class="pri" id="hh">처음부터 다시</button><button id="hb">엔딩 수첩</button>'});endFx('s');$('hh').onclick=home;$('hb').onclick=()=>book();}
+function hidden(){endCard({kind:'🗝️ HIDDEN END',route:'두 루트 모두 성공',art:ART.hidden,h:'두 사람의 초대를 모두 모았다.',p:'책 한 권, 사진 한 장. 두 번의 아침이 약속으로 남았다.',cls:'r-h',btns:'<button class="pri" id="hk">🎁 실연기념품 선택으로 돌아가기</button><button id="hh">처음부터 다시</button><button id="hb">엔딩 수첩</button>'});endFx('s');$('hk').onclick=toItems;$('hh').onclick=home;$('hb').onclick=()=>book();}
 function quit(){
  if(pend) pend.rej();run++;clearUI();collect('quit');
  endCard({kind:'🚪 BAD END',route:'',art:ART.quit,h:'오늘의 이야기는 여기까지.',p:'오늘 내 몫은 여기까지. 문을 닫고 집으로 돌아간다.',cls:'r-q',btns:'<button class="pri" id="qh">처음부터 다시</button><button id="qb2">엔딩 수첩</button>'});
@@ -1234,13 +1241,14 @@ function quit(){
 }
 
 /* ---------- menus ---------- */
+function toItems(){if(pend) pend.rej();run++;clearUI();S.route=null;S.sc={};$('title').style.display='none';$('top').hidden=false;go('c5');}
 function home(){if(pend) pend.rej();run++;clearUI();$('top').hidden=true;$('title').style.display='';}
 function start(){startMusic();fresh();$('title').style.display='none';$('top').hidden=false;go('c1');}
 function book(fromTitle){
  const ov=$('ov');ov.classList.remove('hide');const n=ENDS.filter(e=>got[e.id]).length;
  const cell=e=>`<div class="en ${got[e.id]?'got':'lock'}" style="--c:${e.c}"><div class="k">${got[e.id]?e.k:'???'} <small>(${esc(e.h)})</small></div>${got[e.id]?`<div class="q">${esc(e.q)}</div>`:''}</div>`;
  const col=(r,t,c)=>`<div class="ecol"><h3 style="color:${c}">♥ ${t}</h3>${ENDS.filter(e=>e.r===r).map(cell).join('')}</div>`;
- ov.innerHTML=`<div class="sheet"><h2>엔딩 수첩</h2><p class="muted">${n} / 8 수집</p><div class="ecols">${col('sg','수지 루트','var(--sg)')}${col('jh','이진욱 루트','var(--jh)')}</div><div class="ecom">${ENDS.filter(e=>e.r==='c').map(cell).join('')}</div>
+ ov.innerHTML=`<div class="sheet"><h2>엔딩 수첩</h2><p class="muted">${n} / 8 수집</p><div class="ecols">${col('sg','수지 루트','var(--sg)')}${col('jh','이진욱 루트','var(--jh)')}</div><div class="ecomh">✦ 공통 엔딩</div><div class="ecom">${ENDS.filter(e=>e.r==='c').map(cell).join('')}</div>
  <details><summary>장면 바로가기 (검수용)</summary><div class="jump">${Object.entries(SC).map(([k,s])=>`<button data-k="${k}">${s.part} · ${s.title}</button>`).join('')}</div></details>
  <button class="close" id="bc">닫기</button></div>`;
  $('bc').onclick=()=>{ov.classList.add('hide');if(!fromTitle)home();};
