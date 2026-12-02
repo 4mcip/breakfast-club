@@ -327,6 +327,18 @@ details{margin-top:14px;font-size:14px}summary{cursor:pointer;color:var(--dim);m
 .clu span b{color:#f3d9a4;margin-right:4px}.clu span.ok{border-style:solid;border-color:#f3d9a4;background:rgba(243,217,164,.15);color:#fff}
 .chip#where{min-width:0;flex:0 1 auto}.hearts{position:absolute;left:max(3vw,12px);top:calc(54px + env(safe-area-inset-top))}
 body:has(#mini:not(.hide)) .hearts,body:has(#ov:not(.hide)) .hearts{opacity:0}
+.ov:has(.ecard){align-items:flex-start}.ecard{margin:auto}.ecard .eart{aspect-ratio:400/170}
+.eend{display:none}
+.etype{margin:12px 0 12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #e4dcef;text-align:center}
+.etype small{display:block;font-size:12px;color:#8a8098}.etype b{display:block;font:700 18px "Gowun Batang",serif;margin:2px 0 4px;color:#2a2238}.etype span{display:block;font-size:13.5px;line-height:1.55;color:#4a4256;word-break:keep-all}
+.evid{width:100%;min-height:46px;border-radius:12px;border:0;background:#1d1726;color:#fff;font:700 15px "Gowun Dodum";margin-bottom:10px;cursor:pointer}
+.epromo{display:flex;gap:12px;align-items:center;text-align:left;padding:10px;border-radius:14px;background:linear-gradient(135deg,#2a2040,#4a3870);color:#fff}
+.epromo img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}.epromo b{display:block;font:700 15px/1.4 "Gowun Batang",serif;word-break:keep-all}.epromo span{display:block;font-size:12px;line-height:1.5;color:#d9ccf2;margin-top:2px}
+.etr{width:100%;min-height:50px;margin:10px 0 10px;border-radius:12px;border:0;background:#e5484d;color:#fff;font:700 16px "Gowun Dodum";cursor:pointer;box-shadow:0 6px 16px rgba(229,72,77,.35)}
+.eshare{display:flex;border-radius:14px;overflow:hidden;border:2px solid #2a2238}
+.eshare button{border:0;min-height:50px;white-space:nowrap;font:700 14px "Gowun Dodum";cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+.eshare .kk{flex:1.25;background:#fee500;color:#3a1d1d}.eshare .lk2{flex:1;background:#9b6cf0;color:#fff;border-left:2px solid #2a2238}.eshare .ig{width:56px;flex:none;background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af);border-left:2px solid #2a2238}
+.esub{display:flex;justify-content:center;align-items:center;gap:2px;white-space:nowrap;margin-top:12px;flex-wrap:wrap}.esub button{background:none;border:0;color:#6b6178;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:4px}.esub i{color:#b9b0c8;font-style:normal}
 </style>
 </head>
 <body>
@@ -1233,9 +1245,49 @@ function endFx(r){
  else if(r==='n'){[[392,493.9,587.3]].forEach(ch=>ch.forEach(f=>note(f,t,2.6,'sine',v*.7)));note(784,t+.5,2.2,'sine',v*.35);}
  else{note(392,t,.35,'triangle');note(311.1,t+.28,.9,'triangle');note(155.6,t+.28,1.1,'sine',v*.6);}
 }
-function endCard({kind,route,art,img,h,p,btns,cls}){
- const ov=$('ov');ov.classList.remove('hide');sprite(null);
- ov.innerHTML=`<div class="ecard ${cls||''}"><div class="eart">${img?`<img src="img/${img}.jpg" alt="">`:''}${art||''}</div><div class="ebody">${route?`<div class="eroute">${esc(route)}</div>`:''}<div class="ekind">${esc(kind)}</div><h2>${esc(h)}</h2>${p?`<p>${esc(p)}</p>`:''}<div class="eend">— 이번 이야기는 여기서 끝났어요 —</div><div class="btns">${btns}</div></div></div>`;
+const PROMO={
+ s:{type:'먼저 손 내미는 사람',d:'끝난 마음 앞에서도 다음 문을 두드릴 줄 아는 당신. 이 설렘의 다음 장면은 극장에서 이어져요.',hl:'이 설렘, 극장에서 이어 가세요'},
+ n:{type:'조심스러운 배려형',d:'상대가 다칠까 봐 한 발 물러서는 당신. 한 걸음만 더 다가갔다면 어땠을까요?',hl:'한 걸음 더 다가간 이야기, 극장에서'},
+ b:{type:'끝내 말 못 하는 사람',d:'하고 싶은 말을 삼킨 채 돌아선 당신. 끝났지만 아직 끝내지 못한 마음, 영화에서 마저 들어 보세요.',hl:'못다 한 이야기의 결말은 극장에서'},
+ q:{type:'아직은 혼자가 편한 사람',d:'오늘은 여기까지. 마음이 준비되면, 일곱 시 조찬모임이 언제든 기다려요.',hl:'다음 아침은 극장에서'},
+ h:{type:'두 번의 아침을 지나온 사람',d:'책 한 권과 사진 한 장, 두 사람의 이별을 끝까지 따라간 당신. 이제 진짜 두 사람을 만날 차례예요.',hl:'사강과 지훈, 극장에서 만나요'}};
+const SITE=()=>/^https?:/.test(location.protocol)&&!/claude|anthropic/.test(location.host)?location.origin+location.pathname:'https://4mcip.github.io/breakfast-club/';
+let LAST=null;
+const shareText=()=>`[실연당한 사람들을 위한 일곱 시 조찬모임]\n나의 엔딩: ${LAST.kind}${LAST.score!=null?' (호감도 '+LAST.score+'점)':''}\n나의 이별 유형: ${PROMO[LAST.t].type}\n\n너의 엔딩은? 👉 ${SITE()}`;
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok;}}
+async function shareKakao(){const text=shareText();
+ if(navigator.share){try{await navigator.share({title:'일곱 시 조찬모임 · 나의 엔딩',text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+ await copyText(text);toast('결과 문구를 복사했어요. 카톡 대화창에 붙여 넣어 주세요!');}
+async function shareLink(){await copyText(SITE());toast('링크를 복사했어요 🔗');}
+function storyImg(){const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#1b1530');g.addColorStop(1,'#3b2c5c');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.textAlign='center';x.fillStyle='#cbb7f3';x.font='500 40px "Gowun Batang",serif';x.fillText('실연당한 사람들을 위한',540,260);x.fillText('일곱 시 조찬모임',540,320);
+ x.fillStyle='#fff';x.font='700 96px "Gowun Batang",serif';x.fillText(LAST.kind,540,720);
+ if(LAST.score!=null){x.fillStyle='#f3d9a4';x.font='600 52px system-ui';x.fillText('💗 호감도 '+LAST.score+'점',540,830);}
+ x.fillStyle='#e4d9f6';x.font='400 44px "Gowun Batang",serif';x.fillText('나의 이별 유형',540,1010);
+ x.fillStyle='#fff';x.font='700 70px "Gowun Batang",serif';x.fillText(PROMO[LAST.t].type,540,1110);
+ const words=LAST.h;x.fillStyle='#cbb7f3';x.font='400 42px "Gowun Batang",serif';x.fillText('“'+words+'”',540,1260);
+ x.fillStyle='#f3d9a4';x.font='700 56px system-ui';x.fillText('12월 30일 개봉',540,1620);
+ x.fillStyle='#cbb7f3';x.font='400 38px system-ui';x.fillText('너의 엔딩은? '+SITE().replace(/^https?:\/\//,''),540,1700);
+ return new Promise(r=>c.toBlob(r,'image/png'));}
+async function shareInsta(){const b=await storyImg();const f=new File([b],'my-ending.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText()});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='일곱시조찬모임_나의엔딩.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ toast('스토리용 이미지를 저장했어요. 인스타 스토리에 올려 보세요!');}
+const IG_SVG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>';
+function endCard({kind,route,art,h,p,cls,t,score,vid,retry}){
+ const ov=$('ov');ov.classList.remove('hide');sprite(null);LAST={kind,t,score,h};const P=PROMO[t];const n=ENDS.filter(e=>got[e.id]).length;
+ ov.innerHTML=`<div class="ecard ${cls||''}"><div class="eart">${art||''}</div><div class="ebody">${route?`<div class="eroute">${esc(route)}</div>`:''}<div class="ekind">${esc(kind)}</div><h2>${esc(h)}</h2>${p?`<p>${esc(p)}</p>`:''}
+  <div class="etype"><small>나의 이별 유형</small><b>${esc(P.type)}</b><span>${esc(P.d)}</span></div>
+  ${vid?'<button class="evid" id="ev">🎬 초대 영상 보기</button>':''}
+  <div class="epromo"><img src="img/${/\bjh\b/.test(cls||'')?'SC33_jh':'SC33'}.jpg" alt=""><div><b>${esc(P.hl)}</b><span>〈실연당한 사람들을 위한 일곱 시 조찬모임〉<br>12월 30일 개봉</span></div></div>
+  <button class="etr" id="etr">▶ 예고편 보러 가기</button>
+  <div class="eshare"><button class="kk" id="esk">💬 카톡으로 보내기</button><button class="lk2" id="esl">🔗 링크 복사</button><button class="ig" id="esi" aria-label="인스타 스토리용 이미지">${IG_SVG}</button></div>
+  <div class="esub">${retry?'<button id="erk">↺ 기념품 선택부터 다시</button><i>·</i>':''}<button id="erh">처음부터</button><i>·</i><button id="erb">엔딩 수첩 ${n}/8</button></div>
+ </div></div>`;
+ $('etr').onclick=openTrailer;$('esk').onclick=shareKakao;$('esl').onclick=shareLink;$('esi').onclick=shareInsta;
+ if($('erk'))$('erk').onclick=toItems;$('erh').onclick=home;$('erb').onclick=()=>book();
+ if(vid&&$('ev'))$('ev').onclick=vid;
 }
 async function result(rt,r,failAt){
  const id=rt+'_'+r;const first=collect(id);
@@ -1243,11 +1295,7 @@ async function result(rt,r,failAt){
  if(AUTO){AUTO.end={id,total:total(),sc:{...S.sc},failAt:failAt||null,hidden:hid};AUTO.log.push('■ '+id+(failAt?'@'+failAt:'')+' '+total()+(hid?' +hidden':''));return null;}
  const key=r==='b'?id+failAt:id;const [h,p]=ECARD[key];
  const route=(rt==='sg'?'사강 편':'지훈 편')+' · 호감도 '+Math.max(0,total())+'점'+(first?' · 새 엔딩':'');
- const show=()=>{endCard({kind:KIND[r],route,art:r==='s'?ART.s:ART[key],img:null,h,p,cls:'r-'+r+' '+rt,
-   btns:(r==='s'?'<button class="pri" id="rv">🎬 초대 영상 보기</button>':'')+'<button class="'+(r==='s'?'':'pri')+'" id="rk">🎁 실연기념품 선택으로 돌아가기</button><button id="rt">🎞️ 예고편 보기</button><button id="rh">처음부터 다시</button><button id="rb2">엔딩 수첩</button>'});
-  $('rk').onclick=toItems;$('rt').onclick=openTrailer;
-  if($('rv'))$('rv').onclick=()=>playVid(rt,hid,show);
-  $('rh').onclick=home;$('rb2').onclick=()=>book();};
+ const show=()=>endCard({kind:KIND[r],route,art:r==='s'?ART.s:ART[key],h,p,cls:'r-'+r+' '+rt,t:r,score:Math.max(0,total()),retry:true,vid:r==='s'?()=>playVid(rt,hid,show):null});
  show();endFx(r);
  return null;
 }
@@ -1259,14 +1307,12 @@ function playVid(rt,hid,back){
  const step=()=>{if(i>=v.l.length)return end();d.querySelector('.cap').innerHTML=`<span style="color:var(--${rt})">${v.who}</span> ${esc(v.l[i++])}`;};
  step();const t=setInterval(step,2600);d.querySelector('.skip').onclick=end;
 }
-function hidden(){endCard({kind:'🗝️ HIDDEN END',route:'두 루트 모두 성공',art:ART.hidden,h:'두 사람의 초대를 모두 모았다.',p:'책 한 권, 사진 한 장. 두 번의 아침이 약속으로 남았다.',cls:'r-h',btns:'<button class="pri" id="hk">🎁 실연기념품 선택으로 돌아가기</button><button id="ht">🎞️ 예고편 보기</button><button id="hh">처음부터 다시</button><button id="hb">엔딩 수첩</button>'});endFx('s');$('hk').onclick=toItems;$('ht').onclick=openTrailer;$('hh').onclick=home;$('hb').onclick=()=>book();}
+function hidden(){endCard({kind:'🗝️ HIDDEN END',route:'두 루트 모두 성공',art:ART.hidden,h:'두 사람의 초대를 모두 모았다.',p:'책 한 권, 사진 한 장. 두 번의 아침이 약속으로 남았다.',cls:'r-h',t:'h',score:null,retry:true});endFx('s');}
 function quit(){
  if(pend) pend.rej();run++;clearUI();collect('quit');
- endCard({kind:'🚪 BAD END',route:'',art:ART.quit,h:'오늘의 이야기는 여기까지.',p:'오늘 내 몫은 여기까지. 문을 닫고 집으로 돌아간다.',cls:'r-q',btns:'<button class="pri" id="qh">처음부터 다시</button><button id="qt">🎞️ 예고편 보기</button><button id="qb2">엔딩 수첩</button>'});$('qt').onclick=openTrailer;
- endFx('n');$('qh').onclick=home;$('qb2').onclick=()=>book();
+ endCard({kind:'🚪 BAD END',route:'',art:ART.quit,h:'오늘의 이야기는 여기까지.',p:'오늘 내 몫은 여기까지. 문을 닫고 집으로 돌아간다.',cls:'r-q',t:'q',score:null,retry:!!S.route});
+ endFx('n');
 }
-
-/* ---------- menus ---------- */
 function toItems(){if(pend) pend.rej();run++;clearUI();S.route=null;S.sc={};$('title').style.display='none';$('top').hidden=false;go('c5');}
 function home(){bgm(null);if(pend) pend.rej();run++;clearUI();$('top').hidden=true;$('title').style.display='';}
 function start(){startMusic();fresh();$('title').style.display='none';$('top').hidden=false;go('c1');}
