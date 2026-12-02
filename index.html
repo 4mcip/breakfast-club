@@ -317,6 +317,7 @@ details{margin-top:14px;font-size:14px}summary{cursor:pointer;color:var(--dim);m
 .ecomh{margin:22px 0 0;padding-top:16px;border-top:1px dashed rgba(255,255,255,.18);font:700 15px "Gowun Batang",serif;color:#d8cfe6}
 .ecom{margin-top:10px!important}
 .ecard.r-s .ekind{background:#ffe0ee!important;color:#c2367a!important}.ecard.r-n .ekind{background:#dff5e6!important;color:#2f8a50!important}.ecard.r-b .ekind{background:#e2ebfc!important;color:#3c63b4!important}.ecard.r-q .ekind{background:#f5e6dc!important;color:#9a5f3c!important}.ecard.r-h .ekind{background:#fbf0d6!important;color:#9a7420!important}
+.bp-cap:not(.on){pointer-events:none}
 </style>
 </head>
 <body>
@@ -648,13 +649,7 @@ function phoneFeed(){
   sc.onpointermove=e=>{if(dy===null)return;if(!drag&&Math.abs(e.clientY-dy)>6){drag=true;try{sc.setPointerCapture(e.pointerId)}catch(_){}}if(drag)sc.scrollTop=st-(e.clientY-dy);};sc.onpointerup=()=>{dy=null;};
   sc.onscroll=()=>{hint.classList.add('gone');
    const t=$('tgp');if(!t)return;const r=t.getBoundingClientRect(),R=sc.getBoundingClientRect();
-   if(!seen&&r.top<R.top+R.height*.35){seen=true;sfx('tick');capSeq(['실연당한 사람들을 위한… 일곱 시 조찬모임..?','뭐 하는 곳이지?','궁금한데… 한번 가볼까?'],ask);}};
-  function ask(){const L_=$('lk');if(L_)L_.classList.add('pulse');d.classList.add('capping');
-   cap.innerHTML=`<div class="bp-ch"><button data-a="go">눌러본다</button><button data-a="skip">넘긴다</button></div>`;cap.classList.add('on');cap.onclick=null;
-   cap.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ev.stopPropagation();sfx('tick');
-    if(b.dataset.a==='go'){cap.classList.remove('on');cap.innerHTML='';d.classList.remove('capping');sfx('msg');openForm();return;}
-    sc.scrollBy({top:260,behavior:'smooth'});
-    capSeq(['……','자꾸 신경 쓰이네.'],()=>{$('tgp').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(ask,400);});});}
+   if(!seen&&r.top<R.top+R.height*.35){seen=true;sfx('tick');capSeq(['실연당한 사람들을 위한… 일곱 시 조찬모임..?','뭐 하는 곳이지?','궁금한데… 한번 눌러 볼까?'],()=>{const L_=$('lk');if(L_)L_.classList.add('pulse');});}};
   function capSeq(lines,end){let i=0;d.classList.add('capping');
    const show=()=>{cap.innerHTML=`<p>( ${esc(lines[i])} )</p><span>탭하여 계속 ▼</span>`;cap.classList.add('on');};
    show();cap.onclick=()=>{sfx('tick');i++;if(i<lines.length)show();else{cap.classList.remove('on');cap.onclick=null;d.classList.remove('capping');end&&end();}};}
