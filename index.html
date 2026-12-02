@@ -378,6 +378,7 @@ body:has(#mini:not(.hide)) .hearts,body:has(#ov:not(.hide)) .hearts{opacity:0}
 .esub{margin-top:16px;padding-top:12px;border-top:1px solid #ebe5f2}
 .epromo{display:flex!important;align-items:center;text-align:left;height:auto!important;min-height:0!important;line-height:normal}
 .etx b{display:block;line-height:1.5!important;white-space:normal}.etx em{display:inline-block;margin-top:6px;line-height:1.4}
+.breset{display:block;margin:10px auto 0;background:none;border:0;color:#8d849c;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:6px}.breset.arm{color:#f0a6bd;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -660,12 +661,10 @@ def('c3','공통 3','아침 일곱 시',async()=>{
  bg('BG_hall2');sfx('spoon');
  await say(null,'하나둘 숟가락을 든다. 대각선에선 누가 반찬을 한 번 더 덜어 간다.');
  await think('다들… 입맛이 없어 보인다…');
- sfx('sob');
  const c=await choose([{label:'옆자리에서 훌쩍이는 소리가 들린 것 같아. 살짝 봐 볼까.'},{label:'맞은편 사람이 수저를 내려놓았네. 무슨 일이지?'}],'수저 소리 사이로, 어디선가 숨죽인 소리가 들린다.');
  if(c===0){
   bg('SG_cry');
-  sfx('sob');
- await say(null,'흐윽… 흑. 옆자리 여자가 숟가락을 내려놓는다. 고개를 숙인 채, 휴지로 눈가를 누른다.');
+  await say(null,'흐윽… 흑. 옆자리 여자가 숟가락을 내려놓는다. 고개를 숙인 채, 휴지로 눈가를 누른다.');
   await say(null,'나는 말없이 휴지를 그쪽으로 조금 더 밀어 준다.');
   await think('아까 비행기에서 나도 저렇게 고개를 돌렸는데.');
   bg('CM02');
@@ -1394,7 +1393,8 @@ function book(fromTitle){
  const col=(r,t,c)=>`<div class="ecol"><h3 style="color:${c}">♥ ${t}</h3>${ENDS.filter(e=>e.r===r).map(cell).join('')}</div>`;
  ov.innerHTML=`<div class="sheet"><h2>엔딩 수첩</h2><p class="muted">${n} / 8 수집</p><div class="ecols">${col('sg','사강 루트','var(--sg)')}${col('jh','지훈 루트','var(--jh)')}</div><div class="ecomh">✦ 공통 엔딩</div><div class="ecom">${ENDS.filter(e=>e.r==='c').map(cell).join('')}</div>
  <details><summary>장면 바로가기 (검수용)</summary><div class="jump">${Object.entries(SC).map(([k,s])=>`<button data-k="${k}">${s.part} · ${s.title}</button>`).join('')}</div></details>
- <button class="close" id="bc">닫기</button></div>`;
+ <button class="close" id="bc">닫기</button><button class="breset" id="brs">↺ 엔딩 기록 초기화</button></div>`;
+ $('brs').onclick=()=>{const b=$('brs');if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='정말 초기화할까요? 한 번 더 누르면 모든 엔딩이 지워져요';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='↺ 엔딩 기록 초기화';}},4000);return;}got={};store.set('x7.endings',got);toast('엔딩 기록을 초기화했어요');book(fromTitle);};
  $('bc').onclick=()=>{ov.classList.add('hide');if(!fromTitle)home();};
  ov.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;startMusic();if(!S.name)S.name='검수';S.route=k[0]==='s'?'sg':k[0]==='j'?'jh':null;$('title').style.display='none';$('top').hidden=false;go(k);});
 }
