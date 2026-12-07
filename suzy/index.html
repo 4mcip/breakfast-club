@@ -291,8 +291,11 @@ a.btn{text-decoration:none;text-align:center;line-height:50px}
    suzy_teeth.png  윗니 플러팅 클로즈업 CG (없으면 장면 사진 사용) */
 const IMG='images/suzy_';
 const SCENE_IMG={cafe:'scarf',ramen:'teeth',arcade:'arcade',car:'title',street:'night'};
+const EXP_IMG={basic:'front',smile:'lean',shy:'polo',happy:'cardigan',teeth:'teeth',surprised:'trench',sad:'down',flirt:'chin',scarf:'scarf'};
+const SCENE_EXP={arcade:{happy:'arcade',smile:'arcade',teeth:'arcade'},street:{basic:'night',smile:'night'},car:{basic:'title'}};
+Object.values(EXP_IMG).concat(['arcade','night','title']).forEach(k=>{const i=new Image();i.src='images/suzy_'+k+'.webp'});
 const SCENE_LAB={scarf:'파란 목도리',arcade:'오락실',title:'드라이브',night:'집 앞 밤',teeth:'윗니 플러팅'};
-const EXPR={basic:'🙂',smile:'😊',teeth:'😁',surprised:'😳',happy:'🥰',shy:'☺️',sad:'🥲'};
+const EXPR={basic:'🙂',smile:'😊',teeth:'😁',surprised:'😳',happy:'🥰',shy:'☺️',sad:'🥲',flirt:'😏',scarf:'🙂'};
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
 const $=id=>document.getElementById(id);
 const app=$('app');
@@ -420,11 +423,11 @@ const SCRIPT=[
   M('(민재 이 자식… 사진 한 장만 주지 ㅡㅡ)'),
   FX('딸랑🔔'),
   {t:'say',who:'???',x:'저… 혹시 {이름} 님 맞으세요?'},
-  {t:'show',e:'smile'},
+  {t:'show',e:'scarf'},
   M('(……어?)'),
   M('(???????)'),
   M('(ㅁㅊ 잠깐만. 이 사람... 수지 아니야??)'),
-  S('맞으시죠? 민재 씨가 창가 자리라고 해서… ㅎㅎ','smile'),
+  S('맞으시죠? 민재 씨가 창가 자리라고 해서… ㅎㅎ','scarf'),
   M('(민재야.. 대체 이게 무슨 일이냐)'),
   {t:'choice',q:'첫마디를 골라주세요',opts:[
     {x:'"혹시… 수지 닮았다는 말 자주 듣지 않으세요?"',aff:10,then:[S('(빵 터짐) 아 ㅋㅋㅋ 네, 가끔요?','happy'),S('사실 본인이에요. 놀라셨죠 ㅎㅎ','teeth'),M('(헐.. 윗니 플러팅..\n실제로 보니까 심장 터져서 미칠 거 같다)')]},
@@ -435,7 +438,7 @@ const SCRIPT=[
   S('아! 우리 밸런스 게임 할래요?','happy'),
   {t:'vs',n:1,q:'탕수육',a:'부먹',b:'찍먹',ans:'b',ok:[S('오 찍먹! 바삭한 게 생명이죠 ㅎㅎ','smile')],ng:[S('헉… 우리 여기서부터 갈리네요 ㅋㅋ','surprised')]},
   {t:'vs',n:2,q:'민트초코',a:'좋다',b:'별로다',ans:'b',ok:[S('하이파이브! 저도 민초 별로예요.','happy')],ng:[S('아 민초파셨구나… 존중합니다…(작게)','basic')]},
-  S('마지막! 이거 진짜 중요해요.','basic'),
+  S('마지막! 이거 진짜 중요해요.','flirt'),
   {t:'vs',n:3,q:'라면 면발',a:'꼬들면',b:'살짝 퍼진 면',ans:'b',ok:[S('헐 진짜요?? 다들 꼬들면이라던데 ㅠㅠ\n저랑 똑같다','happy')],ng:[S('아 역시 다들 꼬들면…\n저는 살짝 퍼진 게 좋더라구요','basic')]},
   S('근데 밸런스 게임 하니까 배고프네요.','basic'),
   S('저녁 뭐 먹을까요?\n{이름} 님이 골라주세요!','smile'),
@@ -460,7 +463,7 @@ const SCRIPT=[
   S('아 벌써 시간이 이렇게 됐네.','surprised'),
   S('저 오늘 차 가져왔는데, 데려다줄게요!','smile'),
   ME('보통 반대 아니에요?'),
-  S('제가 운전하는 걸 좋아해서요 ㅎㅎ','teeth'),
+  S('제가 운전하는 걸 좋아해서요 ㅎㅎ','flirt'),
   {t:'hide'},BG('car'),{t:'show',e:'basic'},
   S('창문 좀 열어도 돼요?','basic'),
   FX('위이잉~ 🌬️'),
@@ -473,7 +476,7 @@ const SCRIPT=[
   {t:'choice',q:'조용한 차 안, 뭐라고 할까?',opts:[
     {x:'"노래 틀까요?"',aff:0,then:[S('음… 지금은 이 소리가 좋은데.','basic'),S('그래도 물어봐 줘서 고마워요 ㅎㅎ','smile')]},
     {x:'(말없이 같이 창밖 소리를 듣는다)',aff:10,then:[S('…','shy'),S('이런 거 같이 조용히 들어주는 사람,\n처음이에요.','shy'),M('(…심장 소리 들킬 것 같다.)')]},
-    {x:'"제주도 갈 때 저도 데려가요."',aff:5,then:[S('ㅋㅋ 벌써요?','surprised'),S('음… 오늘 하는 거 봐서요?','teeth')]}
+    {x:'"제주도 갈 때 저도 데려가요."',aff:5,then:[S('ㅋㅋ 벌써요?','surprised'),S('음… 오늘 하는 거 봐서요?','flirt')]}
   ]},
   S('다 왔다!','happy'),
   {t:'hide'},BG('street'),{t:'show',e:'smile'},
@@ -512,8 +515,8 @@ function charaInto(el,keys,e){
   img.onerror=tryNext;tryNext();
 }
 function show(e){
-  const c=$('chara'),base=SCENE_IMG[scene]||'scarf',keys=cgOn?['teeth',base]:[base];
-  const key=keys.join('|')+(c.dataset.real?'':'|'+e);
+  const c=$('chara'),base=SCENE_IMG[scene]||'scarf',pick=(SCENE_EXP[scene]||{})[e]||EXP_IMG[e]||base,keys=cgOn?['teeth',base]:[pick,base];
+  const key=keys.join('|')+'|'+e;
   if(key!==curKey){curKey=key;charaInto(c,keys,e)}
   c.classList.add('on');
 }
