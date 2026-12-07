@@ -86,14 +86,19 @@ button,input{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .opt:nth-child(2){animation-delay:.08s}.opt:nth-child(3){animation-delay:.16s}
 @keyframes pop2{from{transform:translateY(14px);opacity:0}}
 .qlabel{color:#fff;font-size:21px;margin-bottom:6px;text-shadow:0 2px 6px #0005}
-#title{background:#c8141c;justify-content:space-between;padding:40px 26px 34px;overflow:hidden}
-#title>*{position:relative}#title svg.hbg{position:absolute;inset:0;width:100%;height:100%}
-#title .logo small{color:#ffd6dc}#title .logo h1{color:#fff;text-shadow:3px 3px 0 #ff6b8a,6px 6px 0 #8e0d16}#title .logo p{color:#fff}
-#title .fan{color:#ffd6dc}#title .btn{background:#fff4f2;color:#b3121c;box-shadow:0 5px 0 #8e0d16}
-#title .btn.w{background:#ffffff26;color:#fff;border:3px solid #ffffff88;box-shadow:0 5px 0 #8e0d1688}
-#title .tphoto::before{content:'';position:absolute;left:50%;top:52%;width:118%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffffffaa,#ffffff00 65%)}
-#title .tphoto img{position:relative}
-.fh{position:absolute;color:#ff8fa3;animation:fh 7s linear infinite;opacity:0;pointer-events:none}
+#title{background:linear-gradient(170deg,#ffd3e2,#fff7f0 60%);justify-content:space-between;padding:34px 26px 34px;overflow:hidden}
+#title>*{position:relative}
+.logo .tag{display:inline-block;background:#fff;color:var(--cherry);border:2px solid var(--pink);border-radius:99px;padding:3px 14px;font-size:14px;box-shadow:0 3px 0 var(--pink2)}
+.logo .en{display:block;margin-top:10px;font-size:15px;letter-spacing:6px;color:var(--pink)}
+.logo h1 .l1{display:block;font-size:30px;color:#fff;-webkit-text-stroke:7px var(--cherry);paint-order:stroke fill;text-shadow:0 4px 0 #b3123f}
+.logo h1 .l2{display:block;font-size:64px;line-height:1;margin-top:4px;color:#fff;-webkit-text-stroke:9px var(--cherry);paint-order:stroke fill;text-shadow:0 6px 0 #b3123f,0 10px 18px #c2507a55}
+.logo h1 .l2 i{font-style:normal;color:#ffe066}
+.logo h1{text-shadow:none!important;margin:6px 0 12px}
+.logo p{display:inline-block;background:#fff;border-radius:16px;padding:8px 16px;font-size:15px;color:var(--ink);box-shadow:0 4px 12px #c2507a22;position:relative}
+.logo p::after{content:'';position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.tphoto::before{content:'';position:absolute;left:50%;top:55%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffffffcc,#ffffff00 62%)}
+.tphoto img{position:relative}
+.fh{position:absolute;color:#ff9fbd;animation:fh 7s linear infinite;opacity:0;pointer-events:none}
 @keyframes fh{0%{transform:translateY(0) scale(.8);opacity:0}15%{opacity:.9}100%{transform:translateY(-110vh) scale(1.1);opacity:0}}
 .logo{text-align:center;margin-top:26px}
 .logo small{display:block;font-size:15px;color:var(--soft)}
@@ -121,18 +126,11 @@ input.name:focus{border-color:var(--pink)}
 #introL .btn.on{opacity:1}
 </style>
   <div class="layer on" id="title">
-    <svg class="hbg" viewBox="0 0 440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs><path id="hrt2" d="M0 30C-40-10-90 20-60 70L0 130 60 70C90 20 40-10 0 30Z"/><pattern id="dot2" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a80f17"/></pattern></defs>
-      <rect width="440" height="900" fill="#c8141c"/><rect width="440" height="900" fill="url(#dot2)" opacity=".5"/>
-      <use href="#hrt2" transform="translate(220 330) scale(4.4)" fill="#d42a2f"/>
-      <use href="#hrt2" transform="translate(220 420) scale(2.8)" fill="#de3a3c"/>
-      <use href="#hrt2" transform="translate(220 500) scale(1.5)" fill="#e64a48"/>
-      <text x="40" y="120" font-size="22" fill="#fff" opacity=".7">✦</text><text x="392" y="210" font-size="16" fill="#fff" opacity=".7">✦</text><text x="60" y="560" font-size="14" fill="#fff" opacity=".6">✦</text><text x="380" y="620" font-size="20" fill="#fff" opacity=".6">✦</text>
-    </svg>
     <div id="fhs" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"></div>
     <div class="logo">
-      <small>💌 소개팅 연애 시뮬레이션</small>
-      <h1>소개팅 상대가<br>수지?!</h1>
+      <span class="tag">♥ 소개팅 연애 시뮬레이션 ♥</span>
+      <span class="en">BLIND DATE</span>
+      <h1><span class="l1">소개팅 상대가</span><span class="l2">수지<i>?!</i></span></h1>
       <p>인생 최악의 이별 다음 날,<br>인생 최고의 소개팅이 시작됐다</p>
     </div>
     <div class="tphoto" id="tphoto"></div>
