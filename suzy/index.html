@@ -663,7 +663,7 @@ $('saveBtn').onclick=()=>{
 $('xBtn').onclick=e=>e.stopPropagation();
 function renderGal(){
   const s=getSeen();$('galCount').textContent=`${s.length}/5`;
-  $('galList').innerHTML=ORDER.map(id=>{const E=ENDINGS[id],ok=s.includes(id);return `<div style="display:flex;gap:12px;align-items:center;background:${ok?'#fff0f5':'#f4f0f2'};border-radius:16px;padding:10px 14px"><span style="font-size:30px;${ok?'':'filter:grayscale(1);opacity:.5'}">${E.e}</span><div><div style="font-size:13px;color:var(--cherry)">${E.lab}</div><div style="font-size:17px${ok?'':';color:#a08a95'}">${E.t}</div><div style="font-size:13px;color:var(--soft)">${ok?'✅ '+E.d:'🔒 '+HINT[id]}</div></div></div>`}).join('');
+  $('galList').innerHTML=ORDER.map(id=>{const E=ENDINGS[id],ok=s.includes(id);return `<div style="display:flex;gap:12px;align-items:center;background:${ok?'#fff0f5':'#f4f0f2'};border-radius:16px;padding:10px 14px"><span style="font-size:30px">${ok?E.e:'🔒'}</span><div><div style="font-size:13px;color:var(--cherry)">${E.lab}</div><div style="font-size:17px${ok?'':';color:#a08a95'}">${ok?E.t:'???'}</div>${ok?`<div style="font-size:13px;color:var(--soft)">✅ ${E.d}</div>`:''}</div></div>`}).join('');
   openL('galL');
 }
 $('galBtn').onclick=renderGal;$('galBtn2').onclick=renderGal;
