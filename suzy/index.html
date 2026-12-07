@@ -170,7 +170,7 @@ input.name:focus{border-color:var(--pink)}
     <div class="card" style="text-align:left">
       <div style="font-size:23px;text-align:center">게임 방법</div>
       <p>화면을 탭하면 대사가 넘어가요.<br>선택지와 미니게임 결과에 따라 💗호감도가 바뀌어요.</p>
-      <p>⚖️ 밸런스 게임 · 🍜 라면 타이밍 · 🧸 인형뽑기<br>수지의 취향을 기억할수록 유리해요.</p>
+      <p>⚖️ 밸런스 게임 · 🧸 인형뽑기<br>수지의 취향을 기억할수록 유리해요.</p>
       <p>엔딩은 총 5개! 히든 엔딩 조건은 비밀 🤫</p>
       <button class="btn" data-close="howL">알겠어요</button>
     </div>
@@ -398,7 +398,7 @@ const IF=(f,then)=>({t:'if',f,then});
 const ENDINGS={
   true:{e:'💍',lab:'TRUE ENDING',t:'오늘부터 1일',d:'직진 고백 성공! 수지랑 사귀게 됐다.'},
   some:{e:'💕',lab:'SOME ENDING',t:'다음엔 제주도 가요',d:'애프터 확정. 썸은 이제 시작이다.'},
-  friend:{e:'🍜',lab:'FRIEND ENDING',t:'평생 라면 메이트',d:'연애 대신 라면 맛집 리스트가 생겼다.'},
+  friend:{e:'🤝',lab:'FRIEND ENDING',t:'그냥 좋은 친구',d:'연애 대신 친구가 생겼다.'},
   bad:{e:'💔',lab:'BAD ENDING',t:'실연 2회차',d:'고백했다가 또 차였다.'},
   hidden:{e:'🌟',lab:'HIDDEN ENDING',t:'수지가 먼저 고백했다',d:'고백하려던 순간, 수지가 먼저 말했다.'}
 };
@@ -449,8 +449,6 @@ const SCRIPT=[
   S('여기 진짜 맛집이에요.\n저 여기 단골이에요 ㅎㅎ','smile'),
   IF(()=>st.dinner!=='ramen',[S('저 사실 삼시세끼 라면만 먹어도\n살 수 있어요.','happy')]),
   S('맵기는 제일 센 걸로 할게요 ㅎㅎ','smile'),
-  S('라면은 {이름} 님이 끓여줄래요?','teeth'),
-  {t:'game',g:'ramen'},
   M('(국물까지 싹 비웠다.)'),
   S('아 배부르다… 소화시킬 겸 좀 걸을래요?','smile'),
   {t:'hide'},BG('arcade'),{t:'show',e:'surprised'},
@@ -486,19 +484,19 @@ const SCRIPT=[
   {t:'cgoff'},
   {t:'choice',q:'마지막 한마디',key:'c6',opts:[
     {x:'"오늘 고마웠어요. 다음에 또 봐요."',aff:0,v:'A',then:[]},
-    {x:'"저 오늘부터 라면 매일 먹을게요."',aff:5,v:'B',then:[]},
+    {x:'"다음엔 제가 맛있는 거 살게요."',aff:5,v:'B',then:[]},
     {x:'"저랑… 사귈래요?"',aff:5,v:'C',then:[]}
   ]},
   {t:'ending'}
 ];
 
 function endingNodes(){
-  const hidden=st.bal===3&&st.ramen==='perfect'&&st.claw==='dog'&&st.aff>=90;
-  if(hidden) return ['hidden',[S('잠깐만요.\n그 말 하기 전에, 제가 먼저 할래요.','shy'),S('저 원래 이런 말 먼저 잘 안 하는데…','shy'),S('라면 면발 맞춰주고, 강아지 뽑아주고,\n오늘 하루가 너무 좋았어요.','smile'),{t:'cg',e:'teeth'},S('우리… 사귈래요?','teeth'),M('(수지가… 먼저 고백했다.)'),{t:'cgoff'},{t:'kakao',title:'수지',date:'토요일',time:'23:21',msgs:[{x:'집 도착!'},{x:'강아지 인형 가방에 달았어요 🐶'},{img:'images/selfie_hidden.jpg'},{x:'내일 점심 떡볶이 어때요? ㅎㅎ'}]}]];
+  const hidden=st.bal===3&&st.claw==='dog'&&st.aff>=85;
+  if(hidden) return ['hidden',[S('잠깐만요.\n그 말 하기 전에, 제가 먼저 할래요.','shy'),S('저 원래 이런 말 먼저 잘 안 하는데…','shy'),S('취향도 잘 맞고, 강아지도 뽑아주고…\n오늘 하루가 너무 좋았어요.','smile'),{t:'cg',e:'teeth'},S('우리… 사귈래요?','teeth'),M('(수지가… 먼저 고백했다.)'),{t:'cgoff'},{t:'kakao',title:'수지',date:'토요일',time:'23:21',msgs:[{x:'집 도착!'},{x:'강아지 인형 가방에 달았어요 🐶'},{img:'images/selfie_hidden.jpg'},{x:'내일 점심 떡볶이 어때요? ㅎㅎ'}]}]];
   if(st.aff>=70&&st.c6==='C') return ['true',[S('(눈이 동그래짐) …','surprised'),S('헐 ㅋㅋㅋ 직진이시네요.','happy'),{t:'cg',e:'teeth'},S('…네. 좋아요.','teeth'),{t:'cgoff'},{t:'skip',a:'다음 날 아침 ☀️',b:'일요일 · 사귄 지 1일'},{t:'kakao',title:'수지',date:'일요일',time:'08:30',msgs:[{x:'굿모닝 ☀️'},{x:'저 원래 아침에 연락 잘 안 하는데…'},{x:'보고싶다ㅎㅎ'},{img:'images/selfie_true.jpg'},{x:'내일 또 봐요!'}]}]];
   if(st.aff<50&&st.c6==='C') return ['bad',[S('아…','surprised'),S('그건 좀 빠른 것 같아요.','sad'),S('오늘은 여기까지 해요.\n조심히 들어가요.','basic'),{t:'hide'},FX('부릉… 🚗💨'),M('(…또 차였다.)')]];
   if(st.aff>=50) return ['some',[st.c6==='C'?S('헉… 너무 빠른 거 아니에요? ㅋㅋ\n우리 조금만 더 알아가요.','shy'):S('(웃음) 저도요.','smile'),S('다음엔 제주도 드라이브 어때요?\n창문 다 열고.','teeth'),M('(이거… 애프터 맞지?)'),{t:'kakao',title:'수지',date:'토요일',time:'23:10',msgs:[{x:'오늘 진짜 재밌었어요 ㅎㅎ'},{x:'조심히 들어가요!'}]}]];
-  return ['friend',[S('{이름} 님 진짜 좋은 사람 같아요!','happy'),S('우리… 라면 친구 해요! ㅎㅎ','smile'),M('(…라면 친구.)'),M('(친구…)'),{t:'kakao',title:'수지',date:'토요일',time:'23:10',msgs:[{x:'이 근처 라면 맛집 리스트 보내드릴게요 🍜'},{x:'1. 해물라면집\n2. 분식나라\n3. …(외 10곳)'}]},M('(연애는 못 했지만,\n라면 맛집 리스트가 생겼다.)')]];
+  return ['friend',[S('{이름} 님 진짜 좋은 사람 같아요!','happy'),S('우리… 좋은 친구 해요! ㅎㅎ','smile'),M('(…친구.)'),{t:'kakao',title:'수지',date:'토요일',time:'23:10',msgs:[{x:'오늘 재밌었어요!'},{x:'다음엔 민재 씨랑 셋이 밥 먹어요 ㅎㅎ'}]},M('(연애는 못 했지만,\n친구는 생겼다…?)')]];
 }
 
 /* ===== 엔진 ===== */
