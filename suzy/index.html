@@ -61,6 +61,7 @@ button,input{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #dlg .who:empty{display:none}
 #dlg .txt{font-size:18px;line-height:1.55;min-height:54px;white-space:pre-line}
 #dlg.mono .txt{color:var(--soft)}
+#dlg.nar .txt{color:#8a6577;text-align:center;font-size:16px;display:grid;place-items:center}
 #dlg.fx .txt{color:var(--cherry);font-size:24px;text-align:center;display:grid;place-items:center}
 #dlg .nx{position:absolute;right:18px;bottom:10px;color:var(--cherry);font-size:15px;animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.2}}
@@ -197,6 +198,7 @@ input.name:focus{border-color:var(--pink)}
 .phone .ms{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
 .bub{max-width:78%;padding:9px 13px;border-radius:16px;background:#fff;font-size:15px;animation:pop2 .25s;align-self:flex-start;position:relative}
 .bub.me{align-self:flex-end;background:var(--kakao)}
+.bub.pin{width:170px;padding:6px}
 .bub.pic{padding:4px;max-width:66%}.bub.pic img{width:100%;display:block;border-radius:12px}
 .bub .u{position:absolute;left:-14px;bottom:2px;color:#f5c400;font-size:11px;font-weight:700}
 .phone .ft{padding:12px;text-align:center;color:#46607a;font-size:13px}
@@ -399,88 +401,90 @@ const BG=v=>({t:'bg',v});
 const IF=(f,then)=>({t:'if',f,then});
 
 const ENDINGS={
-  true:{e:'💍',lab:'TRUE ENDING',t:'오늘부터 1일',d:'직진 고백 성공! 수지랑 사귀게 됐다.'},
-  some:{e:'💕',lab:'SOME ENDING',t:'다음엔 제주도 가요',d:'애프터 확정. 썸은 이제 시작이다.'},
+  true:{e:'💍',lab:'TRUE ENDING',t:'오늘부터 1일',d:'수지가 내 고백을 받아줬다.'},
+  some:{e:'💕',lab:'SOME ENDING',t:'다음 주 토요일',d:'다음 약속이 생겼다.'},
   friend:{e:'🤝',lab:'FRIEND ENDING',t:'그냥 좋은 친구',d:'연애 대신 친구가 생겼다.'},
   bad:{e:'💔',lab:'BAD ENDING',t:'실연 2회차',d:'전 애인한테 답장했다가 또 차였다.'},
   hidden:{e:'🌟',lab:'HIDDEN ENDING',t:'수지가 먼저 고백했다',d:'고백하려던 순간, 수지가 먼저 말했다.'}
 };
 const ORDER=['true','some','friend','bad','hidden'];
-const INTRO=['내 이름은 {이름},','며칠 전, 좋아하던 사람에게 차였다','오늘은 친구가 억지로 잡아준 소개팅 날','혹시 여기서\n다시 설렐 수 있을까?'];
+const INTRO=['내 이름은 {이름},','며칠 전, 사랑하는 사람과 헤어졌다','오늘은 친구가 억지로 잡아준 소개팅 날','혹시 여기서\n다시 설렐 수 있을까?'];
 
 /* ===== 대본 ===== */
+const N=x=>({t:'say',who:'',x,nar:1});
 const SCRIPT=[
   {t:'name'},{t:'intro'},
   BG('room'),
   {t:'kakao',title:'♥',date:'목요일',time:'23:48',msgs:[{me:1,x:'우리 얘기 좀 해',u:1},{me:1,x:'전화 한 번만 받아줘 제발',u:1}]},
-  M('(에휴.. 끝났네.\n이젠 읽지도 않고..)'),
+  M('(끝난건가. 이젠 읽지도 않고...)'),
   {t:'skip',a:'3일 뒤',b:'토요일 아침'},
-  {t:'kakao',title:'민재',date:'토요일',time:'10:12',msgs:[{x:'야 살아있냐'},{x:'소개팅 하나 잡았는데 나가봐\n2시 성수 카페'},{x:'아 그리고 꼭 씻고 가야된다?!!'},{x:'상대 진짜 괜찮음 믿어봐'},{x:'너 나중에 나한테 고마워할거다'}]},
-  M('(…소개팅? 지금 내 멘탈로?)'),
-  M('(근데 집에 있으면 또 프사만 염탐하겠지…\n그래, 나가자)'),
+  {t:'kakao',title:'민재',date:'토요일',time:'10:12',msgs:[{x:'야 뭐해'},{x:'우울하게 그러고 있지말고\n여기 모임 나가 봐'},{x:'아침이라 좀 이르긴 한데'},{x:'오전 7시 성수임'},{x:'여기 진짜 괜찮음 믿어봐'},{x:'너 나중에 나한테 고마워할거다'}]},
+  M('(…모임? 지금 밥도 안넘어가는데...)'),
+  M('(근데 집에 있으면 또 걔 염탐하겠지…\n그래, 나가자)'),
   BG('cafe'),
   M('(10분 일찍 도착했네..\n상대방 정보도 잘 모르는데 괜찮을까...)'),
   M('(민재 이 자식… 사진 한 장만 주지 ㅡㅡ)'),
   FX('딸랑🔔'),
-  {t:'say',who:'???',x:'저… 혹시 {이름} 님 맞으세요?'},
+  {t:'say',who:'???',x:'저기… {이름} 님이세요?'},
   {t:'show',e:'scarf'},
   M('(……어?)'),
   M('(???????)'),
   M('(ㅁㅊ 잠깐만. 이 사람... 수지 아니야??)'),
-  S('맞으시죠? 민재 씨가 창가 자리라고 해서… ㅎㅎ','scarf'),
+  S('안녕하세요. 민재 씨가 창가 자리라고 해서요.\n많이 기다리셨어요?','scarf'),
   M('(민재야.. 대체 이게 무슨 일이냐)'),
   {t:'choice',q:'첫마디를 골라주세요',opts:[
-    {x:'"혹시… 수지 닮았다는 말 자주 듣지 않으세요?"',aff:10,then:[S('(빵 터짐) 아 ㅋㅋㅋ 네, 가끔요?','happy'),S('사실 본인이에요. 놀라셨죠 ㅎㅎ','teeth')]},
-    {x:'"(굳음) 아, 네! 안녕하세요…! (목소리 삑사리)"',aff:5,then:[S('ㅋㅋㅋ 괜찮아요?','smile'),S('긴장하셨어요? 저도 소개팅 진짜 오랜만이라 떨려요.','shy')]},
-    {x:'"혹시 몰카예요? 카메라 어디 있어요?"',aff:0,then:[S('(두리번) 그런 거 아니에요 ㅋㅋ 진짜로!','surprised'),M('(…말도 안 된다.)')]}
+    {x:'"혹시… 수지 닮았다는 말 자주 듣지 않으세요?"',aff:10,then:[S('(웃음이 터진다) 닮기만 했어요?','happy'),S('저 맞아요. 민재 씨가 얘기 안 했구나.','teeth')]},
+    {x:'"(굳음) 아, 네! 안녕하세요…! (목소리 삑사리)"',aff:5,then:[S('(살짝 웃는다) 우리 인사 한 번 더 할까요?','smile'),S('안녕하세요. 전 수지예요. (맞은편에 앉는다)','shy')]},
+    {x:'"혹시 몰카예요? 카메라 어디 있어요?"',aff:0,then:[S('아뇨, 그런 거 없어요.\n저 진짜 민재 씨가 가보래서 왔어요.','surprised'),M('(…말도 안 된다.)')]}
   ]},
-  S('근데 처음 만나면 무슨 얘기 해야 할지\n모르겠어요 ㅎㅎ','shy'),
-  S('아! 우리 밸런스 게임 할래요?','happy'),
-  {t:'vs',n:1,q:'탕수육',a:'부먹',b:'찍먹',ans:'b',ok:[S('오 찍먹! 바삭한 게 생명이죠 ㅎㅎ','smile')],ng:[S('헉… 우리 여기서부터 갈리네요 ㅋㅋ','surprised')]},
-  {t:'vs',n:2,q:'민트초코',a:'민초파',b:'반민초파',ans:'b',ok:[S('하이파이브! 저도 민초 별로예요.','happy')],ng:[S('아 민초파셨구나… 존중합니다…(작게)','basic')]},
-  S('마지막! 이거 진짜 중요해요.','flirt'),
-  {t:'vs',n:3,q:'라면 면발',a:'꼬들면',b:'살짝 퍼진 면',ans:'b',ok:[S('헐 진짜요?? 다들 꼬들면이라던데 ㅠㅠ\n저랑 똑같다','happy')],ng:[S('아 역시 다들 꼬들면…\n저는 살짝 퍼진 게 좋더라구요','basic')]},
-  S('근데 밸런스 게임 하니까 배고프네요.','basic'),
-  S('저녁 뭐 먹을까요?\n{이름} 님이 골라주세요!','smile'),
+  S('저 오는 길에 물어볼 거 몇 개 생각해 왔는데.','flirt'),
+  S('우리 얼마나 잘 맞는지 해볼래요?','smile'),
+  {t:'vs',n:1,q:'탕수육',a:'부먹',b:'찍먹',ans:'b',ok:[S('저도 찍먹이요. 바삭한 게 맛있잖아요. (웃음)','smile')],ng:[S('부먹이에요? 첫 번째부터 갈렸네. (웃음)','surprised')]},
+  {t:'vs',n:2,q:'민트초코',a:'민초파',b:'반민초파',ans:'b',ok:[S('와, 저도요.\n(웃으며 한 손을 들어 하이파이브한다)','happy')],ng:[S('좋아하세요? 전 몇 번 먹어봐도 잘 모르겠어요.','basic')]},
+  S('이제 마지막. 이건 좀 궁금하다.','flirt'),
+  {t:'vs',n:3,q:'라면 면발',a:'꼬들면',b:'살짝 퍼진 면',ans:'b',ok:[S('어, 진짜요? 저도 살짝 퍼진 게 좋아요.\n보통 이거 물어보면 다 꼬들면 고르던데.','surprised')],ng:[S('아.. 보통 꼬들면 좋아하죠.\n전 살짝 퍼졌을 때가 딱 좋아요.','basic')]},
+  S('아, 라면 얘기 괜히 했다.\n배고파졌어요.','shy'),
+  S('우리 저녁 뭐 먹을까요?\n{이름} 님은 지금 뭐 먹고 싶어요?','smile'),
   {t:'choice',q:'저녁 어디 갈래요?',key:'dinner',opts:[
-    {x:'🍝 분위기 좋은 파스타집',aff:0,v:'pasta',then:[S('아… 좋아요 ㅎㅎ','basic'),M('(…방금 잠깐 정적 있었던 것 같은데.)'),{t:'hide'},FX('웨이팅 2시간 ⏰'),{t:'show',e:'surprised'},S('헐… 2시간이래요.','surprised'),S('그럼… 저 아는 분식집 있는데 거기 갈래요?\n라면 진짜 맛있어요 ㅎㅎ','smile')]},
-    {x:'🌶️ 엽떡 같은 매운 떡볶이',aff:5,v:'tteok',then:[S('(눈 반짝) 헐 떡볶이 완전 좋아요!!','happy'),S('저 매운 거 진짜 잘 먹거든요.\n아 근데…','smile'),S('떡볶이엔 라면사리 추가가 국룰인 거 알죠? ㅎㅎ','teeth')]},
-    {x:'🍜 라면 맛집',aff:10,v:'ramen',then:[S('헐 대박. 저 라면 진짜 좋아하는데!!','surprised'),S('저 삼시세끼 라면만 먹어도 살 수 있어요.','happy')]}
+    {x:'🍝 분위기 좋은 파스타집',aff:0,v:'pasta',then:[S('파스타요?\n아, 좋아요.','basic'),M('(…방금 잠깐 정적 있었던 것 같은데.)'),{t:'hide'},FX('웨이팅 2시간 ⏰'),{t:'show',e:'surprised'},S('두 시간이래요. 좀 길다…','surprised'),S('근처에 제가 아는 분식집 있는데, 거기 갈래요?\n거기 라면 맛있어요.','smile')]},
+    {x:'🌶️ 엽떡 같은 매운 떡볶이',aff:5,v:'tteok',then:[S('(눈이 반짝인다) 오, 떡볶이 좋다.','happy'),S('저 매운 것도 잘 먹어요.','smile'),S('우리 라면사리도 넣어요.\n전 그게 제일 맛있더라고요.','teeth')]},
+    {x:'🍜 라면 맛집',aff:10,v:'ramen',then:[S('저 라면 진짜 좋아해요.','happy'),S('세 끼 다 먹으래도 먹을 수 있어요. 안 질려요.','smile')]}
   ]},
   M('(소개팅 첫 끼가 분식이라니.\n…근데 수지가 좋다면 나도 좋다.)'),
-  {t:'hide'},BG('ramen'),FX('보글보글🍜'),{t:'show',e:'smile'},
-  S('여기 진짜 맛집이에요.\n저 여기 단골이에요 ㅎㅎ','smile'),
-  IF(()=>st.dinner!=='ramen',[S('저 사실 삼시세끼 라면만 먹어도\n살 수 있어요.','happy')]),
-  S('맵기는 제일 센 걸로 할게요 ㅎㅎ','smile'),
+  {t:'hide'},BG('ramen'),FX('보글보글 🍜'),{t:'show',e:'smile'},
+  S('저 여기 자주 와요.\n라면이 맛있거든요.','smile'),
+  IF(()=>st.dinner!=='ramen',[S('저 라면은 세 끼 다 먹을 수 있어요.\n(살짝 웃는다) 진짜로.','teeth')]),
+  S('제 건 제일 맵게 해주세요.','basic'),
   M('(국물까지 싹 비웠다.)'),
-  S('아 배부르다… 소화시킬 겸 좀 걸을래요?','smile'),
+  S('아, 배부르다.\n우리 소화도 시킬 겸 좀 걸을까요?','smile'),
   {t:'hide'},BG('arcade'),{t:'show',e:'surprised'},
-  S('어 잠깐만요!','surprised'),
-  S('헐 인형뽑기다… 저기 하얀 강아지 보여요?\n완전 우리 애들 닮았어요 ㅠㅠ','happy'),
-  M('우리 애들이요?'),
-  S('저 강아지 두 마리 키우거든요.\n말티즈랑 비숑!','happy'),
+  S('잠깐만요. 인형뽑기다...\n저기 하얀 강아지 보여요?','surprised'),
+  S('(유리 앞에 멈춰서 웃는다) 쟤 우리 애들 닮았다!','happy'),
+  ME('우리 애들이요?'),
+  S('아, 저 강아지 두 마리 키우거든요.\n말티즈랑 비숑이요.ㅎ','smile'),
+  ME('(귀여워... 내가 꼭 뽑아주고 싶다.)'),
   {t:'game',g:'claw'},
-  S('아 벌써 시간이 이렇게 됐네.','surprised'),
-  S('저 오늘 차 가져왔는데, 데려다줄게요!','smile'),
+  S('벌써 시간이 이렇게 됐네.','surprised'),
+  S('저 오늘 차 가져왔어요.\n집까지 데려다줄까요?','smile'),
   {t:'hide'},BG('car'),{t:'show',e:'basic'},
-  S('창문 좀 열어도 돼요?','basic'),
+  S('창문 조금 열어도 돼요?','basic'),
   FX('위이잉~ 🌬️'),
-  S('저 이 소리 진짜 좋아해요.\n바람 소리랑 바깥 소리 섞이는 거.','smile'),
-  S('이거 들으면 마음이 편해져서… 졸려요 ㅎㅎ','shy'),
+  S('저 이 소리 좋아해요.\n바람 소리랑 바깥 소리 섞이는 거.','smile'),
+  S('마음이 편해져요.\n조수석에선 이러다 꼭 자요. (웃음)','shy'),
   FX('지잉— 📳'),
   {t:'kakao',title:'전 애인',date:'토요일',time:'22:47',msgs:[{x:'자니…?'},{x:'우리 다시 얘기해볼래?'}]},
   M('(…왜 하필 지금.)'),
-  S('어, 연락 온 것 같은데 확인해도 돼요 ㅎㅎ','basic'),
+  S('연락 왔나 봐요.\n봐도 돼요.','basic'),
   {t:'choice',q:'전 애인의 카톡, 어떻게 할까?',opts:[
-    {x:'바로 답장한다',aff:0,flag:1,then:[{t:'kakao',title:'전 애인',date:'토요일',time:'22:48',msgs:[{x:'자니…?'},{x:'우리 다시 얘기해볼래?'},{me:1,x:'응 안 자'},{me:1,x:'무슨 얘기?'}],from:2},S('……','sad'),M('(차 안 공기가 갑자기 싸해졌다.)')]},
-    {x:'폰을 엎어둔다',aff:0,then:[M('(못 본 척 폰을 뒤집었다.)'),S('괜찮아요? 표정이 좀…','basic'),ME('아, 아무것도 아니에요.'),S('…그래요 ㅎㅎ','smile')]},
-    {x:'수지에게 솔직하게 털어놓는다',aff:10,then:[ME('사실… 며칠 전에 헤어진 사람이에요.\n그래서 오늘 나오기도 망설였어요.'),S('(잠깐 조용) …','basic'),S('저도 그런 적 있어요.\n진짜 힘든 날에 억지로 나간 적.','shy'),S('근데 나오길 잘했죠? 오늘 ㅎㅎ','teeth'),M('(…응. 진짜 잘했다.)')]}
+    {x:'바로 답장한다',aff:0,flag:1,then:[{t:'kakao',title:'전 애인',date:'토요일',time:'22:48',msgs:[{x:'자니…?'},{x:'우리 다시 얘기해볼래?'},{me:1,x:'응 안 자'},{me:1,x:'무슨 얘기?'}],from:2},N('답장을 보내고 폰을 내려놓는다.\n수지는 앞을 보고 운전한다.'),S('……','sad'),M('(…아까는 몰랐는데. 차 안이 되게 조용하다.)')]},
+    {x:'폰을 엎어둔다',aff:0,then:[M('(못 본 척 폰을 뒤집었다.)'),S('괜찮아요?\n표정이 좀 달라져서.','basic'),ME('아, 아무것도 아니에요.'),S('그래요? 다행이다.','smile')]},
+    {x:'수지에게 솔직하게 털어놓는다',aff:10,then:[ME('사실… 며칠 전에 헤어진 사람이에요.\n그래서 오늘 나오기도 망설였어요.'),S('그랬구나.\n며칠 전이면 그럴 만하죠.','shy'),N('잠시 바람 소리만 들린다.'),S('전 오늘 나오길 잘했어요.','teeth'),M('(…나도. 진짜 잘 나왔다.)')]}
   ]},
-  S('다 왔다!','happy'),
+  S('다 왔다. 여기 맞죠?','smile'),
   {t:'hide'},BG('street'),{t:'show',e:'smile'},
-  S('오늘 진짜 재밌었어요.','smile'),
-  S('사실 오늘 소개팅,\n나올까 말까 엄청 고민했거든요.','shy'),
-  S('…나오길 잘한 것 같아요.','teeth'),
+  N('수지가 골목 입구에 차를 세운다.'),
+  S('오늘 재밌었어요.\n저 사실 나올까 말까 좀 고민했거든요.','shy'),
+  S('근데 벌써 집에 갈 시간이네요. (살짝 웃는다)','teeth'),
   {t:'choice',q:'마지막 한마디',key:'c6',opts:[
     {x:'"오늘 고마웠어요. 다음에 또 봐요."',aff:0,v:'A',then:[]},
     {x:'"다음엔 제가 맛있는 거 살게요."',aff:5,v:'B',then:[]},
@@ -491,11 +495,12 @@ const SCRIPT=[
 
 function endingNodes(){
   const hidden=!st.ex&&st.bal===3&&st.claw==='dog'&&st.aff>=85;
-  if(st.ex) return ['bad',[S('오늘 즐거웠어요.','basic'),S('근데… 아직 정리 안 되신 것 같아요.','sad'),S('정리되면, 그때 다시 연락 줘요 ㅎㅎ','smile'),{t:'hide'},FX('부릉… 🚗💨'),{t:'kakao',title:'전 애인',date:'토요일',time:'23:05',msgs:[{x:'아 미안 잘못 보냈어'}]},M('(…또 차였다.)')]];
-  if(hidden) return ['hidden',[S('잠깐만요.\n그 말 하기 전에, 제가 먼저 할래요.','shy'),S('저 원래 이런 말 먼저 잘 안 하는데…','shy'),S('취향도 잘 맞고, 강아지도 뽑아주고…\n오늘 하루가 너무 좋았어요.','smile'),S('우리… 사귈래요?','teeth'),M('(수지가… 먼저 고백했다.)'),{t:'kakao',title:'수지',date:'토요일',time:'23:21',msgs:[{x:'집 도착!'},{x:'강아지 인형 가방에 달았어요 🐶'},{img:'images/selfie_hidden.jpg'},{x:'보고싶다ㅎㅎ'},{x:'내일 점심엔 같이 떡볶이 어때요?!'}]}]];
-  if(st.aff>=70&&st.c6==='C') return ['true',[S('(눈이 동그래짐) …','surprised'),S('헐 ㅋㅋㅋ 직진이시네요.','happy'),{t:'cg',e:'teeth'},S('…네. 좋아요.','teeth'),{t:'cgoff'},{t:'skip',a:'다음 날 아침 ☀️',b:'일요일 · 사귄 지 1일'},{t:'kakao',title:'수지',date:'일요일',time:'08:30',msgs:[{x:'굿모닝 ☀️'},{x:'저 원래 아침에 연락 잘 안 하는데ㅎㅎ'},{img:'images/selfie_true.jpg'},{x:'내일 또 봐요!'}]}]];
-  if(st.aff>=50) return ['some',[st.c6==='C'?S('헉… 너무 빠른 거 아니에요? ㅋㅋ\n우리 조금만 더 알아가요.','shy'):S('(웃음) 저도요.','smile'),S('다음엔 제주도 드라이브 어때요?\n창문 다 열고.','teeth'),M('(이거… 애프터 맞지?)'),{t:'kakao',title:'수지',date:'토요일',time:'23:10',msgs:[{x:'오늘 진짜 재밌었어요 ㅎㅎ'},{x:'조심히 들어가요!'}]}]];
-  return ['friend',[S('{이름} 님 진짜 좋은 사람 같아요!','happy'),S('우리… 좋은 친구 해요! ㅎㅎ','smile'),M('(…친구.)'),{t:'kakao',title:'수지',date:'토요일',time:'23:10',msgs:[{x:'오늘 재밌었어요!'},{x:'다음엔 민재 씨랑 셋이 밥 먹어요 ㅎㅎ'}]},M('(연애는 못 했지만,\n친구는 생겼다…?)')]];
+  if(st.ex) return ['bad',[S('오늘 밥 잘 먹었어요.','basic'),S('근데 아까 답장하고 나서도 계속 폰 보시더라고요.','sad'),S('조심히 들어가세요.','basic'),{t:'hide'},N('수지는 그렇게 인사하고 떠났다.🚗💨\n그리고 어떤 연락도 오지 않았다.'),{t:'kakao',title:'전 애인',date:'토요일',time:'23:05',msgs:[{x:'아 미안 잘못 보냈어'}]},M('(…또 차였다.)')]];
+  if(hidden) return ['hidden',[S('잠깐만요. 저 먼저 말할래요.','shy'),S('아까는 취향이 잘 맞아서 재밌는 줄 알았거든요.','smile'),S('근데 집에 가려니까 알겠어요.\n저 {이름} 님이 좋아요.','flirt'),S('우리 사귈래요?','teeth'),M('(수지가… 먼저 고백했다.)'),{t:'skip',a:'일요일 아침 ☀️',b:'사귄 지 1일'},{t:'kakao',title:'수지',date:'일요일',time:'08:30',msgs:[{x:'잘 잤어요?'},{img:'images/selfie_true.jpg',cap:'아직 머리가 살짝 눌린 셀카'},{x:'아침부터 보고싶다 ㅎㅎ'},{x:'오늘 우리 몇 시에 볼까?'}]}]];
+  if(st.aff>=70&&st.c6==='C') return ['true',[S('(눈이 동그래졌다가 웃는다) 오늘요?','surprised'),S('{이름}씨 꽤 직진이시네요.','smile'),{t:'cg',e:'teeth'},N('눈이 마주친다. 수지가 살짝 웃는다.'),S('네.\n저도 좋아해요.','teeth'),{t:'cgoff'},{t:'kakao',title:'수지',date:'토요일',time:'23:21',msgs:[{x:'잘 들어갔어요? 저도 방금 도착했어요.'},{img:'images/selfie_dog.jpg',cap:'가방에 단 하얀 강아지와 찍은 셀카'},{x:'오늘 너무 재밌었어요.'},{x:'내일 점심에 떡볶이 먹어요. 얘 이름도 같이 짓게'}]}]];
+  if(st.aff>=50) return ['some',st.c6==='C'?[S('사귀는 건 저한텐 조금 빨라요.','shy'),S('근데 한 번 더 보고 싶긴 해요.\n다음 주 토요일에 시간 있어요?','flirt'),M('(고백엔 대답을 못 들었는데… 다음 약속이 생겼다.)'),{t:'kakao',title:'수지',date:'토요일',time:'23:10',msgs:[{x:'저 집에 왔어요'},{x:'토요일엔 낮에 드라이브 갈까요? 이번엔 커피 제가 살게요'}]}]
+    :[S('좋아요. 다음엔 제가 갈 데 골라도 돼요?','smile'),S('아까 창문 열고 달릴 때 좋았어요.\n다음엔 낮에 드라이브 가요.','teeth'),M('(다음엔, 이라고 했다.)'),{t:'kakao',title:'수지',date:'토요일',time:'23:10',msgs:[{x:'저 집에 왔어요'},{x:'다음 주 토요일 어때요?\n커피 사서 드라이브 가요 ㅎㅎ'}]}]];
+  return ['friend',[S('오늘 편했어요. 같이 밥 먹고 얘기하는 것도.','smile'),S('저는 친구로 지내고 싶어요.\n그게 제일 솔직한 대답 같아요.','basic'),M('(…친구.)'),{t:'kakao',title:'수지',date:'토요일',time:'23:10',msgs:[{x:'아까 먹은 분식집 위치 보내요'},{pin:'성수 분식집'},{x:'다음에 다 같이 가요. 잘 들어가요!'}]},M('(연애는 못 했지만,\n친구는 생겼다…?)')]];
 }
 
 /* ===== 엔진 ===== */
@@ -548,7 +553,7 @@ function next(){
   }
 }
 function say(n){
-  const d=$('dlg');d.classList.add('on');d.classList.toggle('mono',!!n.mono);d.classList.toggle('fx',!!n.fx);
+  const d=$('dlg');d.classList.add('on');d.classList.toggle('mono',!!n.mono);d.classList.toggle('fx',!!n.fx);d.classList.toggle('nar',!!n.nar);
   const w=$('who');w.className='who'+(n.who==='me'?' me':'');w.textContent=n.who==='me'?fmt('{이름}'):n.who;
   if(n.who==='수지'&&n.e)show(n.e);
   fullText=fmt(n.x);const t=$('txt');
@@ -561,7 +566,7 @@ function fx(x){sfx(520,.12);say({who:'',x,fx:1})}
 function kakao(n){
   skipping=false;busy=true;$('dlg').classList.remove('on');$('kTitle').textContent=n.title;
   const box=$('kMsgs');box.innerHTML=n.date?`<div class="dd">📅 ${esc(n.date)}</div>`:'';$('kTime').textContent=n.time||'';let i=0;
-  const add=()=>{const m=n.msgs[i++];const b=document.createElement('div');b.className='bub'+(m.me?' me':'');if(m.img){b.classList.add('pic');b.innerHTML=`<img src="${m.img}" alt="수지 셀카">`;b.querySelector('img').onload=()=>box.scrollTop=box.scrollHeight}else b.innerHTML=(m.u?'<span class=u>1</span>':'')+esc(fmt(m.x)).replace(/\n/g,'<br>');box.appendChild(b);box.scrollTop=box.scrollHeight;sfx(m.me?620:740,.08);$('kFt').textContent=i<n.msgs.length?'탭해서 다음 메시지':'탭해서 닫기'};
+  const add=()=>{const m=n.msgs[i++];const b=document.createElement('div');b.className='bub'+(m.me?' me':'');if(m.pin){b.classList.add('pin');b.innerHTML=`<div style="height:70px;border-radius:10px;background:repeating-linear-gradient(45deg,#e6f0e6 0 10px,#f4f8f4 10px 20px);display:grid;place-items:center;font-size:30px">📍</div><div style="padding:6px 4px 2px;font-size:14px">${esc(m.pin)}</div>`}else if(m.img){b.classList.add('pic');b.innerHTML=`<img src="${m.img}" alt="수지 셀카">`;b.querySelector('img').onload=()=>box.scrollTop=box.scrollHeight}else b.innerHTML=(m.u?'<span class=u>1</span>':'')+esc(fmt(m.x)).replace(/\n/g,'<br>');box.appendChild(b);box.scrollTop=box.scrollHeight;sfx(m.me?620:740,.08);$('kFt').textContent=i<n.msgs.length?'탭해서 다음 메시지':'탭해서 닫기'};
   while(i<(n.from||0))add();
   add();openL('kakaoL');
   $('kakaoL').onclick=ev=>{ev.stopPropagation();if(i<n.msgs.length)return add();$('kakaoL').onclick=null;closeL('kakaoL');busy=false;next()};
@@ -625,9 +630,10 @@ function claw(){
   got.innerHTML='';str.style.height='30px';msg.textContent='타이밍 맞춰서 뽑기!';btn.disabled=false;$('coins').textContent='🪙'.repeat(coins);
   const loop=now=>{if(moving){x=50+42*Math.sin((now-t0)/period*2*Math.PI);cl.style.left=x+'%'}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
   const end=(res,toy)=>{cancelAnimationFrame(raf);st.claw=res;
-    const RR={dog:[15,[{t:'cg',e:'happy'},S('헐!!! 진짜 뽑았어요??\n이거 진짜 저 줘요?','surprised'),S('이름 뭐로 하지…\n셋째로 입양할게요 ㅎㅎ','happy'),{t:'cgoff'}]],
-      other:[5,[S(`오 ${toy?toy.n:''} 귀엽다 ㅎㅎ`,'smile'),S('…근데 저 사실 강아지파예요 ㅋㅋ\n그래도 받을게요!','teeth')]],
-      fail:[0,[S('제가 해볼게요!','happy'),FX('띠링~ 하얀 강아지 GET'),S('ㅋㅋㅋㅋ 됐다!\n이건 제가 드릴게요.','teeth')]]}[res];
+    const jo=w=>{const c=w.charCodeAt(w.length-1)-44032;return w+((c>=0&&c%28)?'이':'가')};
+    const RR={dog:[15,[{t:'cg',e:'happy'},S('진짜 뽑았네!\n저 주는 거예요?','surprised'),S('(인형을 받아 들고 웃는다) 얘가 셋째네.\n이름 뭐로 할까요?','happy'),{t:'cgoff'}]],
+      other:[5,[S(`${toy?jo(toy.n):''} 나왔네.\n저 원래 강아지파인데, 얘도 귀엽다.`,'smile'),S('(받아서 들여다본다) 고마워요.','shy')]],
+      fail:[0,[S('저도 한 번 해볼래요.','happy'),FX('띠링~ 하얀 강아지 GET'),S('됐다! (인형을 꺼내 건넨다)\n이건 제가 드릴게요.','teeth')]]}[res];
     setTimeout(()=>{closeL('clawL');busy=false;addAff(RR[0]);Q.unshift(...RR[1]);next()},1300)};
   btn.onclick=e=>{e.stopPropagation();if(!moving)return;moving=false;btn.disabled=true;coins--;$('coins').textContent='🪙'.repeat(coins)+'⚪'.repeat(3-coins);
     str.style.height='170px';sfx(400,.3);
