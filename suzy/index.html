@@ -320,7 +320,7 @@ a.btn{text-decoration:none;text-align:center;line-height:50px}
 <script>
 {
 /* 사진 파일 (이름 그대로): images/photos/<이름>.jpg 원본 · images/cut/<이름>.webp 누끼 */
-const IMGS={neutral:'무표정',neutral2:'무표정 (2)',flutter:'설렘',flutter2:'설렘 (2)',laugh:'웃음',bright:'활짝',shy:'수줍',surprise:'놀람',tease:'의미심장',cold:'정색',meet:'첫만남',meet2:'첫만남 (2)',dog:'강아지',home:'집앞',gum:'잇몸플러팅'};
+const IMGS={neutral:'무표정',neutral2:'무표정 (2)',flutter:'설렘',flutter2:'설렘 (2)',laugh:'웃음',bright:'활짝',shy:'수줍',surprise:'놀람',tease:'의미심장',cold:'정색',meet:'첫만남',meet2:'첫만남 (2)',dog:'강아지',home:'집앞',home2:'집앞 (2)',gum:'잇몸플러팅'};
 const LEGACY={basic:'base',smile:'base',happy:'bright',teeth:'laugh',surprised:'surprise',sad:'cold',scarf:'meet',flirt:'tease'};
 const cutUrl=n=>'images/cut/'+encodeURIComponent(n)+'.webp';
 Object.values(IMGS).forEach(n=>{const i=new Image();i.src=cutUrl(n)});
@@ -515,10 +515,10 @@ const SCRIPT=[
     {x:'수지에게 솔직하게 털어놓는다',aff:10,then:[ME('사실… 며칠 전에 헤어진 사람이에요.\n그래서 오늘 나오기도 망설였어요.'),S('그랬구나.\n며칠 전이면 그럴 만하죠.','flutter2'),N('잠시 바람 소리만 들린다.'),S('전 오늘 나오길 잘했어요.','flutter'),M('(…나도. 진짜 잘 나왔다.)')]}
   ]},
   S('다 왔다. 여기 맞죠?','base'),
-  {t:'hide'},BG('street'),{t:'show',e:'flutter2'},
+  {t:'hide'},BG('street'),{t:'show',e:'home'},
   N('수지가 골목 입구에 차를 세운다.'),
-  S('오늘 재밌었어요.\n저 사실 나올까 말까 좀 고민했거든요.','flutter2'),
-  S('근데 벌써 집에 갈 시간이네요. (살짝 웃는다)','flutter'),
+  S('오늘 재밌었어요.\n저 사실 나올까 말까 좀 고민했거든요.','home'),
+  S('근데 벌써 집에 갈 시간이네요. (살짝 웃는다)','home2'),
   M('(지금 아니면 기회가 없다. 용기를 내자!)'),
   {t:'choice',q:'마지막 한마디',key:'c6',opts:[
     {x:'"오늘 고마웠어요. 다음에 또 봐요."',aff:0,v:'A',then:[]},
@@ -715,7 +715,7 @@ function endcard(){
   $('ecard').innerHTML=`<div style="font-size:54px">${E.e}</div><span class="lab">${E.lab}</span><h2>${E.t}</h2><div style="color:var(--soft)">${E.d}</div>
   <div class="stats" style="grid-template-columns:1fr"><div>최종 호감도<b>${st.aff} 💗</b></div></div>
   <div style="margin-top:10px;font-size:15px;color:var(--soft)">수집한 엔딩 ${getSeen().length}/5</div>
-  <div class="fanbox"><img src="images/poster.jpg" alt="영화 포스터"><div style="font-size:14px;line-height:1.5;word-break:keep-all"><div style="color:var(--cherry)">우리 수지 새 영화<br>나옵니다!♥</div><div style="color:#5a4a78">🎬실연당한 사람들을 위한<br>일곱시 조찬모임🎬</div><div style="color:var(--cherry)">‼️12월 30일 개봉!<br>많관부‼️</div></div></div>
+  <div class="fanbox"><img src="images/poster.jpg" alt="영화 포스터"><div style="font-size:min(13px,3.4vw);line-height:1.6;white-space:nowrap;text-align:center"><div style="color:var(--cherry)">우리 수지 새 영화 나옵니다!♥</div><div style="color:#5a4a78">〈실연당한 사람들을 위한</div><div style="color:#5a4a78">일곱시 조찬모임〉</div><div style="color:var(--cherry)">‼️12월 30일 개봉! 많관부‼️</div></div></div>
   <a class="btn" href="https://www.youtube.com/watch?v=N3dRcwfrIY8" target="_blank" rel="noopener" style="background:#5a4a78;box-shadow:0 5px 0 #3a2d55">예고편 속 버석 수지 보러가기 ▶</a>
 `;
   const tw=`7시 조찬모임에서 수지 만나서 [${E.t}] 엔딩 봤음 ㅋㅋ ${E.e}\n최종 호감도 ${st.aff}💗\n\n#수지 #일곱시조찬모임`;
