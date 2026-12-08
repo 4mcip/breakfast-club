@@ -46,13 +46,14 @@ button,input{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <style>
 #hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 0;z-index:5;opacity:0;transition:opacity .3s;pointer-events:none}
 #hud.on{opacity:1;pointer-events:auto}
+.tkhud{display:flex;gap:2px;background:#ffffffcc;border-radius:99px;padding:4px 10px;font-size:15px;box-shadow:0 3px 10px #c2507a1a}.tkhud span{filter:grayscale(1);opacity:.35;transition:.4s}.tkhud span.on{filter:none;opacity:1;transform:scale(1.15)}
 .meter{display:flex;align-items:center;gap:8px;background:#fffffff0;border-radius:99px;padding:6px 12px 6px 8px;box-shadow:0 4px 12px #c2507a22}
 .meter .bar{width:96px;height:10px;border-radius:9px;background:var(--pink2);overflow:hidden}
 .meter .bar b{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--pink),var(--cherry));border-radius:9px;transition:width .5s}
 .meter span{font-size:15px;min-width:24px;text-align:right}
 .pill{background:#fffffff0;border-radius:99px;padding:8px 14px;font-size:14px;box-shadow:0 4px 12px #c2507a22;min-height:36px}
-.float{position:absolute;top:52px;left:60px;z-index:9;color:var(--cherry);font-size:22px;animation:fl 1.2s forwards;pointer-events:none}
-@keyframes fl{to{transform:translateY(-30px);opacity:0}}
+.float{position:absolute;top:30%;left:50%;transform:translateX(-50%);z-index:9;color:var(--cherry);font-size:40px;white-space:nowrap;-webkit-text-stroke:6px #fff;paint-order:stroke fill;text-shadow:0 4px 12px #c2507a55;animation:fl 1.4s forwards;pointer-events:none}
+@keyframes fl{0%{transform:translateX(-50%) scale(.6);opacity:0}20%{transform:translateX(-50%) scale(1.1);opacity:1}100%{transform:translateX(-50%) translateY(-50px);opacity:0}}
 #dlg{position:absolute;left:12px;right:12px;bottom:14px;min-height:130px;background:#fff7fb;border-radius:22px;padding:24px 20px 18px;box-shadow:0 8px 24px #c2507a44;border:3px solid var(--pink);outline:3px dashed #ffd3e2;outline-offset:-9px;z-index:4;display:none}
 #dlg.on{display:block}
 #dlg .who{position:absolute;top:-18px;left:16px;background:linear-gradient(var(--pink),var(--cherry));color:#fff;padding:3px 16px;border-radius:99px;font-size:18px;border:3px solid #4a2b3a;box-shadow:0 3px 0 #4a2b3a}
@@ -70,7 +71,7 @@ button,input{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @keyframes pop{from{transform:translate(-50%,-50%) scale(.6);opacity:0}}
 </style>
   <div id="hud">
-    <div class="meter" aria-label="호감도">💗<div class="bar"><b id="affbar"></b></div><span id="affnum">20</span></div>
+    <div class="tkhud" id="tkhud" aria-label="모은 영화 티켓"><span>🎟️</span><span>🎟️</span><span>🎟️</span></div>
     <button class="pill" id="skipBtn">건너뛰기 ▶▶</button>
   </div>
   <div id="dlg"><div class="who" id="who"></div><div class="txt" id="txt"></div><div class="nx">▼</div></div>
@@ -90,14 +91,13 @@ button,input{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .qlabel{color:#fff;font-size:21px;margin-bottom:6px;text-shadow:0 2px 6px #0005}
 #title{background:linear-gradient(170deg,#ffd3e2,#fff7f0 60%);justify-content:space-between;padding:34px 26px 34px;overflow:hidden}
 #title>*{position:relative}
-.logo .tag{display:inline-block;background:#fff;color:var(--cherry);border:2px solid var(--pink);border-radius:99px;padding:3px 14px;font-size:14px;box-shadow:0 3px 0 var(--pink2)}
+.logo .tag{display:inline-block;background:#fff;color:var(--cherry);border:2px solid var(--pink);border-radius:99px;padding:5px 18px;font-size:19px;margin-bottom:6px;box-shadow:0 3px 0 var(--pink2)}
 .logo .en{display:block;margin-top:10px;font-size:15px;letter-spacing:6px;color:var(--pink)}
 .logo h1 .l1{display:block;font-size:30px;color:#fff;-webkit-text-stroke:7px var(--cherry);paint-order:stroke fill;text-shadow:0 4px 0 #b3123f}
 .logo h1 .l2{display:block;font-size:58px;line-height:1;margin-top:4px;color:#fff;-webkit-text-stroke:9px var(--cherry);paint-order:stroke fill;text-shadow:0 6px 0 #b3123f,0 10px 18px #c2507a55}
 .logo h1 .l2 i{font-style:normal;color:#ff8fb3;font-size:.8em}
 .logo h1{text-shadow:none!important;margin:6px 0 12px}
-.logo p{display:inline-block;background:#fff;border-radius:16px;padding:8px 16px;font-size:15px;color:var(--ink);box-shadow:0 4px 12px #c2507a22;position:relative}
-.logo p::after{content:'';position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.logo p{display:block;font-family:'Jua',sans-serif;font-size:21px!important;line-height:1.35;color:#fff;-webkit-text-stroke:5px var(--cherry);paint-order:stroke fill;text-shadow:0 3px 0 #b3123f}
 .tphoto::before{content:'';position:absolute;left:50%;top:55%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffffffcc,#ffffff00 62%)}
 .tphoto img{position:relative}
 .fh{position:absolute;color:#ff9fbd;animation:fh 7s linear infinite;opacity:0;pointer-events:none}
@@ -115,9 +115,8 @@ input.name:focus{border-color:var(--pink)}
 /* 인트로 */
 #skipL div{animation:pop2 .6s backwards}#skB{animation-delay:.4s!important}
 #galL{z-index:13}
-#ticket{position:absolute;z-index:5;font-size:34px;width:58px;height:58px;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff6b0 0 45%,#ffd23f88 60%,transparent 72%);filter:drop-shadow(0 0 8px #ffe066) drop-shadow(0 0 2px #fff);animation:tkw 2s ease-in-out infinite}
-#ticket::after{content:'✨';position:absolute;top:-6px;right:-4px;font-size:16px;animation:bl 1.2s infinite}
-@keyframes tkw{0%,100%{transform:translate(-50%,-50%) rotate(-8deg) scale(1)}50%{transform:translate(-50%,-58%) rotate(6deg) scale(1.12)}}
+#ticket{position:absolute;z-index:5;font-size:30px;width:48px;height:48px;display:grid;place-items:center;transform:translate(-50%,-50%);filter:drop-shadow(0 0 4px #fff8);animation:tkw 2.4s ease-in-out infinite;opacity:.92}
+@keyframes tkw{0%,100%{transform:translate(-50%,-50%) rotate(-8deg)}50%{transform:translate(-50%,-56%) rotate(6deg)}}
 #trFrame iframe{width:100%;height:100%;border:0}
 #crRoll{position:absolute;left:0;right:0;top:100%;text-align:center;font-size:20px;line-height:2.1;animation:roll 9s linear forwards}
 #crRoll div:first-child{font-size:30px;color:#ff8fb3}
@@ -143,10 +142,9 @@ input.name:focus{border-color:var(--pink)}
   <div class="layer on" id="title">
     <div id="fhs" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"></div>
     <div class="logo">
-      <span class="tag">♥ 연애 시뮬레이션 ♥</span>
-      <span class="en">7AM BREAKFAST CLUB</span>
+      <span class="tag">♥수지랑 연애 시뮬레이션♥</span>
       <h1><span class="l1">수지랑</span><span class="l2">연애하기<i>♥</i></span></h1>
-      <p>인생 최악의 이별 다음 날,<br>인생 최고의 만남이 시작됐다</p>
+      <p>인생 최악의 이별 다음날,<br>인생 최고의 만남이 시작됐다♥</p>
     </div>
     <div class="tphoto" id="tphoto"></div>
     <div class="menu">
@@ -155,7 +153,7 @@ input.name:focus{border-color:var(--pink)}
         <button class="btn w" id="galBtn">엔딩 도감</button>
         <button class="btn w" id="howBtn">게임 방법</button>
       </div>
-      <div class="fan">팬메이드 미니게임 · 약 8분</div>
+      <div class="fan">참고 〈실연당한 사람들을 위한 일곱 시 조찬모임〉</div>
     </div>
   </div>
 
@@ -307,6 +305,7 @@ a.btn{text-decoration:none;text-align:center;line-height:50px}
     <div class="ecard" id="ecard"></div>
     <div class="share" style="margin-top:6px"><button class="btn" id="saveBtn">이미지 저장</button><a class="btn" id="xBtn" target="_blank" rel="noopener" style="background:#222;box-shadow:0 5px 0 #000">X에 공유</a></div>
     <div class="share"><button class="btn w" id="againBtn">다시 하기</button><button class="btn w" id="galBtn2">엔딩 도감</button></div>
+    <div style="font-size:12px;color:var(--soft);text-align:center;margin:14px 6px 4px">📢이 게임은 영화 〈실연당한 사람들을 위한 일곱 시 조찬모임〉을 참고하여 제작했습니다.</div>
   </div>
   <div class="layer dim" id="saveL"><div class="card"><img id="saveImg" alt="엔딩 카드"><p style="font-size:15px;color:var(--soft);margin:10px 0 0">이미지를 꾹 눌러서 저장하세요</p><button class="btn" data-close="saveL">닫기</button></div></div>
 </div>
@@ -431,7 +430,7 @@ const ENDINGS={
   hidden:{e:'🎟️',lab:'HIDDEN ENDING',t:'30일, 같이 영화 볼래요?',d:'숨은 영화 티켓 3장을 모두 찾았다.'}
 };
 const ORDER=['true','some','friend','bad','hidden'];
-const INTRO=['내 이름은 {이름},','며칠 전, 사랑하는 사람과 헤어졌다.','이별 후 며칠째, 최악의 나날.','이런 내가 다시\n사랑에 빠질 수 있을까?'];
+const INTRO=['내 이름은 {이름},','며칠 전, 사랑하는 사람과 헤어졌다.','이별 후 며칠째, 최악의 나날.','이런 내가\n다시 사랑에 빠질 수 있을까?'];
 
 /* ===== 대본 ===== */
 const N=x=>({t:'say',who:'',x,nar:1});
@@ -439,10 +438,10 @@ const TICKET_LINES=[S('어? 그거 영화 티켓이에요?','surprise'),S('잠�
 const SCRIPT=[
   {t:'name'},{t:'intro'},
   BG('room'),
-  {t:'kakao',title:'♥',date:'목요일',time:'23:48',msgs:[{me:1,x:'우리 얘기 좀 해',u:1},{me:1,x:'전화 한 번만 받아줘 제발',u:1}]},
-  M('(끝난건가. 이젠 읽지도 않고...)'),
+  {t:'kakao',title:'전애인',date:'목요일',time:'23:48',msgs:[{me:1,x:'우리 얘기 좀 해',u:1},{me:1,x:'전화 한 번만 받아줘 제발',u:1}]},
+  M('(진짜 끝난건가.. 이제 읽지도 않네...)'),
   {t:'skip',a:'3일 뒤',b:'토요일 저녁'},
-  {t:'kakao',title:'베프',date:'토요일',time:'10:12',msgs:[{x:'야 뭐해'},{x:'아직도 정신 못 차렸나 보네'},{x:'우울하게 그러고 있지 말고'},{x:'내가 인스타에서 봤는데'},{x:'실조찬 모임? 여기 가봐'},{link:{title:'실연당한 사람들을 위한 일곱 시 조찬모임',desc:'매주 토요일 오전 7시 · 성수\n이별한 사람들의 아침 식사 모임',domain:'instagram.com'}},{x:'지금 막 헤어진 솔로들 적극 추천이라니까'},{x:'딱 너같은 사람이 가야함'},{x:'아침이라 이르긴한데'},{x:'내일 오전 7시 성수임'},{x:'집에만 있지말고 진짜 갔다와라'}]},
+  {t:'kakao',title:'베프',date:'토요일',time:'10:12',msgs:[{x:'야 머해'},{x:'아직도 정신 못 차렸나보네'},{x:'우울하게 그러고 있지 말고'},{x:'실조찬 모임? 여기 가봐'},{link:{title:'실연당한 사람들을 위한 일곱 시 조찬모임',desc:'매주 토요일 오전 7시 · 성수\n이별한 사람들의 아침 식사 모임',domain:'instagram.com'}},{x:'지금 막 헤어진 솔로들 적극 추천이라니까'},{x:'딱 너가 가야함'},{x:'아침이라 이르긴한데'},{x:'내일 오전 7시 성수임'},{x:'집에만 있지 말고 진짜 갔다 와라'}]},
   M('(뭐, 무슨 …모임? 지금 밥도 안넘어가는데...)'),
   M('(근데 집에 있으면 또 걔 염탐하겠지…\n그래, 나가자)'),
   BG('cafe'),
@@ -499,11 +498,11 @@ const SCRIPT=[
   S('저 이 소리 좋아해요.\n바람 소리랑 바깥 소리 섞이는 거.','base'),
   S('마음이 편해져요.\n조수석에선 이러다 꼭 자요. (웃음)','laugh'),
   FX('지잉— 📳'),
-  {t:'kakao',title:'전 애인',date:'토요일',time:'22:47',msgs:[{x:'자니…?'},{x:'우리 다시 얘기해볼래?'}]},
+  {t:'kakao',title:'전애인',date:'토요일',time:'22:47',msgs:[{x:'자니…?'},{x:'우리 다시 얘기해볼래?'}]},
   M('(…왜 하필 지금.)'),
   S('연락 왔나 봐요.\n봐도 돼요.','neutral2'),
   {t:'choice',q:'전 애인의 카톡, 어떻게 할까?',opts:[
-    {x:'바로 답장한다',aff:0,flag:1,then:[{t:'kakao',title:'전 애인',date:'토요일',time:'22:48',msgs:[{x:'자니…?'},{x:'우리 다시 얘기해볼래?'},{me:1,x:'응 안 자'},{me:1,x:'무슨 얘기?'}],from:2},N('답장을 보내고 폰을 내려놓는다.\n수지는 앞을 보고 운전한다.'),S('……','cold'),M('(…아까는 몰랐는데. 차 안이 되게 조용하다.)')]},
+    {x:'바로 답장한다',aff:0,flag:1,then:[{t:'kakao',title:'전애인',date:'토요일',time:'22:48',msgs:[{x:'자니…?'},{x:'우리 다시 얘기해볼래?'},{me:1,x:'응 안 자'},{me:1,x:'무슨 얘기?'}],from:2},N('답장을 보내고 폰을 내려놓는다.\n수지는 앞을 보고 운전한다.'),S('……','cold'),M('(…아까는 몰랐는데. 차 안이 되게 조용하다.)')]},
     {x:'폰을 엎어둔다',aff:0,then:[M('(못 본 척 폰을 뒤집었다.)'),S('괜찮아요?\n표정이 좀 달라져서.','neutral2'),ME('아, 아무것도 아니에요.'),S('그래요? 다행이다.','base')]},
     {x:'수지에게 솔직하게 털어놓는다',aff:10,then:[ME('사실… 며칠 전에 헤어진 사람이에요.\n그래서 오늘 나오기도 망설였어요.'),S('그랬구나.\n며칠 전이면 그럴 만하죠.','flutter2'),N('잠시 바람 소리만 들린다.'),S('전 오늘 나오길 잘했어요.','flutter'),M('(…나도. 진짜 잘 나왔다.)')]}
   ]},
@@ -522,7 +521,7 @@ const SCRIPT=[
 ];
 
 function endingNodes(){
-  if(st.ex) return ['bad',[S('오늘 밥 잘 먹었어요.','neutral'),S('근데 아까 답장하고 나서도 계속 폰 보시더라고요.','cold'),S('조심히 들어가세요.','cold'),{t:'hide'},N('수지는 그렇게 인사하고 떠났다.🚗💨\n그리고 어떤 연락도 오지 않았다.'),{t:'kakao',title:'전 애인',date:'토요일',time:'23:05',msgs:[{x:'아 미안 잘못 보냈어'}]},M('(…또 차였다.)')]];
+  if(st.ex) return ['bad',[S('오늘 밥 잘 먹었어요.','neutral'),S('근데 아까 답장하고 나서도 계속 폰 보시더라고요.','cold'),S('조심히 들어가세요.','cold'),{t:'hide'},N('수지는 그렇게 인사하고 떠났다.🚗💨\n그리고 어떤 연락도 오지 않았다.'),{t:'kakao',title:'전애인',date:'토요일',time:'23:05',msgs:[{x:'아 미안 잘못 보냈어'}]},M('(…또 차였다.)')]];
   if(st.tickets>=3) return ['hidden',[S('그럼 30일에 나랑 영화 볼래요?','tease'),ME('〈실연당한 사람들을 위한 일곱 시 조찬모임〉이요?'),{t:'cg',e:'gum'},S('(웃으며 고개를 끄덕인다)\n다 보고 나면 나한테 또 반할걸?','gum'),{t:'cgoff'},{t:'credits'},{t:'trailer'}]];
   if(st.aff>=70&&st.c6==='C') return ['true',[S('(눈이 동그래졌다가 웃는다)\n{이름}씨 꽤 직진이시네요.','surprise'),S('왜 그렇게 긴장해요?','tease'),{t:'cg',e:'gum'},N('눈이 마주친다. 수지가 살짝 웃는다.'),S('내가 그렇게 좋아?','gum'),{t:'cgoff'},{t:'kakao',title:'수지',date:'토요일',time:'23:21',msgs:[{x:'잘 들어갔어요?'},{x:'여자친구 이제 집도착'},{img:'images/photos/셀카 (2).jpg',cap:'셀카 (2) · 집 도착 셀카'},{x:'{이름} 벌써 보고싶다.'},{x:'내일 만날까?'}]}]];
   if(st.aff>=50) return ['some',st.c6==='C'?[S('조금 당황스럽네요..','surprise'),S('그치만 저도 한 번 더 보고 싶긴 해요.','shy'),S('다음 주 토요일에 시간 있어요?','flutter2'),M('(수지가 낮에 드라이브 가자고 했다.)')]
@@ -548,7 +547,7 @@ function show(e){
 }
 function hide(){$('chara').classList.remove('on','cg');cgOn=false}
 function hearts(n=14){const h=$('hearts');for(let i=0;i<n;i++){const s=document.createElement('i');s.textContent=['💗','💕','♥','💖'][i%4];s.style.left=Math.random()*100+'%';s.style.fontSize=16+Math.random()*20+'px';s.style.animationDelay=Math.random()*.8+'s';h.appendChild(s);setTimeout(()=>s.remove(),3600)}}
-function addAff(n){if(!n)return;st.aff=Math.max(0,Math.min(100,st.aff+n));$('affbar').style.width=st.aff+'%';$('affnum').textContent=st.aff;const f=document.createElement('div');f.className='float';f.textContent=(n>0?'+':'')+n+' 💗';app.appendChild(f);setTimeout(()=>f.remove(),1200);if(n>=10)hearts(8);sfx(880,.15)}
+function addAff(n){if(!n)return;st.aff=Math.max(0,Math.min(100,st.aff+n));const f=document.createElement('div');f.className='float';f.textContent=(n>0?'+':'')+n+' 💗';app.appendChild(f);setTimeout(()=>f.remove(),1200);if(n>=10)hearts(8);sfx(880,.15)}
 function openL(id){$(id).classList.add('on')}
 function closeL(id){$(id).classList.remove('on')}
 
@@ -606,7 +605,7 @@ function kakao(n){
 const TK_POS={cafe:['88%','46%'],ramen:['7%','50%'],car:['83%','56%'],street:['80%','60%']};
 function clearTicket(){const t=document.getElementById('ticket');if(t)t.remove()}
 function placeTicket(id){clearTicket();if(st.got[id])return;const b=document.createElement('button');b.id='ticket';b.setAttribute('aria-label','숨은 영화 티켓');b.textContent='🎟️';b.style.left=TK_POS[id][0];b.style.top=TK_POS[id][1];
-  b.onclick=e=>{e.stopPropagation();if(st.got[id]||document.querySelector('.layer.on')||busy)return;st.got[id]=1;st.tickets++;b.remove();sfx(1046,.2);sfx(1318,.25);
+  b.onclick=e=>{e.stopPropagation();if(st.got[id]||document.querySelector('.layer.on')||busy)return;st.got[id]=1;st.tickets++;b.remove();const hs=document.querySelectorAll('#tkhud span');if(hs[st.tickets-1])hs[st.tickets-1].classList.add('on');sfx(1046,.2);sfx(1318,.25);
     if(typing){clearInterval(typing);typing=null}skipping=false;const back=lastSay;Q.unshift(TICKET_LINES[st.tickets-1],...(back?[{t:'resay',n:back}]:[]));next()};
   app.appendChild(b)}
 function credits(){busy=true;skipping=false;$('dlg').classList.remove('on');hide();
@@ -706,8 +705,8 @@ function endcard(){
   $('ecard').innerHTML=`<div style="font-size:54px">${E.e}</div><span class="lab">${E.lab}</span><h2>${E.t}</h2><div style="color:var(--soft)">${E.d}</div>
   <div class="stats" style="grid-template-columns:1fr"><div>최종 호감도<b>${st.aff} 💗</b></div></div>
   <div style="margin-top:10px;font-size:15px;color:var(--soft)">수집한 엔딩 ${getSeen().length}/5</div>
-  <div class="fanbox"><img src="images/poster.jpg" alt="영화 포스터"><div><div style="font-size:13px;color:var(--soft)">이 게임은 영화 〈실연당한 사람들을 위한 일곱 시 조찬모임〉 보고 과몰입해서 만든 팬메이드 게임이에요 🎬</div><div style="margin-top:6px;font-size:16px;color:var(--cherry)">우리 수지 새 영화 나옵니다 🥹 12.30 개봉 많관부!!</div></div></div>
-  <a class="btn" href="https://www.youtube.com/watch?v=N3dRcwfrIY8" target="_blank" rel="noopener" style="background:#5a4a78;box-shadow:0 5px 0 #3a2d55">영화 속 수지 보러가기 ▶</a>
+  <div class="fanbox"><img src="images/poster.jpg" alt="영화 포스터"><div style="font-size:15px;line-height:1.5"><div style="color:var(--cherry)">우리 수지 새 영화 나옵니다!♥️</div><div style="color:#5a4a78">〈실연당한 사람들을 위한 일곱 시 조찬모임〉</div><div style="color:var(--cherry)">‼️12월 30일 개봉! 많관부‼️</div></div></div>
+  <a class="btn" href="https://www.youtube.com/watch?v=N3dRcwfrIY8" target="_blank" rel="noopener" style="background:#5a4a78;box-shadow:0 5px 0 #3a2d55">예고편 보러가기 ▶</a>
 `;
   const tw=`7시 조찬모임에서 수지 만나서 [${E.t}] 엔딩 봤음 ㅋㅋ ${E.e}\n최종 호감도 ${st.aff}💗\n\n#수지 #일곱시조찬모임`;
   $('xBtn').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(tw)+(location.protocol.startsWith('http')?'&url='+encodeURIComponent(location.href.split('#')[0]):'');
@@ -740,7 +739,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=e=>{e.stopPropaga
 function start(){
   const name=st&&st.name;
   st={name,aff:20,bal:0,ramen:'',claw:'',ex:false,c6:'',dinner:'',end:'',tickets:0,got:{}};clearTicket();
-  $('affbar').style.width='20%';$('affnum').textContent='20';
+  document.querySelectorAll('#tkhud span').forEach(x=>x.classList.remove('on'));
   Q=SCRIPT.slice();busy=false;skipping=false;hide();$('hud').classList.remove('on');
   ['title','endL','galL','saveL'].forEach(closeL);
   next();
