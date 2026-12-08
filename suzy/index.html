@@ -30,6 +30,7 @@ button,input{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #chara{position:absolute;left:50%;bottom:150px;height:62%;aspect-ratio:3/4.2;transform:translateX(-50%) translateY(20px);opacity:0;transition:opacity .4s,transform .4s;pointer-events:none}
 #chara.on{opacity:1;transform:translateX(-50%)}
 #chara.cg{height:78%;bottom:120px;transform:translateX(-50%) scale(1.05)}
+#chara img,.tphoto img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,#000 78%,transparent 100%);mask-composite:intersect}
 #chara img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 10px 20px #0004)}
 .ph{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .ph .head{width:44%;aspect-ratio:1;border-radius:50%;background:#ffe0e9;border:4px solid #fff;box-shadow:0 6px 18px #c2507a33;display:grid;place-items:center;font-size:48px}
@@ -62,7 +63,11 @@ button,input{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #dlg .who:empty{display:none}
 #dlg .txt{font-size:18px;line-height:1.55;min-height:54px;white-space:pre-line}
 #dlg.mono .txt{color:var(--soft)}
-#dlg.sign .txt{font-size:min(19px,4.7vw);white-space:nowrap;color:#5a4a78;letter-spacing:-.3px}
+#dlg.tkline{top:40%;bottom:auto;left:30px;right:30px;min-height:0;padding:26px 18px 22px;text-align:center;background:#fffbea;border-color:#ffc93c;outline-color:#ffe9a0;box-shadow:0 10px 30px #0004;animation:pop2 .35s}
+#dlg.tkline .who{left:50%;transform:translateX(-50%);background:linear-gradient(#ffd84d,#ffb300);white-space:nowrap}
+#dlg.tkline .who::before{content:''}
+#dlg.tkline .txt{min-height:0}
+#dlg.nar.sign .txt{font-size:24px;white-space:nowrap;color:#5a4a78;letter-spacing:-.5px;overflow:hidden}
 #dlg.nar .txt{color:#8a6577;text-align:center;font-size:16px;display:grid;place-items:center}
 #dlg.fx .txt{color:var(--cherry);font-size:24px;text-align:center;display:grid;place-items:center}
 #dlg .nx{position:absolute;right:18px;bottom:10px;color:var(--cherry);font-size:15px;animation:bl 1s infinite}
@@ -91,13 +96,13 @@ button,input{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .qlabel{color:#fff;font-size:21px;margin-bottom:6px;text-shadow:0 2px 6px #0005}
 #title{background:linear-gradient(170deg,#ffd3e2,#fff7f0 60%);justify-content:space-between;padding:34px 26px 34px;overflow:hidden}
 #title>*{position:relative}
-.logo .tag{display:inline-block;background:#fff;color:var(--cherry);border:2px solid var(--pink);border-radius:99px;padding:5px 18px;font-size:19px;margin-bottom:6px;box-shadow:0 3px 0 var(--pink2)}
+.logo .tag{display:inline-block;background:#fff;color:var(--cherry);border:2px solid var(--pink);border-radius:99px;padding:6px 20px;font-size:21px;margin-bottom:6px;box-shadow:0 3px 0 var(--pink2)}
 .logo .en{display:block;margin-top:10px;font-size:15px;letter-spacing:6px;color:var(--pink)}
 .logo h1 .l1{display:block;font-size:30px;color:#fff;-webkit-text-stroke:7px var(--cherry);paint-order:stroke fill;text-shadow:0 4px 0 #b3123f}
 .logo h1 .l2{display:block;font-size:58px;line-height:1;margin-top:4px;color:#fff;-webkit-text-stroke:9px var(--cherry);paint-order:stroke fill;text-shadow:0 6px 0 #b3123f,0 10px 18px #c2507a55}
 .logo h1 .l2 i{font-style:normal;color:#ff8fb3;font-size:.8em}
 .logo h1{text-shadow:none!important;margin:6px 0 12px}
-.logo p{display:block;font-family:'Jua',sans-serif;font-size:21px!important;line-height:1.35;color:#fff;-webkit-text-stroke:5px var(--cherry);paint-order:stroke fill;text-shadow:0 3px 0 #b3123f}
+.logo p{display:block;margin-top:14px!important;font-family:'Jua',sans-serif;font-size:min(30px,7vw)!important;line-height:1.25;-webkit-text-stroke:8px var(--cherry)!important;word-break:keep-all;white-space:nowrap!important;text-wrap:nowrap!important;color:#fff;-webkit-text-stroke:5px var(--cherry);paint-order:stroke fill;text-shadow:0 3px 0 #b3123f}
 .tphoto::before{content:'';position:absolute;left:50%;top:55%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffffffcc,#ffffff00 62%)}
 .tphoto img{position:relative}
 .fh{position:absolute;color:#ff9fbd;animation:fh 7s linear infinite;opacity:0;pointer-events:none}
@@ -143,8 +148,7 @@ input.name:focus{border-color:var(--pink)}
     <div id="fhs" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"></div>
     <div class="logo">
       <span class="tag">♥수지랑 연애 시뮬레이션♥</span>
-      <h1><span class="l1">수지랑</span><span class="l2">연애하기<i>♥</i></span></h1>
-      <p>인생 최악의 이별 다음날,<br>인생 최고의 만남이 시작됐다♥</p>
+            <p>인생 최악의 이별 다음날,<br>인생 최고의 만남이 시작됐다♥</p>
     </div>
     <div class="tphoto" id="tphoto"></div>
     <div class="menu">
@@ -212,20 +216,20 @@ input.name:focus{border-color:var(--pink)}
 
 <style>
 #kakaoL{padding:0;justify-content:flex-end}
-.phone{width:86%;height:84%;margin-bottom:-28px;background:#b2c7da;border-radius:40px 40px 0 0;border:10px solid #1f1a22;border-bottom:0;display:flex;flex-direction:column;animation:slide .35s;font-family:'Gowun Dodum',sans-serif;overflow:hidden;box-shadow:0 0 0 2px #444,0 20px 40px #0006}
+.phone{width:86%;height:86%;margin-bottom:0;background:#b2c7da;border-radius:40px 40px 0 0;border:10px solid #1f1a22;border-bottom:0;display:flex;flex-direction:column;animation:slide .35s;font-family:'Gowun Dodum',sans-serif;overflow:hidden;box-shadow:0 0 0 2px #444,0 20px 40px #0006}
 .phone .sb{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 4px;font-size:14px;font-weight:700;background:#a5bbd0;position:relative}
 .phone .sb::after{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);width:110px;height:22px;background:#1f1a22;border-radius:0 0 14px 14px}
 .phone .dd{align-self:center;background:#0000002a;color:#fff;font-size:12px;padding:3px 12px;border-radius:99px;margin-bottom:4px}
 @keyframes slide{from{transform:translateY(100%)}}
 .phone .hd{padding:8px 16px 12px;font-size:17px;display:flex;gap:10px;background:#a5bbd0;font-weight:700}
 .phone .ms{flex:1;min-height:0;padding:16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
-.bub{max-width:78%;padding:9px 13px;border-radius:16px;background:#fff;font-size:15px;animation:pop2 .25s;align-self:flex-start;position:relative}
+.bub{flex-shrink:0;max-width:78%;padding:9px 13px;border-radius:16px;background:#fff;font-size:15px;animation:pop2 .25s;align-self:flex-start;position:relative}
 .bub.me{align-self:flex-end;background:var(--kakao)}
 .bub.lnk{width:220px;padding:0;overflow:hidden}.bub.lnk .lh{height:80px;display:grid;place-items:center;background:linear-gradient(135deg,#d9d2ec,#f3eefa);color:#6a5a8a;font-size:18px}.bub.lnk .lt{padding:8px 10px 2px;font-weight:700;font-size:14px}.bub.lnk .ld{padding:0 10px;font-size:12px;color:#666}.bub.lnk .lu{padding:6px 10px 8px;font-size:11px;color:#999}
 .bub.pin{width:170px;padding:6px}
 .bub.pic{padding:4px;max-width:66%}.bub.pic img{width:100%;display:block;border-radius:12px}
 .bub .u{position:absolute;left:-14px;bottom:2px;color:#f5c400;font-size:11px;font-weight:700}
-.phone .ft{padding:12px;text-align:center;color:#46607a;font-size:13px}
+.phone .ft{padding:10px 12px 16px;background:#b2c7da;text-align:center;color:#46607a;font-size:13px}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:14px}
 .vsb{min-height:120px;border-radius:22px;background:#fff;border:3px solid var(--pink2);font-size:22px;box-shadow:0 6px 0 var(--pink2);padding:10px}
 .vsb:active{transform:translateY(3px)}
@@ -434,7 +438,8 @@ const INTRO=['내 이름은 {이름},','며칠 전, 사랑하는 사람과 헤�
 
 /* ===== 대본 ===== */
 const N=x=>({t:'say',who:'',x,nar:1});
-const TICKET_LINES=[S('어? 그거 영화 티켓이에요?','surprise'),S('잠깐, 〈실연당한 사람들을 위한 일곱 시 조찬모임〉이요?\n그거 내가 찍은 영화인데.','tease'),S('12월 30일에 개봉해요.\n근데… 영화 좋아해요?','flutter2')];
+const TKS=(x,e)=>({t:'say',who:'수지',x,e,tk:1});
+const TICKET_LINES=[TKS('어? 그거 영화 티켓이에요?','surprise'),TKS('잠깐, 〈실연당한 사람들을 위한 일곱 시 조찬모임〉이요?\n그거 내가 찍은 영화인데.','tease'),TKS('12월 30일에 개봉해요.\n근데… 영화 좋아해요?','flutter2')];
 const SCRIPT=[
   {t:'name'},{t:'intro'},
   BG('room'),
@@ -567,7 +572,7 @@ function next(){
     case 'name':return askName();
     case 'intro':return intro();
     case 'skip':return tskip(n);
-    case 'sign':return say({who:'',x:n.x,nar:1,sign:1});
+    case 'sign':{say({who:'',x:'🪧 '+n.x,nar:1,sign:1});return}
     case 'tk':placeTicket(n.id);return next();
     case 'resay':return say(n.n);
     case 'ate':st.ate=true;return next();
@@ -584,12 +589,13 @@ function next(){
 }
 let lastSay=null;
 function say(n){lastSay=n;
-  const d=$('dlg');d.classList.add('on');d.classList.toggle('mono',!!n.mono);d.classList.toggle('fx',!!n.fx);d.classList.toggle('nar',!!n.nar);d.classList.toggle('sign',!!n.sign);
-  const w=$('who');w.className='who'+(n.who==='me'?' me':'');w.textContent=n.who==='me'?fmt('{이름}'):n.who;
+  const d=$('dlg');d.classList.add('on');d.classList.toggle('mono',!!n.mono);d.classList.toggle('fx',!!n.fx);d.classList.toggle('nar',!!n.nar);d.classList.toggle('sign',!!n.sign);d.classList.toggle('tkline',!!n.tk);
+  const w=$('who');w.className='who'+(n.who==='me'?' me':'');w.textContent=n.who==='me'?fmt('{이름}'):(n.tk?'🎟️ '+n.who:n.who);
   if(n.e)show(n.e);
   fullText=fmt(n.x);const t=$('txt');
   if(skipping){t.textContent=fullText;setTimeout(()=>{if(skipping)next()},40);return}
   let i=0;t.textContent='';clearInterval(typing);
+  if(n.sign){t.style.fontSize='24px';t.textContent=fullText;let fs=24;while(t.scrollWidth>t.clientWidth&&fs>14){fs-=.5;t.style.fontSize=fs+'px'}t.textContent=''}else t.style.fontSize='';
   typing=setInterval(()=>{i++;t.textContent=fullText.slice(0,i);if(i>=fullText.length){clearInterval(typing);typing=null}},26);
 }
 function fx(x){sfx(520,.12);say({who:'',x,fx:1})}
