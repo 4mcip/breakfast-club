@@ -145,12 +145,15 @@ input.name:focus{border-color:var(--pink)}
 #introL .dots{font-size:22px;letter-spacing:6px;margin-bottom:14px}
 #introL .btn{position:relative;margin-top:30px;background:#fff4f2;color:#b3121c;box-shadow:0 5px 0 #8e0d16;opacity:0;transition:opacity .5s;max-width:360px}
 #introL .btn.on{opacity:1;pointer-events:auto}#introL .btn{pointer-events:none}
+.logo p .s1,.logo p .s2,.logo p .s3{display:block;width:max-content;margin-left:auto;margin-right:auto;line-height:1.12}
+.logo p .s1{color:#fff;-webkit-text-stroke:6px var(--cherry)!important;letter-spacing:-.5px}.logo p .s2{color:#fff;margin:4px auto 6px;letter-spacing:-1px;-webkit-text-stroke:11px var(--cherry)!important;text-shadow:0 6px 0 #b3123f,0 12px 22px #c2507a55}.logo p .s3{color:#fff6a8;letter-spacing:1px;-webkit-text-stroke:10px var(--cherry)!important;text-shadow:0 5px 0 #b3123f}.logo p .s3 i{font-style:normal;color:#ff8fb3;display:inline-block;animation:hb 1.2s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 </style>
   <div class="layer on" id="title">
     <div id="fhs" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"></div>
     <div class="logo">
       <span class="tag">♥수지랑 연애 시뮬레이션♥</span>
-            <p><span class="s1">인생 최악의 이별 다음날,</span><span class="s2">인생 최고의 만남이</span><span class="s3">시작됐다♥</span></p>
+            <p><span class="s1">인생 최악의 이별 다음날,</span><span class="s2">인생 최고의 만남이</span><span class="s3">시작됐다<i>♥</i></span></p>
     </div>
     <div class="tphoto" id="tphoto"><img src="images/cover.webp" alt="수지"></div>
     <div class="menu">
@@ -193,7 +196,6 @@ input.name:focus{border-color:var(--pink)}
   <div class="layer" id="trailerL" style="background:#000;color:#fff">
     <div style="font-size:18px;margin-bottom:12px">🎬 〈실연당한 사람들을 위한 일곱 시 조찬모임〉 예고편</div>
     <div id="trFrame" style="width:100%;aspect-ratio:16/9;background:#111;border-radius:12px;overflow:hidden"></div>
-    <a href="https://www.youtube.com/watch?v=N3dRcwfrIY8" target="_blank" rel="noopener" style="color:#ffb3c8;margin-top:12px;font-size:15px">유튜브에서 보기 ↗</a>
     <button class="btn" id="trNext" style="max-width:300px;margin-top:18px">엔딩 카드 보기</button>
   </div>
   <div class="layer dim" id="howL">
@@ -530,7 +532,7 @@ const SCRIPT=[
 
 function endingNodes(){
   if(st.ex) return ['bad',[S('오늘 밥 잘 먹었어요.','neutral'),S('근데 아까 답장하고 나서도 계속 폰 보시더라고요.','cold'),S('조심히 들어가세요.','cold'),{t:'hide'},N('수지는 그렇게 인사하고 떠났다.🚗💨\n그리고 어떤 연락도 오지 않았다.'),{t:'kakao',title:'전애인',date:'토요일',time:'23:05',msgs:[{x:'아 미안 잘못 보냈어'}]},M('(…또 차였다.)')]];
-  if(st.tickets>=3) return ['hidden',[S('그럼 30일에 나랑 영화 볼래요?','flutter2'),ME('〈실연당한 사람들을 위한 일곱 시 조찬모임〉이요?'),{t:'cg',e:'gum'},S('(웃으며 고개를 끄덕인다)\n다 보고 나면 나한테 또 반할걸?','gum'),{t:'cgoff'},{t:'credits'},{t:'trailer'}]];
+  if(st.tickets>=3) return ['hidden',[S('그럼 30일에 나랑 영화 볼래요?','flutter2'),ME('〈실연당한 사람들을 위한 일곱 시 조찬모임〉이요?'),{t:'cg',e:'gum'},S('(웃으며 고개를 끄덕인다)\n다 보고 나면 나한테 또 반할걸?','gum'),{t:'cgoff'},{t:'trailer'}]];
   if(st.aff>=70&&st.c6==='C') return ['true',[S('(눈이 동그래졌다가 웃는다)\n{이름}씨 꽤 직진이시네요.','surprise'),S('왜 그렇게 긴장해요?','shy'),{t:'cg',e:'gum'},N('눈이 마주친다. 수지가 살짝 웃는다.'),S('내가 그렇게 좋아?','gum'),{t:'cgoff'},{t:'kakao',title:'수지',date:'토요일',time:'23:21',msgs:[{x:'잘 들어갔어요?'},{x:'여자친구 이제 집도착'},{img:'images/photos/셀카 (2).jpg',cap:'셀카 (2) · 집 도착 셀카'},{x:'{이름} 벌써 보고싶다.'},{x:'내일 만날까?'}]}]];
   if(st.aff>=50) return ['some',st.c6==='C'?[S('조금 당황스럽네요..','surprise'),S('그치만 저도 한 번 더 보고 싶긴 해요.','shy'),S('다음 주 토요일에 시간 있어요?','flutter2'),M('(수지가 낮에 드라이브 가자고 했다.)')]
     :[S('좋아요. 다음엔 제가 갈 데 골라도 돼요?','flutter'),S('아까 창문 열고 달릴 때 좋았어요.\n다음엔 낮에 드라이브 가요.','laugh'),M('(수지가 다음엔, 이라고 했다.)')]];
@@ -625,7 +627,7 @@ function credits(){busy=true;skipping=false;$('dlg').classList.remove('on');hide
   let stage=0;const flip=()=>{if(stage)return;stage=1;$('crRoll').style.display='none';const T=$('crTix');T.classList.add('on');T.querySelectorAll('.tix').forEach((t,i)=>{t.classList.remove('flip','stamp');setTimeout(()=>{t.classList.add('flip');sfx(700+i*120,.15);if(i===2)setTimeout(()=>{t.classList.add('stamp');sfx(330,.3)},500)},400+i*600)});setTimeout(()=>{$('crNext').style.opacity=1;stage=2},2600)};
   const tm=setTimeout(flip,9000);$('crRoll').style.display='';
   $('creditsL').onclick=e=>{e.stopPropagation();if(stage===0){clearTimeout(tm);flip()}else if(stage===2){$('creditsL').onclick=null;closeL('creditsL');busy=false;next()}};}
-function trailer(){busy=true;$('trFrame').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/N3dRcwfrIY8?autoplay=1&playsinline=1&rel=0" title="실연당한 사람들을 위한 일곱 시 조찬모임 예고편" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';openL('trailerL');
+function trailer(){busy=true;$('trFrame').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/N3dRcwfrIY8?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="실연당한 사람들을 위한 일곱 시 조찬모임 예고편" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';openL('trailerL');
   $('trNext').onclick=e=>{e.stopPropagation();$('trFrame').innerHTML='';closeL('trailerL');busy=false;next()}}
 function tskip(n){busy=true;skipping=false;$('dlg').classList.remove('on');$('skA').textContent=n.a;$('skB').textContent=n.b||'';const L=$('skipL');L.classList.remove('on');void L.offsetWidth;openL('skipL');sfx(440,.3);
   let done=false;const go=ev=>{if(ev)ev.stopPropagation();if(done)return;done=true;L.onclick=null;closeL('skipL');busy=false;next()};setTimeout(()=>{L.onclick=go},600);setTimeout(go,2400)}
@@ -771,6 +773,10 @@ app.addEventListener('click',e=>{
 
 $('fhs').innerHTML=Array.from({length:12},(_,i)=>`<span class="fh" style="left:${(i*37)%100}%;bottom:-40px;font-size:${14+(i%4)*8}px;animation-delay:${(i*0.6)%7}s">♥</span>`).join('');
 }
+
+function fitTitle(){const p=document.querySelector('.logo p');if(!p)return;const W=p.parentElement.clientWidth;if(!W)return;
+  [['s1',.86],['s2',1.02],['s3',.6]].forEach(([c,r])=>{const e=p.querySelector('.'+c);e.style.fontSize='100px';const w=e.scrollWidth;e.style.fontSize=Math.min(c==='s2'?64:c==='s1'?36:52,100*W*r/w)+'px'})}
+fitTitle();addEventListener('resize',fitTitle);document.fonts&&document.fonts.ready.then(fitTitle);
 </script>
 </body>
 </html>
