@@ -61,6 +61,7 @@ button,input{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #dlg .who:empty{display:none}
 #dlg .txt{font-size:18px;line-height:1.55;min-height:54px;white-space:pre-line}
 #dlg.mono .txt{color:var(--soft)}
+#dlg.sign .txt{font-size:min(19px,4.7vw);white-space:nowrap;color:#5a4a78;letter-spacing:-.3px}
 #dlg.nar .txt{color:#8a6577;text-align:center;font-size:16px;display:grid;place-items:center}
 #dlg.fx .txt{color:var(--cherry);font-size:24px;text-align:center;display:grid;place-items:center}
 #dlg .nx{position:absolute;right:18px;bottom:10px;color:var(--cherry);font-size:15px;animation:bl 1s infinite}
@@ -114,8 +115,9 @@ input.name:focus{border-color:var(--pink)}
 /* 인트로 */
 #skipL div{animation:pop2 .6s backwards}#skB{animation-delay:.4s!important}
 #galL{z-index:13}
-#ticket{position:absolute;z-index:5;font-size:30px;width:48px;height:48px;display:grid;place-items:center;transform:translate(-50%,-50%);filter:drop-shadow(0 0 4px #fff8);animation:tkw 2.4s ease-in-out infinite;opacity:.92}
-@keyframes tkw{0%,100%{transform:translate(-50%,-50%) rotate(-8deg)}50%{transform:translate(-50%,-56%) rotate(6deg)}}
+#ticket{position:absolute;z-index:5;font-size:34px;width:58px;height:58px;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff6b0 0 45%,#ffd23f88 60%,transparent 72%);filter:drop-shadow(0 0 8px #ffe066) drop-shadow(0 0 2px #fff);animation:tkw 2s ease-in-out infinite}
+#ticket::after{content:'✨';position:absolute;top:-6px;right:-4px;font-size:16px;animation:bl 1.2s infinite}
+@keyframes tkw{0%,100%{transform:translate(-50%,-50%) rotate(-8deg) scale(1)}50%{transform:translate(-50%,-58%) rotate(6deg) scale(1.12)}}
 #trFrame iframe{width:100%;height:100%;border:0}
 #crRoll{position:absolute;left:0;right:0;top:100%;text-align:center;font-size:20px;line-height:2.1;animation:roll 9s linear forwards}
 #crRoll div:first-child{font-size:30px;color:#ff8fb3}
@@ -218,7 +220,7 @@ input.name:focus{border-color:var(--pink)}
 .phone .dd{align-self:center;background:#0000002a;color:#fff;font-size:12px;padding:3px 12px;border-radius:99px;margin-bottom:4px}
 @keyframes slide{from{transform:translateY(100%)}}
 .phone .hd{padding:8px 16px 12px;font-size:17px;display:flex;gap:10px;background:#a5bbd0;font-weight:700}
-.phone .ms{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.phone .ms{flex:1;min-height:0;padding:16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .bub{max-width:78%;padding:9px 13px;border-radius:16px;background:#fff;font-size:15px;animation:pop2 .25s;align-self:flex-start;position:relative}
 .bub.me{align-self:flex-end;background:var(--kakao)}
 .bub.lnk{width:220px;padding:0;overflow:hidden}.bub.lnk .lh{height:80px;display:grid;place-items:center;background:linear-gradient(135deg,#d9d2ec,#f3eefa);color:#6a5a8a;font-size:18px}.bub.lnk .lt{padding:8px 10px 2px;font-weight:700;font-size:14px}.bub.lnk .ld{padding:0 10px;font-size:12px;color:#666}.bub.lnk .lu{padding:6px 10px 8px;font-size:11px;color:#999}
@@ -311,16 +313,14 @@ a.btn{text-decoration:none;text-align:center;line-height:50px}
 
 <script>
 {
-/* ===== 수지 이미지: images 폴더에 장면별 누끼 PNG를 넣으면 자동 적용 =====
-   suzy_scarf.png  타이틀·카페 (파란 목도리)
-   suzy_ramen.png  분식집      suzy_arcade.png 오락실
-   suzy_drive.png  드라이브    suzy_night.png  집 앞 밤
-   suzy_teeth.png  윗니 플러팅 클로즈업 CG (없으면 장면 사진 사용) */
-const IMG='images/suzy_';
-const SCENE_IMG={cafe:'scarf',ramen:'teeth',arcade:'arcade',car:'title',street:'night'};
-const EXP_IMG={basic:'front',smile:'lean',shy:'polo',happy:'cardigan',teeth:'teeth',surprised:'trench',sad:'down',flirt:'chin',scarf:'scarf'};
-const SCENE_EXP={arcade:{happy:'arcade',smile:'arcade',teeth:'arcade'},street:{basic:'night',smile:'night'},car:{basic:'title'}};
-Object.values(EXP_IMG).concat(['arcade','night','title']).forEach(k=>{const i=new Image();i.src='images/suzy_'+k+'.webp'});
+/* 사진 파일 (이름 그대로): images/photos/<이름>.jpg 원본 · images/cut/<이름>.webp 누끼 */
+const IMGS={neutral:'무표정',neutral2:'무표정 (2)',flutter:'설렘',flutter2:'설렘 (2)',laugh:'웃음',bright:'활짝',shy:'수줍',surprise:'놀람',tease:'의미심장',cold:'정색',meet:'첫만남',meet2:'첫만남 (2)',dog:'강아지',home:'집앞',gum:'잇몸플러팅'};
+const LEGACY={basic:'base',smile:'base',happy:'bright',teeth:'laugh',surprised:'surprise',sad:'cold',scarf:'meet',flirt:'tease'};
+const cutUrl=n=>'images/cut/'+encodeURIComponent(n)+'.webp';
+Object.values(IMGS).forEach(n=>{const i=new Image();i.src=cutUrl(n)});
+function resolveE(e){e=LEGACY[e]||e;const a=st?st.aff:20;
+  if(e==='base'||e==='baseL'){if(a>=70)return e==='baseL'?'flutter2':'flutter';if(!st||!st.ate)return a<50?'neutral':'neutral2';return a>=50?'flutter2':'neutral2'}
+  return IMGS[e]?e:'neutral'}
 const SCENE_LAB={scarf:'파란 목도리',arcade:'오락실',title:'드라이브',night:'집 앞 밤',teeth:'윗니 플러팅'};
 const EXPR={basic:'🙂',smile:'😊',teeth:'😁',surprised:'😳',happy:'🥰',shy:'☺️',sad:'🥲',flirt:'😏',scarf:'🙂'};
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
@@ -435,83 +435,83 @@ const INTRO=['내 이름은 {이름},','며칠 전, 사랑하는 사람과 헤�
 
 /* ===== 대본 ===== */
 const N=x=>({t:'say',who:'',x,nar:1});
-const TICKET_LINES=[S('어? 그거 영화 티켓이에요?','surprised'),S('잠깐, 〈실연당한 사람들을 위한 일곱 시 조찬모임〉이요?\n그거 내가 찍은 영화인데.','flirt'),S('12월 30일에 개봉해요.\n근데… 영화 좋아해요?','teeth')];
+const TICKET_LINES=[S('어? 그거 영화 티켓이에요?','surprise'),S('잠깐, 〈실연당한 사람들을 위한 일곱 시 조찬모임〉이요?\n그거 내가 찍은 영화인데.','tease'),S('12월 30일에 개봉해요.\n근데… 영화 좋아해요?','flutter2')];
 const SCRIPT=[
   {t:'name'},{t:'intro'},
   BG('room'),
   {t:'kakao',title:'♥',date:'목요일',time:'23:48',msgs:[{me:1,x:'우리 얘기 좀 해',u:1},{me:1,x:'전화 한 번만 받아줘 제발',u:1}]},
   M('(끝난건가. 이젠 읽지도 않고...)'),
   {t:'skip',a:'3일 뒤',b:'토요일 저녁'},
-  {t:'kakao',title:'베프',date:'토요일',time:'10:12',msgs:[{x:'야 뭐해\n아직도 정신못차렸나보네'},{x:'우울하게 그러고 있지 말고'},{x:'내가 인스타에서 봤는데'},{x:'실조찬 모임? 여기 가봐'},{link:{title:'실연당한 사람들을 위한 일곱 시 조찬모임',desc:'매주 토요일 오전 7시 · 성수\n이별한 사람들의 아침 식사 모임',domain:'instagram.com'}},{x:'지금 막 헤어진 솔로들 적극 추천이라니까'},{x:'딱 너같은 사람이 가야함'},{x:'아침이라 이르긴한데'},{x:'내일 오전 7시 성수임'},{x:'집에만 있지말고 진짜 갔다와라'}]},
+  {t:'kakao',title:'베프',date:'토요일',time:'10:12',msgs:[{x:'야 뭐해'},{x:'아직도 정신 못 차렸나 보네'},{x:'우울하게 그러고 있지 말고'},{x:'내가 인스타에서 봤는데'},{x:'실조찬 모임? 여기 가봐'},{link:{title:'실연당한 사람들을 위한 일곱 시 조찬모임',desc:'매주 토요일 오전 7시 · 성수\n이별한 사람들의 아침 식사 모임',domain:'instagram.com'}},{x:'지금 막 헤어진 솔로들 적극 추천이라니까'},{x:'딱 너같은 사람이 가야함'},{x:'아침이라 이르긴한데'},{x:'내일 오전 7시 성수임'},{x:'집에만 있지말고 진짜 갔다와라'}]},
   M('(뭐, 무슨 …모임? 지금 밥도 안넘어가는데...)'),
   M('(근데 집에 있으면 또 걔 염탐하겠지…\n그래, 나가자)'),
   BG('cafe'),
-  {t:'sign',x:'실연당한 사람들을 위한\n일곱 시 조찬모임'},
+  {t:'sign',x:'실연당한 사람들을 위한 일곱 시 조찬모임'},
   M('여기가 맞나?'),
   M('(10분 일찍 도착했네..\n모르는 사람들이랑 아침 먹는 거 괜찮을까...)'),
-  M('(민재 이 자식… 뭐 하는 모임인지 설명이라도 좀 해주지 ㅡㅡ)'),
+  M('(이 자식… 뭐 하는 모임인지 설명이라도 좀 해주지 ㅡㅡ)'),
   FX('딸랑🔔'),
-  {t:'say',who:'???',x:'안녕하세요. 저기... {이름} 님이세요?'},
-  {t:'show',e:'scarf'},
+  {t:'show',e:'meet'},
+  {t:'say',who:'???',x:'안녕하세요. 저기... {이름} 님이세요?',e:'meet2'},
   M('(와 너무 예쁘다...)'),
   M('(어??? 잠깐만.)'),
   M('(앞에 이 사람... 수지 아니야??)'),
-  S('안녕하세요. 이름표 보고 알았어요.\n오늘 저랑 같은 테이블이래요.','scarf'),
+  S('안녕하세요. 이름표 보고 알았어요.\n오늘 저랑 같은 테이블이래요.','meet2'),
   {t:'tk',id:'cafe'},
   {t:'choice',q:'첫마디를 골라주세요',opts:[
-    {x:'"혹시… 수지 닮았다는 말 자주 듣지 않으세요?"',aff:10,then:[S('(웃음이 터진다) 닮기만 했어요?','happy'),S('저 맞아요. 저도 여기 처음 와봐요.','teeth')]},
-    {x:'"(굳음) 아, 네! 안녕하세요…! (목소리 삑사리)"',aff:5,then:[S('(살짝 웃는다) 우리 인사 한 번 더 할까요?','smile'),S('안녕하세요. 전 수지예요. (맞은편에 앉는다)','shy')]},
-    {x:'"혹시 몰카예요? 카메라 어디 있어요?"',aff:0,then:[S('아뇨, 그런 거 없어요.\n저도 친구가 가보래서 온 거예요.','surprised'),M('(…말도 안 된다.)')]}
+    {x:'"혹시… 수지 닮았다는 말 자주 듣지 않으세요?"',aff:10,then:[S('(웃음이 터진다) 닮기만 했어요?','bright'),S('저 맞아요. 저도 여기 처음 와봐요.','bright')]},
+    {x:'"(굳음) 아, 네! 안녕하세요…! (목소리 삑사리)"',aff:5,then:[S('(살짝 웃는다) 우리 인사 한 번 더 할까요?','neutral2'),S('안녕하세요. 전 수지예요. (맞은편에 앉는다)','neutral2')]},
+    {x:'"혹시 몰카예요? 카메라 어디 있어요?"',aff:0,then:[S('아뇨, 그런 거 없어요.\n저도 친구가 가보래서 온 거예요.','neutral'),M('(…말도 안 된다.)')]}
   ]},
-  S('저 오는 길에 물어볼 거 몇 개 생각해 왔는데.','flirt'),
-  S('우리 얼마나 잘 맞는지 해볼래요?','smile'),
-  {t:'vs',n:1,q:'탕수육',a:'부먹',b:'찍먹',ans:'b',ok:[S('저도 찍먹이요. 바삭한 게 맛있잖아요. (웃음)','smile')],ng:[S('부먹이에요? 첫 번째부터 갈렸네. (웃음)','surprised')]},
-  {t:'vs',n:2,q:'민트초코',a:'민초파',b:'반민초파',ans:'b',ok:[S('와, 저도요.\n(웃으며 한 손을 들어 하이파이브한다)','happy')],ng:[S('좋아하세요? 전 몇 번 먹어봐도 잘 모르겠어요.','basic')]},
-  S('이제 마지막. 이건 좀 궁금하다.','flirt'),
-  {t:'vs',n:3,q:'라면 면발',a:'꼬들면',b:'살짝 퍼진 면',ans:'b',ok:[S('어, 진짜요? 저도 살짝 퍼진 게 좋아요.\n보통 이거 물어보면 다 꼬들면 고르던데.','surprised')],ng:[S('아.. 보통 꼬들면 좋아하죠.\n전 살짝 퍼졌을 때가 딱 좋아요.','basic')]},
-  S('아, 라면 얘기 괜히 했다.\n배고파졌어요.','shy'),
-  S('조찬모임인데 커피만 마셨네.\n우리 점심 뭐 먹을까요?','smile'),
+  S('저 오는 길에 물어볼 거 몇 개 생각해 왔는데.','tease'),
+  S('우리 얼마나 잘 맞는지 해볼래요?','base'),
+  {t:'vs',n:1,q:'탕수육',a:'부먹',b:'찍먹',ans:'b',ok:[S('저도 찍먹이요. 바삭한 게 맛있잖아요. (웃음)','laugh')],ng:[S('부먹이에요? 첫 번째부터 갈렸네. (웃음)','neutral2')]},
+  {t:'vs',n:2,q:'민트초코',a:'민초파',b:'반민초파',ans:'b',ok:[S('와, 저도요.\n(웃으며 한 손을 들어 하이파이브한다)','bright')],ng:[S('좋아하세요? 전 몇 번 먹어봐도 잘 모르겠어요.','neutral2')]},
+  S('이제 마지막. 이건 좀 궁금하다.','tease'),
+  {t:'vs',n:3,q:'라면 면발',a:'꼬들면',b:'살짝 퍼진 면',ans:'b',ok:[S('어, 진짜요? 저도 살짝 퍼진 게 좋아요.\n보통 이거 물어보면 다 꼬들면 고르던데.','surprise')],ng:[S('아.. 보통 꼬들면 좋아하죠.\n전 살짝 퍼졌을 때가 딱 좋아요.','neutral2')]},
+  S('아, 라면 얘기 괜히 했다.\n배고파졌어요.','laugh'),
+  S('조찬모임인데 커피만 마셨네.\n우리 점심 뭐 먹을까요?','base'),
   N('모임이 끝나고, 어쩌다 보니\n둘이서만 나오게 됐다.'),
   {t:'choice',q:'점심 어디 갈래요?',key:'dinner',opts:[
-    {x:'🍝 분위기 좋은 파스타집',aff:0,v:'pasta',then:[S('파스타요?\n아, 좋아요.','basic'),M('(…방금 잠깐 정적 있었던 것 같은데.)'),{t:'hide'},FX('웨이팅 2시간 ⏰'),{t:'show',e:'surprised'},S('두 시간이래요. 좀 길다…','surprised'),S('근처에 제가 아는 분식집 있는데, 거기 갈래요?\n거기 라면 맛있어요.','smile')]},
-    {x:'🌶️ 엽떡 같은 매운 떡볶이',aff:5,v:'tteok',then:[S('(눈이 반짝인다) 오, 떡볶이 좋다.','happy'),S('저 매운 것도 잘 먹어요.','smile'),S('우리 라면사리도 넣어요.\n전 그게 제일 맛있더라고요.','teeth')]},
-    {x:'🍜 라면 맛집',aff:10,v:'ramen',then:[S('저 라면 진짜 좋아해요.','happy'),S('세 끼 다 먹으래도 먹을 수 있어요. 안 질려요.','smile')]}
+    {x:'🍝 분위기 좋은 파스타집',aff:0,v:'pasta',then:[S('파스타요?\n아, 좋아요.','cold'),M('(…방금 잠깐 정적 있었던 것 같은데.)'),{t:'hide'},FX('웨이팅 2시간 ⏰'),{t:'show',e:'neutral'},S('두 시간이래요. 좀 길다…','neutral'),S('근처에 제가 아는 분식집 있는데, 거기 갈래요?\n거기 라면 맛있어요.','neutral2')]},
+    {x:'🌶️ 엽떡 같은 매운 떡볶이',aff:5,v:'tteok',then:[S('(눈이 반짝인다) 오, 떡볶이 좋다.','bright'),S('저 매운 것도 잘 먹어요.','bright'),S('우리 라면사리도 넣어요.\n전 그게 제일 맛있더라고요.','laugh')]},
+    {x:'🍜 라면 맛집',aff:10,v:'ramen',then:[S('저 라면 진짜 좋아해요.','bright'),S('세 끼 다 먹으래도 먹을 수 있어요. 안 질려요.','laugh')]}
   ]},
   M('(첫 끼부터 분식이라니.\n…근데 수지가 좋다면 나도 좋다.)'),
-  {t:'hide'},BG('ramen'),FX('보글보글 🍜'),{t:'tk',id:'ramen'},{t:'show',e:'smile'},
-  S('저 여기 자주 와요.\n라면이 맛있거든요.','smile'),
-  IF(()=>st.dinner!=='ramen',[S('저 라면은 세 끼 다 먹을 수 있어요.\n(살짝 웃는다) 진짜로.','teeth')]),
-  S('제 건 제일 맵게 해주세요.','basic'),
-  M('(국물까지 싹 비웠다.)'),
-  S('아, 배부르다.\n우리 소화도 시킬 겸 좀 걸을까요?','smile'),
-  {t:'hide'},BG('arcade'),{t:'show',e:'surprised'},
-  S('잠깐만요. 인형뽑기다...\n저기 하얀 강아지 보여요?','surprised'),
-  S('(유리 앞에 멈춰서 웃는다) 쟤 우리 애들 닮았다!','happy'),
+  {t:'hide'},BG('ramen'),FX('보글보글 🍜'),{t:'tk',id:'ramen'},{t:'show',e:'base'},
+  S('저 여기 자주 와요.\n라면이 맛있거든요.','base'),
+  IF(()=>st.dinner!=='ramen',[S('저 라면은 세 끼 다 먹을 수 있어요.\n(살짝 웃는다) 진짜로.','laugh')]),
+  S('제 건 제일 맵게 해주세요.','tease'),
+  M('(국물까지 싹 비웠다.)'),{t:'ate'},
+  S('아, 배부르다.\n우리 소화도 시킬 겸 좀 걸을까요?','base'),
+  {t:'hide'},BG('arcade'),{t:'show',e:'surprise'},
+  S('잠깐만요. 인형뽑기다...\n저기 하얀 강아지 보여요?','surprise'),
+  S('(유리 앞에 멈춰서 웃는다) 쟤 우리 애들 닮았다!','bright'),
   ME('우리 애들이요?'),
-  S('아, 저 강아지 키우거든요.\n엄청 귀여워요ㅎㅎ','smile'),
+  S('아, 저 강아지 키우거든요.\n엄청 귀여워요ㅎㅎ','laugh'),
   ME('(귀여워... 내가 꼭 뽑아주고 싶다.)'),
   {t:'game',g:'claw'},
-  S('벌써 시간이 이렇게 됐네.','surprised'),
-  S('저 오늘 차 가져왔어요.\n집까지 데려다줄까요?','smile'),
-  {t:'hide'},BG('car'),{t:'tk',id:'car'},{t:'show',e:'basic'},
-  S('창문 조금 열어도 돼요?','basic'),
+  S('벌써 시간이 이렇게 됐네.','base'),
+  S('저 오늘 차 가져왔어요.\n집까지 데려다줄까요?','baseL'),
+  {t:'hide'},BG('car'),{t:'tk',id:'car'},{t:'show',e:'baseL'},
+  S('창문 조금 열어도 돼요?','baseL'),
   FX('위이잉~ 🌬️'),
-  S('저 이 소리 좋아해요.\n바람 소리랑 바깥 소리 섞이는 거.','smile'),
-  S('마음이 편해져요.\n조수석에선 이러다 꼭 자요. (웃음)','shy'),
+  S('저 이 소리 좋아해요.\n바람 소리랑 바깥 소리 섞이는 거.','base'),
+  S('마음이 편해져요.\n조수석에선 이러다 꼭 자요. (웃음)','laugh'),
   FX('지잉— 📳'),
   {t:'kakao',title:'전 애인',date:'토요일',time:'22:47',msgs:[{x:'자니…?'},{x:'우리 다시 얘기해볼래?'}]},
   M('(…왜 하필 지금.)'),
-  S('연락 왔나 봐요.\n봐도 돼요.','basic'),
+  S('연락 왔나 봐요.\n봐도 돼요.','neutral2'),
   {t:'choice',q:'전 애인의 카톡, 어떻게 할까?',opts:[
-    {x:'바로 답장한다',aff:0,flag:1,then:[{t:'kakao',title:'전 애인',date:'토요일',time:'22:48',msgs:[{x:'자니…?'},{x:'우리 다시 얘기해볼래?'},{me:1,x:'응 안 자'},{me:1,x:'무슨 얘기?'}],from:2},N('답장을 보내고 폰을 내려놓는다.\n수지는 앞을 보고 운전한다.'),S('……','sad'),M('(…아까는 몰랐는데. 차 안이 되게 조용하다.)')]},
-    {x:'폰을 엎어둔다',aff:0,then:[M('(못 본 척 폰을 뒤집었다.)'),S('괜찮아요?\n표정이 좀 달라져서.','basic'),ME('아, 아무것도 아니에요.'),S('그래요? 다행이다.','smile')]},
-    {x:'수지에게 솔직하게 털어놓는다',aff:10,then:[ME('사실… 며칠 전에 헤어진 사람이에요.\n그래서 오늘 나오기도 망설였어요.'),S('그랬구나.\n며칠 전이면 그럴 만하죠.','shy'),N('잠시 바람 소리만 들린다.'),S('전 오늘 나오길 잘했어요.','teeth'),M('(…나도. 진짜 잘 나왔다.)')]}
+    {x:'바로 답장한다',aff:0,flag:1,then:[{t:'kakao',title:'전 애인',date:'토요일',time:'22:48',msgs:[{x:'자니…?'},{x:'우리 다시 얘기해볼래?'},{me:1,x:'응 안 자'},{me:1,x:'무슨 얘기?'}],from:2},N('답장을 보내고 폰을 내려놓는다.\n수지는 앞을 보고 운전한다.'),S('……','cold'),M('(…아까는 몰랐는데. 차 안이 되게 조용하다.)')]},
+    {x:'폰을 엎어둔다',aff:0,then:[M('(못 본 척 폰을 뒤집었다.)'),S('괜찮아요?\n표정이 좀 달라져서.','neutral2'),ME('아, 아무것도 아니에요.'),S('그래요? 다행이다.','base')]},
+    {x:'수지에게 솔직하게 털어놓는다',aff:10,then:[ME('사실… 며칠 전에 헤어진 사람이에요.\n그래서 오늘 나오기도 망설였어요.'),S('그랬구나.\n며칠 전이면 그럴 만하죠.','flutter2'),N('잠시 바람 소리만 들린다.'),S('전 오늘 나오길 잘했어요.','flutter'),M('(…나도. 진짜 잘 나왔다.)')]}
   ]},
-  S('다 왔다. 여기 맞죠?','smile'),
-  {t:'hide'},BG('street'),{t:'show',e:'smile'},
+  S('다 왔다. 여기 맞죠?','base'),
+  {t:'hide'},BG('street'),{t:'show',e:'home'},
   N('수지가 골목 입구에 차를 세운다.'),
-  S('오늘 재밌었어요.\n저 사실 나올까 말까 좀 고민했거든요.','shy'),
-  S('근데 벌써 집에 갈 시간이네요. (살짝 웃는다)','teeth'),
+  S('오늘 재밌었어요.\n저 사실 나올까 말까 좀 고민했거든요.','home'),
+  S('근데 벌써 집에 갈 시간이네요. (살짝 웃는다)','home'),
   M('(지금 아니면 기회가 없다. 용기를 내자!)'),
   {t:'choice',q:'마지막 한마디',key:'c6',opts:[
     {x:'"오늘 고마웠어요. 다음에 또 봐요."',aff:0,v:'A',then:[]},
@@ -522,12 +522,12 @@ const SCRIPT=[
 ];
 
 function endingNodes(){
-  if(st.ex) return ['bad',[S('오늘 밥 잘 먹었어요.','basic'),S('근데 아까 답장하고 나서도 계속 폰 보시더라고요.','sad'),S('조심히 들어가세요.','basic'),{t:'hide'},N('수지는 그렇게 인사하고 떠났다.🚗💨\n그리고 어떤 연락도 오지 않았다.'),{t:'kakao',title:'전 애인',date:'토요일',time:'23:05',msgs:[{x:'아 미안 잘못 보냈어'}]},M('(…또 차였다.)')]];
-  if(st.tickets>=3) return ['hidden',[S('그럼 30일에 나랑 영화 볼래요?','flirt'),ME('〈실연당한 사람들을 위한 일곱 시 조찬모임〉이요?'),{t:'cg',e:'teeth'},S('(웃으며 고개를 끄덕인다)\n다 보고 나면 나한테 또 반할걸?','teeth'),{t:'cgoff'},{t:'credits'},{t:'trailer'}]];
-  if(st.aff>=70&&st.c6==='C') return ['true',[S('(눈이 동그래졌다가 웃는다)\n{이름}씨 꽤 직진이시네요.','surprised'),S('왜 그렇게 긴장해요?','flirt'),{t:'cg',e:'teeth'},N('눈이 마주친다. 수지가 살짝 웃는다.'),S('내가 그렇게 좋아?','teeth'),{t:'cgoff'},{t:'kakao',title:'수지',date:'토요일',time:'23:21',msgs:[{x:'잘 들어갔어요?'},{x:'여자친구 이제 집도착'},{img:'images/selfie_hidden.jpg',cap:'셀카'},{x:'{이름} 벌써 보고싶다.'},{x:'내일 만날까?'}]}]];
-  if(st.aff>=50) return ['some',st.c6==='C'?[S('조금 당황스럽네요..','surprised'),S('그치만 저도 한 번 더 보고 싶긴 해요.','shy'),S('다음 주 토요일에 시간 있어요?','flirt'),M('(수지가 낮에 드라이브 가자고 했다.)')]
-    :[S('좋아요. 다음엔 제가 갈 데 골라도 돼요?','smile'),S('아까 창문 열고 달릴 때 좋았어요.\n다음엔 낮에 드라이브 가요.','teeth'),M('(수지가 다음엔, 이라고 했다.)')]];
-  return ['friend',[S('오늘 편했어요. 같이 밥 먹고 얘기하는 것도.','smile'),S('저는 친구로 지내고 싶어요.\n그게 제일 솔직한 대답 같아요.','basic'),M('(…친구.)')]];
+  if(st.ex) return ['bad',[S('오늘 밥 잘 먹었어요.','neutral'),S('근데 아까 답장하고 나서도 계속 폰 보시더라고요.','cold'),S('조심히 들어가세요.','cold'),{t:'hide'},N('수지는 그렇게 인사하고 떠났다.🚗💨\n그리고 어떤 연락도 오지 않았다.'),{t:'kakao',title:'전 애인',date:'토요일',time:'23:05',msgs:[{x:'아 미안 잘못 보냈어'}]},M('(…또 차였다.)')]];
+  if(st.tickets>=3) return ['hidden',[S('그럼 30일에 나랑 영화 볼래요?','tease'),ME('〈실연당한 사람들을 위한 일곱 시 조찬모임〉이요?'),{t:'cg',e:'gum'},S('(웃으며 고개를 끄덕인다)\n다 보고 나면 나한테 또 반할걸?','gum'),{t:'cgoff'},{t:'credits'},{t:'trailer'}]];
+  if(st.aff>=70&&st.c6==='C') return ['true',[S('(눈이 동그래졌다가 웃는다)\n{이름}씨 꽤 직진이시네요.','surprise'),S('왜 그렇게 긴장해요?','tease'),{t:'cg',e:'gum'},N('눈이 마주친다. 수지가 살짝 웃는다.'),S('내가 그렇게 좋아?','gum'),{t:'cgoff'},{t:'kakao',title:'수지',date:'토요일',time:'23:21',msgs:[{x:'잘 들어갔어요?'},{x:'여자친구 이제 집도착'},{img:'images/photos/셀카 (2).jpg',cap:'셀카 (2) · 집 도착 셀카'},{x:'{이름} 벌써 보고싶다.'},{x:'내일 만날까?'}]}]];
+  if(st.aff>=50) return ['some',st.c6==='C'?[S('조금 당황스럽네요..','surprise'),S('그치만 저도 한 번 더 보고 싶긴 해요.','shy'),S('다음 주 토요일에 시간 있어요?','flutter2'),M('(수지가 낮에 드라이브 가자고 했다.)')]
+    :[S('좋아요. 다음엔 제가 갈 데 골라도 돼요?','flutter'),S('아까 창문 열고 달릴 때 좋았어요.\n다음엔 낮에 드라이브 가요.','laugh'),M('(수지가 다음엔, 이라고 했다.)')]];
+  return ['friend',[S('오늘 편했어요. 같이 밥 먹고 얘기하는 것도.','neutral2'),S('저는 친구로 지내고 싶어요.\n그게 제일 솔직한 대답 같아요.','neutral'),M('(…친구.)')]];
 }
 
 /* ===== 엔진 ===== */
@@ -535,17 +535,15 @@ const fmt=s=>s.replaceAll('{이름}',(st&&st.name)||'나');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sfx=(f=660,d=.08)=>{try{const a=sfx.c||(sfx.c=new (window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.06,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}};
 /* 이미지 후보를 순서대로 시도하고, 모두 없으면 자리표시 */
-function charaInto(el,keys,e){
-  const img=new Image();let i=0;
-  const ph=()=>{el.innerHTML=`<div class="ph"><div class="head">${EXPR[e]||'🙂'}</div><div class="body">수지 누끼 자리<br>(${SCENE_LAB[keys[0]]||''})</div></div>`;el.dataset.real=''};
-  const tryNext=()=>{if(i>=keys.length)return ph();img.src=IMG+keys[i++]+'.webp'};
-  img.onload=()=>{el.innerHTML='';img.alt='수지';el.appendChild(img);el.dataset.real='1'};
-  img.onerror=tryNext;tryNext();
+function charaInto(el,name){
+  const img=new Image();
+  img.onload=()=>{el.innerHTML='';img.alt='수지';el.appendChild(img)};
+  img.onerror=()=>{el.innerHTML=`<div class="ph"><div class="head">🙂</div><div class="body">${esc(name)}</div></div>`};
+  img.src=cutUrl(name);
 }
 function show(e){
-  const c=$('chara'),base=SCENE_IMG[scene]||'scarf',pick=(SCENE_EXP[scene]||{})[e]||EXP_IMG[e]||base,keys=cgOn?['teeth',base]:[pick,base];
-  const key=keys.join('|')+'|'+e;
-  if(key!==curKey){curKey=key;charaInto(c,keys,e)}
+  const c=$('chara'),name=IMGS[cgOn?'gum':resolveE(e)];
+  if(name!==curKey){curKey=name;charaInto(c,name)}
   c.classList.add('on');
 }
 function hide(){$('chara').classList.remove('on','cg');cgOn=false}
@@ -562,7 +560,7 @@ function next(){
     case 'show':show(n.e);return next();
     case 'hide':hide();return next();
     case 'cg':cgOn=true;show(n.e);$('chara').classList.add('cg');hearts(18);sfx(990,.3);return next();
-    case 'cgoff':cgOn=false;$('chara').classList.remove('cg');show('smile');return next();
+    case 'cgoff':cgOn=false;$('chara').classList.remove('cg');return next();
     case 'if':if(n.f())Q.unshift(...n.then);return next();
     case 'say':return say(n);
     case 'fx':return fx(n.x);
@@ -570,9 +568,10 @@ function next(){
     case 'name':return askName();
     case 'intro':return intro();
     case 'skip':return tskip(n);
-    case 'sign':return say({who:'',x:'🪧 '+n.x,nar:1});
+    case 'sign':return say({who:'',x:n.x,nar:1,sign:1});
     case 'tk':placeTicket(n.id);return next();
     case 'resay':return say(n.n);
+    case 'ate':st.ate=true;return next();
     case 'credits':return credits();
     case 'trailer':return trailer();
     case 'photo':return photo(n);
@@ -586,9 +585,9 @@ function next(){
 }
 let lastSay=null;
 function say(n){lastSay=n;
-  const d=$('dlg');d.classList.add('on');d.classList.toggle('mono',!!n.mono);d.classList.toggle('fx',!!n.fx);d.classList.toggle('nar',!!n.nar);
+  const d=$('dlg');d.classList.add('on');d.classList.toggle('mono',!!n.mono);d.classList.toggle('fx',!!n.fx);d.classList.toggle('nar',!!n.nar);d.classList.toggle('sign',!!n.sign);
   const w=$('who');w.className='who'+(n.who==='me'?' me':'');w.textContent=n.who==='me'?fmt('{이름}'):n.who;
-  if(n.who==='수지'&&n.e)show(n.e);
+  if(n.e)show(n.e);
   fullText=fmt(n.x);const t=$('txt');
   if(skipping){t.textContent=fullText;setTimeout(()=>{if(skipping)next()},40);return}
   let i=0;t.textContent='';clearInterval(typing);
@@ -680,9 +679,9 @@ function claw(){
   const loop=now=>{if(moving){x=50+42*Math.sin((now-t0)/period*2*Math.PI);cl.style.left=x+'%'}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
   const end=(res,toy)=>{cancelAnimationFrame(raf);st.claw=res;
     const jo=w=>{const c=w.charCodeAt(w.length-1)-44032;return w+((c>=0&&c%28)?'이':'가')};
-    const RR={dog:[15,[{t:'cg',e:'happy'},S('진짜 뽑았네!\n저 주는 거예요?','surprised'),S('(인형을 받아 들고 웃는다) 얘가 셋째네.\n이름 뭐로 할까요?','happy'),{t:'cgoff'}]],
-      other:[5,[S(`${toy?jo(toy.n):''} 나왔네.\n저 원래 강아지파인데, 얘도 귀엽다.`,'smile'),S('(받아서 들여다본다) 고마워요.','shy')]],
-      fail:[0,[S('저도 한 번 해볼래요.','happy'),FX('띠링~ 하얀 강아지 GET'),S('됐다! (인형을 꺼내 건넨다)\n이건 제가 드릴게요.','teeth')]]}[res];
+    const RR={dog:[15,[{t:'show',e:'dog'},S('진짜 뽑았네!\n저 주는 거예요?','dog'),S('(인형을 받아 들고 웃는다) 얘가 셋째네.\n이름 뭐로 할까요?','dog')]],
+      other:[5,[S(`${toy?jo(toy.n):''} 나왔네.\n저 원래 강아지파인데, 얘도 귀엽다.`,'neutral2'),S('(받아서 들여다본다) 고마워요.','flutter2')]],
+      fail:[0,[S('저도 한 번 해볼래요.','tease'),FX('띠링~ 하얀 강아지 GET'),S('됐다! (인형을 꺼내 건넨다)\n이건 제가 드릴게요.','bright')]]}[res];
     setTimeout(()=>{closeL('clawL');busy=false;addAff(RR[0]);Q.unshift(...RR[1]);next()},1300)};
   btn.onclick=e=>{e.stopPropagation();if(!moving)return;moving=false;btn.disabled=true;coins--;$('coins').textContent='🪙'.repeat(coins)+'⚪'.repeat(3-coins);
     str.style.height='170px';sfx(400,.3);
@@ -754,7 +753,7 @@ app.addEventListener('click',e=>{
   if(typing){clearInterval(typing);typing=null;$('txt').textContent=fullText;return}
   sfx(600,.04);next();
 });
-charaInto($('tphoto'),['scarf'],'teeth');
+charaInto($('tphoto'),'첫만남 (2)');
 $('fhs').innerHTML=Array.from({length:12},(_,i)=>`<span class="fh" style="left:${(i*37)%100}%;bottom:-40px;font-size:${14+(i%4)*8}px;animation-delay:${(i*0.6)%7}s">♥</span>`).join('');
 }
 </script>
