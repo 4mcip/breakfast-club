@@ -144,7 +144,7 @@ input.name:focus{border-color:var(--pink)}
       <span class="tag">♥ 연애 시뮬레이션 ♥</span>
       <span class="en">7AM BREAKFAST CLUB</span>
       <h1><span class="l1">수지랑</span><span class="l2">연애하기<i>♥</i></span></h1>
-      <p>인생 최악의 이별 뒤, 다음 날,<br>인생 최고의 만남이 시작됐다</p>
+      <p>인생 최악의 이별 다음 날,<br>인생 최고의 만남이 시작됐다</p>
     </div>
     <div class="tphoto" id="tphoto"></div>
     <div class="menu">
@@ -431,18 +431,18 @@ const ENDINGS={
   hidden:{e:'🎟️',lab:'HIDDEN ENDING',t:'30일, 같이 영화 볼래요?',d:'숨은 영화 티켓 3장을 모두 찾았다.'}
 };
 const ORDER=['true','some','friend','bad','hidden'];
-const INTRO=['내 이름은 {이름},','며칠 전, 사랑하는 사람과 헤어졌다','오늘은 친구가 등 떠민 아침 7시 모임 날','혹시 여기서\n다시 설렐 수 있을까?'];
+const INTRO=['내 이름은 {이름},','며칠 전, 사랑하는 사람과 헤어졌다.\n며칠 째 최악의 날.','이런 나도 다시\n사랑에 빠질 수 있을까?'];
 
 /* ===== 대본 ===== */
 const N=x=>({t:'say',who:'',x,nar:1});
-const TICKET_LINES=[S('어? 그거 영화 티켓이에요?','surprised'),S('잠깐, 〈실조찬〉이요?\n그거 내가 찍은 영화인데.','flirt'),S('12월 30일에 개봉해요.\n근데… 영화 좋아해요?','teeth')];
+const TICKET_LINES=[S('어? 그거 영화 티켓이에요?','surprised'),S('잠깐, 〈실연당한 사람들을 위한 일곱 시 조찬모임〉이요?\n그거 내가 찍은 영화인데.','flirt'),S('12월 30일에 개봉해요.\n근데… 영화 좋아해요?','teeth')];
 const SCRIPT=[
   {t:'name'},{t:'intro'},
   BG('room'),
   {t:'kakao',title:'♥',date:'목요일',time:'23:48',msgs:[{me:1,x:'우리 얘기 좀 해',u:1},{me:1,x:'전화 한 번만 받아줘 제발',u:1}]},
   M('(끝난건가. 이젠 읽지도 않고...)'),
   {t:'skip',a:'3일 뒤',b:'토요일 저녁'},
-  {t:'kakao',title:'베프',date:'토요일',time:'10:12',msgs:[{x:'야 뭐해'},{x:'아직도 정신못차렸네\n우울하게 그러고 있지 말고'},{x:'내가 지나가다 봤는데'},{x:'실조찬 모임? 여기 가봐'},{x:'지금 막 헤어진 솔로들 적극 추천이라니까'},{x:'딱 너같은 사람이 가야함ㅇㅇ'},{x:'아침이라 이르긴한데'},{x:'오전 7시 성수임'},{x:'집에만 있지말고 진짜 갔다와라'}]},
+  {t:'kakao',title:'베프',date:'토요일',time:'10:12',msgs:[{x:'야 뭐해\n아직도 정신못차렸나보네'},{x:'우울하게 그러고 있지 말고'},{x:'내가 인스타에서 봤는데'},{x:'실조찬 모임? 여기 가봐'},{x:'지금 막 헤어진 솔로들 적극 추천이라니까'},{x:'딱 너같은 사람이 가야함'},{x:'아침이라 이르긴한데'},{x:'내일 오전 7시 성수임'},{x:'집에만 있지말고 진짜 갔다와라'}]},
   M('(뭐, 무슨 …모임? 지금 밥도 안넘어가는데...)'),
   M('(근데 집에 있으면 또 걔 염탐하겠지…\n그래, 나가자)'),
   BG('cafe'),
@@ -451,13 +451,13 @@ const SCRIPT=[
   M('(10분 일찍 도착했네..\n모르는 사람들이랑 아침 먹는 거 괜찮을까...)'),
   M('(민재 이 자식… 뭐 하는 모임인지 설명이라도 좀 해주지 ㅡㅡ)'),
   FX('딸랑🔔'),
-  {t:'say',who:'???',x:'저기… {이름} 님이세요?'},
+  {t:'say',who:'???',x:'안녕하세요. 저기... {이름} 님이세요?'},
   {t:'show',e:'scarf'},
-  M('(……어?)'),
-  M('(???????)'),
-  M('(ㅁㅊ 잠깐만. 이 사람... 수지 아니야??)'),
+  M('(와 너무 예쁘다...)'),
+  M('(어??? 잠깐만.)'),
+  M('(앞에 이 사람... 수지 아니야??)'),
   S('안녕하세요. 이름표 보고 알았어요.\n오늘 저랑 같은 테이블이래요.','scarf'),
-  M('(친구야.. 대체 이게 무슨 일이냐)'),
+  {t:'tk',id:'cafe'},
   {t:'choice',q:'첫마디를 골라주세요',opts:[
     {x:'"혹시… 수지 닮았다는 말 자주 듣지 않으세요?"',aff:10,then:[S('(웃음이 터진다) 닮기만 했어요?','happy'),S('저 맞아요. 저도 여기 처음 와봐요.','teeth')]},
     {x:'"(굳음) 아, 네! 안녕하세요…! (목소리 삑사리)"',aff:5,then:[S('(살짝 웃는다) 우리 인사 한 번 더 할까요?','smile'),S('안녕하세요. 전 수지예요. (맞은편에 앉는다)','shy')]},
@@ -488,7 +488,7 @@ const SCRIPT=[
   S('잠깐만요. 인형뽑기다...\n저기 하얀 강아지 보여요?','surprised'),
   S('(유리 앞에 멈춰서 웃는다) 쟤 우리 애들 닮았다!','happy'),
   ME('우리 애들이요?'),
-  S('아, 저 강아지 두 마리 키우거든요.\n말티즈랑 비숑이요.ㅎ','smile'),
+  S('아, 저 강아지 키우거든요.\n엄청 귀여워요ㅎㅎ','smile'),
   ME('(귀여워... 내가 꼭 뽑아주고 싶다.)'),
   {t:'game',g:'claw'},
   S('벌써 시간이 이렇게 됐네.','surprised'),
@@ -510,13 +510,13 @@ const SCRIPT=[
   S('다 왔다. 여기 맞죠?','smile'),
   {t:'hide'},BG('street'),{t:'show',e:'smile'},
   N('수지가 골목 입구에 차를 세운다.'),
-  {t:'tk',id:'street'},
   S('오늘 재밌었어요.\n저 사실 나올까 말까 좀 고민했거든요.','shy'),
   S('근데 벌써 집에 갈 시간이네요. (살짝 웃는다)','teeth'),
+  M('(지금 아니면 기회가 없다. 용기를 내자!)'),
   {t:'choice',q:'마지막 한마디',key:'c6',opts:[
     {x:'"오늘 고마웠어요. 다음에 또 봐요."',aff:0,v:'A',then:[]},
     {x:'"다음엔 제가 맛있는 거 살게요."',aff:5,v:'B',then:[]},
-    {x:'"저랑… 사귈래요?"',aff:5,v:'C',then:[]}
+    {x:'"저 수지씨 좋아해요! 저랑… 사귈래요?"',aff:5,v:'C',then:[]}
   ]},
   {t:'ending'}
 ];
@@ -525,8 +525,8 @@ function endingNodes(){
   if(st.ex) return ['bad',[S('오늘 밥 잘 먹었어요.','basic'),S('근데 아까 답장하고 나서도 계속 폰 보시더라고요.','sad'),S('조심히 들어가세요.','basic'),{t:'hide'},N('수지는 그렇게 인사하고 떠났다.🚗💨\n그리고 어떤 연락도 오지 않았다.'),{t:'kakao',title:'전 애인',date:'토요일',time:'23:05',msgs:[{x:'아 미안 잘못 보냈어'}]},M('(…또 차였다.)')]];
   if(st.tickets>=3) return ['hidden',[S('그럼 30일에 나랑 영화 볼래요?','flirt'),ME('〈실연당한 사람들을 위한 일곱 시 조찬모임〉이요?'),{t:'cg',e:'teeth'},S('(웃으며 고개를 끄덕인다)\n다 보고 나면 나한테 또 반할걸?','teeth'),{t:'cgoff'},{t:'credits'},{t:'trailer'}]];
   if(st.aff>=70&&st.c6==='C') return ['true',[S('(눈이 동그래졌다가 웃는다)\n{이름}씨 꽤 직진이시네요.','surprised'),S('왜 그렇게 긴장해요?','flirt'),{t:'cg',e:'teeth'},N('눈이 마주친다. 수지가 살짝 웃는다.'),S('내가 그렇게 좋아?','teeth'),{t:'cgoff'},{t:'kakao',title:'수지',date:'토요일',time:'23:21',msgs:[{x:'잘 들어갔어요?'},{x:'여자친구 이제 집도착'},{img:'images/selfie_hidden.jpg',cap:'셀카'},{x:'{이름} 벌써 보고싶다.'},{x:'내일 만날까?'}]}]];
-  if(st.aff>=50) return ['some',st.c6==='C'?[S('사귀는 건 저한텐 조금 빨라요.','shy'),S('근데 한 번 더 보고 싶긴 해요.\n다음 주 토요일에 시간 있어요?','flirt'),M('(고백엔 대답을 못 들었는데… 다음 약속이 생겼다.)'),{t:'kakao',title:'수지',date:'토요일',time:'23:10',msgs:[{x:'저 집에 왔어요'},{x:'토요일엔 낮에 드라이브 갈까요? 이번엔 커피 제가 살게요'}]}]
-    :[S('좋아요. 다음엔 제가 갈 데 골라도 돼요?','smile'),S('아까 창문 열고 달릴 때 좋았어요.\n다음엔 낮에 드라이브 가요.','teeth'),M('(다음엔, 이라고 했다.)')]];
+  if(st.aff>=50) return ['some',st.c6==='C'?[S('조금 당황스럽네요..','surprised'),S('그치만 저도 한 번 더 보고 싶긴 해요.','shy'),S('다음 주 토요일에 시간 있어요?','flirt'),M('(수지가 낮에 드라이브 가자고 했다.)')]
+    :[S('좋아요. 다음엔 제가 갈 데 골라도 돼요?','smile'),S('아까 창문 열고 달릴 때 좋았어요.\n다음엔 낮에 드라이브 가요.','teeth'),M('(수지가 다음엔, 이라고 했다.)')]];
   return ['friend',[S('오늘 편했어요. 같이 밥 먹고 얘기하는 것도.','smile'),S('저는 친구로 지내고 싶어요.\n그게 제일 솔직한 대답 같아요.','basic'),M('(…친구.)')]];
 }
 
@@ -604,7 +604,7 @@ function kakao(n){
   add();openL('kakaoL');
   $('kakaoL').onclick=ev=>{ev.stopPropagation();if(i<n.msgs.length)return add();$('kakaoL').onclick=null;closeL('kakaoL');busy=false;next()};
 }
-const TK_POS={ramen:['7%','50%'],car:['83%','56%'],street:['80%','60%']};
+const TK_POS={cafe:['88%','46%'],ramen:['7%','50%'],car:['83%','56%'],street:['80%','60%']};
 function clearTicket(){const t=document.getElementById('ticket');if(t)t.remove()}
 function placeTicket(id){clearTicket();if(st.got[id])return;const b=document.createElement('button');b.id='ticket';b.setAttribute('aria-label','숨은 영화 티켓');b.textContent='🎟️';b.style.left=TK_POS[id][0];b.style.top=TK_POS[id][1];
   b.onclick=e=>{e.stopPropagation();if(st.got[id]||document.querySelector('.layer.on')||busy)return;st.got[id]=1;st.tickets++;b.remove();sfx(1046,.2);sfx(1318,.25);
