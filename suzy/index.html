@@ -18,6 +18,63 @@ html,body{margin:0;height:100%;color:var(--ink);font:16px/1.55 'Jua',system-ui,s
 body{display:grid;place-items:center;background:radial-gradient(circle at 20% 20%,#fff 0 6%,transparent 7%) 0 0/60px 60px,linear-gradient(160deg,#ffe4ee,#ffd0e1)}
 button,input{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== 표지 (픽셀 게임 스타일) ===== */
+@font-face{font-family:'Galmuri11';src:url('fonts/Galmuri11-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+#title{background:repeating-conic-gradient(#ffb3d4 0 25%,#fff 0 50%) 0 0/16px 16px!important;padding:24px 22px 22px;justify-content:space-between}
+#title::before{content:'';position:absolute;inset:12px;border-radius:22px;background:repeating-conic-gradient(from -3deg at 50% 46%,#d4ecff 0 7deg,#c2e2ff 7deg 14deg);border:4px solid #fff;box-shadow:0 0 0 4px #ff9cc8,inset 0 0 0 3px #a9d4ff}
+#title>*{z-index:1}
+#tdeco{position:absolute!important;inset:12px;pointer-events:none;overflow:hidden;border-radius:22px}
+#tdeco svg{position:absolute;image-rendering:pixelated;overflow:visible}
+.thud{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 0;font-family:'Galmuri11',sans-serif}
+.thud .hp{display:flex;gap:3px;background:#fff;border:3px solid #6b3fa0;border-radius:6px;padding:3px 5px}
+.thud .pst{color:#ff5fa8;font-size:14px;letter-spacing:1px;text-shadow:2px 2px 0 #fff;animation:pst 1.1s steps(2) infinite}
+.thud .pst b{margin-left:4px}
+@keyframes pst{50%{opacity:.25}}
+#title .logo{margin-top:4px;font-family:'Galmuri11',sans-serif}
+#title .logo .tag{font-family:'Galmuri11',sans-serif;font-size:15px;background:#fff;color:#ff5fa8;border:3px solid #6b3fa0;border-radius:4px;padding:6px 14px 5px;box-shadow:4px 4px 0 #ff9cc8;margin-bottom:4px;letter-spacing:.5px}
+#title .logo p{font-family:'Galmuri11',sans-serif!important;-webkit-text-stroke:0!important;margin-top:10px!important}
+#title .logo p .s1,#title .logo p .s2,#title .logo p .s3{-webkit-text-stroke:0!important;font-weight:700;letter-spacing:0}
+#title .logo p .s1{color:#fff;text-shadow:-2px 0 #6b3fa0,2px 0 #6b3fa0,0 -2px #6b3fa0,0 2px #6b3fa0,-2px -2px #6b3fa0,2px 2px #6b3fa0,-2px 2px #6b3fa0,2px -2px #6b3fa0,4px 4px 0 #ff9cc8}
+#title .logo p .s2{color:#ff6fb0;margin:6px auto 6px;text-shadow:-3px 0 #fff,3px 0 #fff,0 -3px #fff,0 3px #fff,-3px -3px #fff,3px 3px #fff,-3px 3px #fff,3px -3px #fff,6px 6px 0 #6b3fa0,7px 7px 0 #6b3fa0}
+#title .logo p .s3{color:#ffe14d;text-shadow:-3px 0 #6b3fa0,3px 0 #6b3fa0,0 -3px #6b3fa0,0 3px #6b3fa0,-3px -3px #6b3fa0,3px 3px #6b3fa0,-3px 3px #6b3fa0,3px -3px #6b3fa0,5px 5px 0 #ff9cc8}
+#title .logo p .s3 i{color:#ff6fb0}
+#title .tphoto{width:92%;margin:0 auto}
+.tbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.tb{position:relative;font-family:'Galmuri11',sans-serif;font-weight:700;font-size:min(17px,4.2vw);color:#fff;border:3px solid #6b3fa0;border-radius:999px;padding:13px 4px 12px;cursor:pointer;text-shadow:-2px 0 #6b3fa0,2px 0 #6b3fa0,0 -2px #6b3fa0,0 2px #6b3fa0;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),inset 0 5px 0 rgba(255,255,255,.55),0 5px 0 #6b3fa0;transition:transform .08s}
+.tb:active{transform:translateY(4px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),inset 0 5px 0 rgba(255,255,255,.55),0 1px 0 #6b3fa0}
+.tb em{position:absolute;right:-4px;top:-12px;font-style:normal;font-size:20px;text-shadow:-2px 0 #fff,2px 0 #fff,0 -2px #fff,0 2px #fff}
+.tp{background:#ff5fa8}.tp em{color:#ff5fa8}
+.ty{background:#ffcf3a}.ty em{color:#ffb800}
+.tbl{background:#4fb4ff}.tbl em{color:#4fb4ff}
+#title .fan{font-family:'Galmuri11',sans-serif;color:#6b3fa0;font-size:11px;margin-top:12px;text-align:center}
+
+/* --- v2: ILLIT 게임 타이틀 톤 --- */
+#title{background:repeating-conic-gradient(#ffb3d4 0 25%,#fff 0 50%) 0 0/14px 14px!important;padding:22px 20px 18px!important;justify-content:flex-start!important}
+#title::before{background:#bfe1ff!important;border-radius:14px!important;border:4px solid #fff!important;box-shadow:0 0 0 4px #ff9cc8!important}
+.thud{padding:6px 6px 0}
+.thud .pst{color:#ff4fa0;font-size:15px;text-shadow:2px 2px 0 #fff}
+#title .logo{margin-top:10px;position:relative;z-index:3}
+#title .logo .tag{font-size:13px;padding:5px 12px 4px;border-radius:999px;box-shadow:3px 3px 0 #ff9cc8}
+#title .logo p{margin-top:12px!important;line-height:1.08!important}
+#title .logo p .s1{color:#6b3fa0;text-shadow:-2px 0 #fff,2px 0 #fff,0 -2px #fff,0 2px #fff,-2px -2px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff}
+#title .logo p .s2{color:#ffd3ea;margin:8px auto 8px;text-shadow:
+ -3px 0 #ec4f9c,3px 0 #ec4f9c,0 -3px #ec4f9c,0 3px #ec4f9c,-3px -3px #ec4f9c,3px 3px #ec4f9c,-3px 3px #ec4f9c,3px -3px #ec4f9c,
+ -6px 0 #fff,6px 0 #fff,0 -6px #fff,0 6px #fff,-6px -6px #fff,6px 6px #fff,-6px 6px #fff,6px -6px #fff,-6px -3px #fff,6px 3px #fff,-3px 6px #fff,3px -6px #fff,-6px 3px #fff,6px -3px #fff,-3px -6px #fff,3px 6px #fff,
+ 8px 9px 0 #b98ce8,9px 10px 0 #b98ce8}
+#title .logo p .s3{color:#ffd3ea;text-shadow:-3px 0 #ec4f9c,3px 0 #ec4f9c,0 -3px #ec4f9c,0 3px #ec4f9c,-3px -3px #ec4f9c,3px 3px #ec4f9c,-3px 3px #ec4f9c,3px -3px #ec4f9c,-5px 0 #fff,5px 0 #fff,0 -5px #fff,0 5px #fff,-5px -5px #fff,5px 5px #fff,-5px 5px #fff,5px -5px #fff,7px 8px 0 #b98ce8}
+#title .logo p .s3 i{color:#ff6fb0}
+#title .tphoto{width:100%;margin:2px auto -112px;overflow:visible;flex:1 1 auto;min-height:0;aspect-ratio:auto!important;display:flex;align-items:flex-end;justify-content:center}
+#title .tphoto img{height:100%;width:auto;max-width:none;flex:none}
+#title .menu{position:relative;z-index:2}
+.tbtns{display:flex!important;flex-direction:column;align-items:center;gap:8px}
+.tb{width:64%;font-size:15px!important;color:#6b3fa0!important;background:#f6efff!important;border:3px solid #8b5cc8!important;border-radius:10px!important;padding:9px 6px 8px!important;text-shadow:none!important;letter-spacing:1px;box-shadow:inset 0 -4px 0 #e2d2fb,0 4px 0 #8b5cc8!important}
+.tb:active{transform:translateY(3px);box-shadow:inset 0 -4px 0 #e2d2fb,0 1px 0 #8b5cc8!important}
+.tb.tp{background:#ffd3ea!important;color:#e23f8e!important;border-color:#e23f8e!important;box-shadow:inset 0 -4px 0 #ffb3d6,0 4px 0 #e23f8e!important;width:70%;font-size:17px!important;padding:11px 6px 10px!important}
+.tb .ar{display:inline-block;margin-right:10px;font-size:13px;animation:pst 1.1s steps(2) infinite}
+.tfoot{display:flex;align-items:center;gap:8px;margin-top:12px}
+.tfoot .pill{flex:none;font-family:'Galmuri11',sans-serif;font-size:13px;color:#e23f8e;background:#fff;border:3px solid #e23f8e;border-radius:999px;padding:4px 10px 3px}
+.tfoot .fan{margin:0!important;font-size:10px!important;text-align:left!important;line-height:1.3}
 </style>
 </head>
 <body>
@@ -151,19 +208,22 @@ input.name:focus{border-color:var(--pink)}
 </style>
   <div class="layer on" id="title">
     <div id="fhs" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"></div>
+    <div id="tdeco" aria-hidden="true"></div>
+    <div class="thud"><span class="hp" id="thp"></span><span class="pst">PRESS START<b>♥</b></span></div>
     <div class="logo">
-      <span class="tag">♥수지랑 연애 시뮬레이션♥</span>
-            <p><span class="s1">인생 최악의 이별 다음날,</span><span class="s2">인생 최고의 만남이</span><span class="s3">시작됐다<i>♥</i></span></p>
+      <span class="tag">♥ 수지랑 연애 시뮬레이션 ♥</span>
+      <p><span class="s1">인생 최악의 이별 다음날,</span><span class="s2">인생 최고의 만남이</span><span class="s3">시작됐다<i>♥</i></span></p>
     </div>
     <div class="tphoto" id="tphoto"><img src="images/cover.webp" alt="수지"></div>
     <div class="menu">
-      <button class="btn" id="startBtn">START ♥</button>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <button class="btn w" id="galBtn">엔딩 도감</button>
-        <button class="btn w" id="howBtn">게임 방법</button>
+      <div class="tbtns">
+        <button class="tb tp" id="startBtn"><span class="ar">▶</span>PLAY GAME</button>
+        <button class="tb ty" id="galBtn">엔딩 도감</button>
+        <button class="tb tbl" id="howBtn">게임 방법</button>
       </div>
-      <div class="fan">참고 〈실연당한 사람들을 위한 일곱 시 조찬모임〉</div>
+      <div class="tfoot"><span class="pill">♥ 실조찬</span><span class="fan">참고 〈실연당한 사람들을 위한 일곱 시 조찬모임〉</span></div>
     </div>
+  </div>
   </div>
 
   <div class="layer dim" id="nameL">
@@ -811,6 +871,24 @@ function fitTitle(){const p=document.querySelector('.logo p');if(!p)return;const
 fitTitle();addEventListener('resize',fitTitle);document.fonts&&document.fonts.ready.then(fitTitle);
 
 function fitFan(){const t=document.querySelector('.fantxt');if(!t)return;const W=t.clientWidth;if(!W)return;t.style.fontSize='20px';let m=0;t.querySelectorAll('div').forEach(d=>{const r=document.createRange();r.selectNodeContents(d);m=Math.max(m,r.getBoundingClientRect().width)});t.style.fontSize=Math.min(19,20*W/m*0.97)+'px'}
+
+(function(){const PAL={K:'#6b3fa0',P:'#ff9cc8',D:'#ff5fa8',W:'#fff',Y:'#ffd84a',B:'#a9d4ff',C:'#8a5a3a',T:'#d9934e',L:'#ffe0a8',F:'#ffb347',O:'#fff2a8',S:'#ffffff',G:'#7fd8a8'};
+const SP={
+heart:['.KK...KK.','KPPK.KPPK','KPWPKPPPK','KPPPPPPPK','.KPPPPPK.','..KPPPK..','...KPK...','....K....'],
+star:['...Y...','...Y...','..YYY..','YYYWYYY','..YYY..','...Y...','...Y...'],
+spk:['..B..','..B..','BBWBB','..B..','..B..'],
+bow:['KKK.......KKK','KPPKK...KKPPK','KPPPPKKKPPPPK','KPWPPKPKPPPPK','KPPPPKKKPPPPK','KPPKK.K.KKPPK','KKK..KPK..KKK','....KP.PK....','...KP...PK...','...KK...KK...'],
+cloud:['.....BBBB.......','....BWWWWB.BBB..','..BBWWWWWWBWWWB.','.BWWWWWWWWWWWWWB','BWWWWWWWWWWWWWWB','.BBBBBBBBBBBBBB.'],
+cup:['..S..S.....','...S..S....','KKKKKKKK...','KCCCCCCKKK.','KWWWWWWK.K.','KWWDWWWK.K.','KWWWWWWKKK.','.KWWWWK....','KKKKKKKKK..'],
+toast:['.KKKKKKKK.','KTTTTTTTTK','KTLLLLLLTK','KTLLYYLLTK','KTLLYYLLTK','KTLLLLLLTK','KTTTTTTTTK','.KKKKKKKK.'],
+candle:['..F..','.FOF.','.FOF.','..K..','KKKKK','KWWWK','KWPWK','KWWWK','KWWWK','KWWWK','KKKKK'],
+ticket:['KKKKKKKKKKKKKK','KPPPPPPKPPPPPK','.KPWWWPKPPPPK.','KPPPPPPKPPPPPK','KPPPPPPKPPPPPK','.KPWWWPKPPPPK.','KPPPPPPKPPPPPK','KKKKKKKKKKKKKK'],
+clock:['KK.......KK','.KKKKKKKKK.','KWWWWKWWWWK','KWWWWKWWWWK','KWWWWKWWWWK','KWWWKWWWWWK','KWWKWWWWWWK','KWWWWWWWWWK','.KKKKKKKKK.','.K.......K.']};
+const svgOf=(n,px)=>{const m=SP[n];let r='';m.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!=='.')r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PAL[c]}"/>`}));
+  return `<svg viewBox="0 0 ${m[0].length} ${m.length}" width="${m[0].length*px}" height="${m.length*px}" shape-rendering="crispEdges">${r}</svg>`};
+const place=[['bow',6,'-3%','30%',-14],['cloud',5,'66%','9%',0],['cloud',4,'-8%','52%',0],['star',5,'86%','27%',0],['spk',4,'10%','25%',0],['star',4,'6%','44%',0],['heart',4,'86%','40%',8],['spk',4,'90%','52%',0],['heart',3,'4%','63%',-10],['star',3,'90%','64%',0],['ticket',4,'78%','74%',-10],['bow',6,'74%','86%',12],['cloud',5,'-6%','86%',0],['star',4,'20%','78%',0],['spk',3,'60%','30%',0]];
+const D=document.getElementById('tdeco');if(D)D.innerHTML=place.map(([n,px,l,t,r])=>svgOf(n,px).replace('<svg',`<svg style="left:${l};top:${t};transform:rotate(${r}deg)"`)).join('');
+const H=document.getElementById('thp');if(H)H.innerHTML=svgOf('heart',2).repeat(5);})();
 </script>
 </body>
 </html>
